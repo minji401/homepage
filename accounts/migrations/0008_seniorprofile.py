@@ -5,7 +5,10 @@ from django.db import migrations, models
 def ensure_senior_profiles(apps, schema_editor):
     if "senior_profiles" in schema_editor.connection.introspection.table_names():
         return
-    SeniorProfile = apps.get_model("accounts", "SeniorProfile")
+    try:
+        SeniorProfile = apps.get_model("accounts", "SeniorProfile")
+    except LookupError:
+        from accounts.models import SeniorProfile
     schema_editor.create_model(SeniorProfile)
 
 

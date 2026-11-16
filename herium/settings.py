@@ -33,6 +33,9 @@ if os.environ.get("RENDER") and (not SECRET_KEY or SECRET_KEY == _DEV_SECRET):
     raise RuntimeError("RENDER 환경에는 SECRET_KEY 환경변수가 필요합니다.")
 DEBUG = os.getenv("DEBUG", "False").lower() in ("true", "1")
 _running_tests = "test" in sys.argv
+if _running_tests:
+    os.environ.pop("DATABASE_URL", None)
+    os.environ.pop("SHARED_DATABASE_URL", None)
 
 
 def _normalize_host(value):
@@ -109,6 +112,8 @@ INSTALLED_APPS = [
     "pages",
     "axes",
 ]
+if _running_tests:
+    INSTALLED_APPS = [*INSTALLED_APPS, "tests.apps.TestsConfig"]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -174,13 +179,30 @@ def _postgres_from_url(url):
 _db_url = (os.environ.get("DATABASE_URL") or os.environ.get("SHARED_DATABASE_URL") or "").strip()
 _pg = _postgres_from_url(_db_url)
 
+def _sqlite_memory():
+    return {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": ":memory:",
+        "TEST": {"NAME": ":memory:"},
+    }
+
+
+def _guard_test_databases():
+    for alias, cfg in DATABASES.items():
+        engine = str(cfg.get("ENGINE") or "")
+        name = str(cfg.get("NAME") or "")
+        if engine != "django.db.backends.sqlite3" or name != ":memory:":
+            raise RuntimeError(
+                f"테스트 DB '{alias}'가 SQLite 메모리가 아닙니다. 운영 데이터베이스 접속을 중단합니다."
+            )
+
+
 if _running_tests:
     DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": ":memory:",
-        }
+        "default": _sqlite_memory(),
+        "shared": _sqlite_memory(),
     }
+    _guard_test_databases()
 elif _pg:
     DATABASES = {
         "default": dict(_pg),
