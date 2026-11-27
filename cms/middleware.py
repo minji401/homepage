@@ -9,6 +9,7 @@ SKIP_PREFIXES = (
     "/api/",
     "/img/",
 )
+SKIP_PATHS = ("/healthz",)
 SKIP_SUFFIXES = (".css", ".js", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".woff2")
 
 
@@ -17,6 +18,8 @@ class VisitLogMiddleware(MiddlewareMixin):
         if request.method != "GET" or response.status_code >= 400:
             return response
         path = request.path or "/"
+        if path in SKIP_PATHS:
+            return response
         if any(path.startswith(prefix) for prefix in SKIP_PREFIXES):
             return response
         if path.endswith(SKIP_SUFFIXES):

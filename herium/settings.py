@@ -116,6 +116,7 @@ if _running_tests:
     INSTALLED_APPS = [*INSTALLED_APPS, "tests.apps.TestsConfig"]
 
 MIDDLEWARE = [
+    "herium.middleware.HealthzMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "herium.middleware.StagingAuthMiddleware",

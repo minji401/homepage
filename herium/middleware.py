@@ -40,6 +40,18 @@ def _basic_match(header, user, password):
     return _same(given_user, user) and _same(given_password, password)
 
 
+class HealthzMiddleware:
+    """세션/Axes/방문로그 등 DB 미들웨어 전에 /healthz만 즉시 응답합니다."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        if request.path == "/healthz":
+            return HttpResponse("ok", content_type="text/plain")
+        return self.get_response(request)
+
+
 class StagingAuthMiddleware:
     """STAGING_USER와 STAGING_PASSWORD가 둘 다 있을 때만 사이트 전체를 잠급니다."""
 
