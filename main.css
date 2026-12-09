@@ -1,6 +1,12 @@
 /* ==========================================================================
    1. 기본 설정 및 초기화 (공통)
    ========================================================================== */
+:root {
+    --site-max-width: 1160px;
+    --site-gutter: clamp(32px, 6vw, 80px);
+    --site-container-width: min(var(--site-max-width), calc(100% - var(--site-gutter) * 2));
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { 
     font-family: 'Arial', sans-serif; 
@@ -14,15 +20,16 @@ body {
 .top-bar {
     background-color: #f8f9fa;
     border-bottom: 1px solid #eee;
-    padding: 8px 2rem;
-    display: flex;
-    justify-content: flex-end;
+    padding: 8px 0;
     width: 100%;
 }
+.top-bar > .user-menu,
 .top-bar-inner {
-    width: 1400px;
+    width: var(--site-container-width);
+    margin: 0 auto;
     display: flex;
     justify-content: flex-end;
+    align-items: center;
 }
 .user-menu { font-size: 1rem; color: #777; }
 .user-menu a { text-decoration: none; color: inherit; margin-left: 15px; }
@@ -83,13 +90,13 @@ body {
 }
 
 .header-top-inner {
-    width: 1400px;
+    width: var(--site-container-width);
     margin: 0 auto;
-    height: 110px; /* 로고가 들어갈 공간 높이 */
+    height: 100px; /* 로고가 들어갈 공간 높이 */
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 20px;
+    padding: 0;
 }
 
 /* 로고 스타일 */
@@ -97,7 +104,7 @@ body {
     flex: 0 0 auto; 
 }
 .logo img { 
-    height: 80px; 
+    height: 74px; 
     display: block; 
 }
 
@@ -167,7 +174,7 @@ header {
 
 .header-inner {
     position: relative;
-    width: 1400px;
+    width: var(--site-container-width);
     margin: 0 auto;
     display: flex;
     justify-content: center;
@@ -189,23 +196,26 @@ header {
     margin: 0;
     padding: 0;
     justify-content: center;
+    width: 100%;
 }
 
 .main-nav > ul > li { 
     position: relative; 
     white-space: nowrap; 
     height: 60px;
+    flex: 1 1 0;
+    max-width: 224px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 60px; 
+    padding: 0 16px; 
 }
 
 .main-nav > ul > li > a { 
     text-decoration: none; 
     color: #333; 
     font-weight: bold; 
-    font-size: 1.2rem; 
+    font-size: 1.12rem; 
 }
 
 /* ==========================================================================
@@ -217,7 +227,6 @@ header::after {
     top: 100%; 
     left: 0; 
     width: 100%; 
-    min-width: 75rem;
     height: 0;
     background-color: #fff; 
     border-top: 1px solid #eee; 
@@ -282,17 +291,24 @@ header:hover .dropdown {
 /* ==========================================================================
    6. 메인 배너 및 비주얼 섹션 (메인 전용)
    ========================================================================== */
-.main-visual-row { display: flex; width: 1400px; margin: 50px auto; gap: 40px; justify-content: space-between; }
+.main-visual-row {
+    display: flex;
+    width: var(--site-container-width);
+    margin: 44px auto 52px;
+    gap: 28px;
+    justify-content: space-between;
+    align-items: stretch;
+}
 
 /* 기존 .box 속성 유지 및 위치 기준점 설정 */
 .box { 
-    flex-shrink: 0; 
-    width: 910px; 
-    height: 450px; 
+    flex: 1 1 0;
+    min-width: 0;
+    height: 390px; 
     background: linear-gradient(to bottom, #fdf9ec 0%, #ffffff 100%); 
     position: relative; 
     border: 1px solid #eee; 
-    border-radius: 40px; 
+    border-radius: 30px; 
     overflow: hidden; /* 영역 밖으로 나가는 이미지 숨기기 */
 }
 
@@ -302,29 +318,40 @@ header:hover .dropdown {
     position: absolute;
     top: 0;
     left: 0;
-    width: 45%;
+    width: 44%;
     height: 100%;
     background: var(--hero-photo) no-repeat left center;
     background-size: cover;
-    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
-    mask-image: linear-gradient(to right, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 66%, rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to right, rgba(0,0,0,1) 66%, rgba(0,0,0,0) 100%);
     z-index: 2; /* box2(1)보다는 위, 글자(10 이상)보다는 아래 */
 }
 
-.quick-icons { position: absolute; top: 200px; left: 380px; display: flex; gap: 60px; z-index: 10; }
-.menu-item { display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; color: inherit; }
+.quick-icons {
+    position: absolute;
+    top: 176px;
+    left: 35%;
+    right: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    z-index: 10;
+}
+.menu-item { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; color: inherit; }
 .menu-item i { display: inline-block; transition: transform 0.2s ease; }
-.menu-item:hover i { transform: scale(1.15); }
-.menu-item span { font-size: 1rem; font-weight: bold; color: #333; white-space: nowrap; }
-.quick-icons .menu-item { position: relative; }
-.quick-icons .menu-item:not(:last-child)::after { content: ""; position: absolute; right: -30px; top: 50%; transform: translateY(-50%); width: 1px; height: 40px; background-color: #ccc; }
+.quick-icons .menu-item i { font-size: 40px !important; margin-bottom: 2px !important; }
+.menu-item:hover i { transform: scale(1.12); }
+.menu-item span { font-size: 0.95rem; font-weight: bold; color: #333; white-space: nowrap; }
+.quick-icons .menu-item { flex: 1; position: relative; }
+.quick-icons .menu-item:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 1px; height: 36px; background-color: #d6cbb8; }
 
 /* 갈색 하단 바 (.box2) */
 .box2 { 
-    width: 870px; 
-    height: 90px; 
+    width: calc(100% - 32px); 
+    height: 82px; 
     background-color: #b38b4d; 
-    border-radius: 0px 40px 0px 40px; 
+    border-radius: 0px 36px 0px 30px; 
     position: absolute; 
     bottom: 0; 
     left: 0px; 
@@ -335,26 +362,56 @@ header:hover .dropdown {
 }
 
 /* 글자 및 전화번호 영역이 사진 위로 확실히 올라오도록 z-index 상향 */
-div h1 { position: absolute; top: 50px; left: 330px; color: #333; font-size: 2rem; font-weight: 400; letter-spacing: 1px; line-height: 1.3; z-index: 25; font-family: 'Noto Serif KR', serif; }
-div h1 span { font-weight: 800; font-size: 2.3rem; color: #b38b4d; font-family: 'Noto Serif KR', serif; }
-div h2 { color: white; font-size: 3.5rem; z-index: 20; font-weight: bold; letter-spacing: -1px; }
-.hero-phone-num {
-    font-family: 'Noto Serif KR', serif;
-    font-weight: 700;
+.box h1 {
     position: absolute;
-    top: 358px;
-    left: 350px;
+    top: 42px;
+    left: 36%;
+    right: 28px;
+    color: #333;
+    font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    line-height: 1.38;
+    z-index: 25;
+    font-family: 'Noto Serif KR', serif;
+    word-break: keep-all;
+}
+.box h1 span { font-weight: 800; font-size: 1.15em; color: #b38b4d; font-family: 'Noto Serif KR', serif; }
+.hero-call {
+    position: absolute;
+    bottom: 0;
+    left: 35%;
+    right: 48px;
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    z-index: 25;
+}
+.hero-phone-num {
+    color: white;
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(2rem, 2.8vw, 2.85rem);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    white-space: nowrap;
+    z-index: 20;
 }
 .hero-phone-num a { color: inherit; text-decoration: none; }
 .hero-phone-icon {
-    font-size: 30px;
+    font-size: 23px;
     color: #b38b4d;
-    position: relative;
-    left: 780px;
-    top: 368px;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     z-index: 30;
     background: white;
-    padding: 20px;
+    padding: 0;
     border-radius: 50%;
 }
 
@@ -362,13 +419,13 @@ div h2 { color: white; font-size: 3.5rem; z-index: 20; font-weight: bold; letter
    7. 중간 콘텐츠 (Notice & Diet Table)
    ========================================================================== */
 .middle-content {
-    --home-panel-h: 400px;
+    --home-panel-h: 380px;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 28px;
-    margin: 50px auto;
-    width: 1400px;
+    gap: 24px;
+    margin: 52px auto;
+    width: var(--site-container-width);
 }
 .notice-section,
 .diet-section,
@@ -378,8 +435,8 @@ div h2 { color: white; font-size: 3.5rem; z-index: 20; font-weight: bold; letter
     min-width: 0;
 }
 
-.section-header { display: flex; justify-content: space-between; align-items: center; height: 50px; margin-bottom: 15px; font-size: 1.6rem; font-weight: bold; }
-.section-header h3 { font-size: 1.6rem; font-weight: bold; margin: 0; }
+.section-header { display: flex; justify-content: space-between; align-items: center; height: 44px; margin-bottom: 14px; font-size: 1.4rem; font-weight: bold; }
+.section-header h3 { font-size: 1.4rem; font-weight: bold; margin: 0; }
 
 .notice-container {
     width: 100%;
@@ -526,10 +583,10 @@ div h2 { color: white; font-size: 3.5rem; z-index: 20; font-weight: bold; letter
 /* ==========================================================================
    8. 하단 갤러리 및 서비스 그리드 섹션
    ========================================================================== */
-.bottom-gallery { margin: 50px auto; width: 1400px;}
+.bottom-gallery { margin: 52px auto; width: var(--site-container-width); }
 .slide-container { width: 100%; overflow: hidden; border-radius: 15px; background: #f9f9f9; padding: 20px; border: 1px solid #eee; }
 .slide-wrapper { display: flex; gap: 20px; }
-.slide-item { flex: 0 0 calc(33.333% - 14px); height: 400px; background-color: #ddd; border-radius: 10px; overflow: hidden; }
+.slide-item { flex: 0 0 calc((100% - 40px) / 3); height: 320px; background-color: #ddd; border-radius: 10px; overflow: hidden; }
 .slide-item img { width: 100%; height: 100%; object-fit: cover; }
 .m-shortcuts { display: none; }
 .gallery-controls { display: none; }
@@ -537,7 +594,7 @@ div h2 { color: white; font-size: 3.5rem; z-index: 20; font-weight: bold; letter
 /* ==========================================================================
    9. 메인 비주얼 슬라이더 (메인 전용)
    ========================================================================== */
-.main-slider { flex-shrink: 0; width: 450px; height: 450px; position: relative; border-radius: 40px; overflow: hidden; border: 1px solid #eee; background-color: #f9f9f9; }
+.main-slider { flex: 0 0 clamp(290px, 31%, 360px); width: clamp(290px, 31%, 360px); height: 390px; position: relative; border-radius: 30px; overflow: hidden; border: 1px solid #eee; background-color: #f9f9f9; }
 .slider-wrapper { display: flex; width: 100%; height: 100%; transition: transform 0.5s ease-in-out; }
 .slider-item { min-width: 100%; height: 100%; }
 .slider-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -568,8 +625,8 @@ div h2 { color: white; font-size: 3.5rem; z-index: 20; font-weight: bold; letter
 /* ==========================================================================
    11. 푸터 영역 (Footer - 공통)
    ========================================================================== */
-.footer { width: 100%; background-color: #45433F; color: #a0a0a0; padding: 40px 0 50px 0; margin-top: 100px; font-size: 14px; }
-.footer-inner { width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 25px; }
+.footer { width: 100%; background-color: #45433F; color: #a0a0a0; padding: 44px 0 56px 0; margin-top: 88px; font-size: 14px; }
+.footer-inner { width: var(--site-container-width); margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
 .footer-links { display: flex; gap: 25px; border-bottom: 1px solid #666; padding-bottom: 20px; align-items: center; flex-wrap: wrap; }
 .footer-links a { color: #ccc; text-decoration: none; font-weight: 500; transition: color 0.3s ease; }
 .footer-links a:hover { color: #fff; }
@@ -639,9 +696,9 @@ div h2 { color: white; font-size: 3.5rem; z-index: 20; font-weight: bold; letter
 }
 
 .search-overlay-inner {
-    width: 1400px;
+    width: var(--site-container-width);
     margin: 0 auto;
-    padding: 48px 20px 36px;
+    padding: 48px 0 36px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -746,8 +803,8 @@ body.is-search-open header .dropdown { display: none !important; }
    13. 통합검색 결과 페이지
    ========================================================================== */
 .search-page {
-    width: 1400px;
-    margin: 50px auto 80px;
+    width: var(--site-container-width);
+    margin: 48px auto 80px;
 }
 .search-page-head {
     display: flex;
@@ -774,8 +831,8 @@ body.is-search-open header .dropdown { display: none !important; }
    13-1. 전체메뉴(사이트맵) 페이지
    ========================================================================== */
 .sitemap-page {
-    width: 1400px;
-    margin: 50px auto 80px;
+    width: var(--site-container-width);
+    margin: 48px auto 80px;
 }
 .sitemap-lead {
     margin: 0 0 22px;
@@ -831,7 +888,6 @@ body.is-search-open header .dropdown { display: none !important; }
     margin-top: 28px;
 }
 @media (max-width: 1100px) {
-    .sitemap-page { width: auto; margin: 30px 16px 60px; }
     .sitemap-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
@@ -1384,10 +1440,37 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 /* ==========================================================================
-   15. 모바일
+   15. 태블릿 / 모바일
    ========================================================================== */
+@media (max-width: 1024px) {
+    .main-visual-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .box {
+        flex: none;
+        width: 100%;
+    }
+    .main-slider {
+        flex: none;
+        width: 100%;
+        height: 340px;
+    }
+    .middle-content {
+        flex-direction: column;
+        gap: 32px;
+    }
+    .notice-section,
+    .diet-section,
+    .service-grid-section {
+        flex: none;
+        width: 100%;
+    }
+}
+
 @media (max-width: 860px) {
     .top-bar { padding: 8px 16px; }
+    .top-bar > .user-menu,
     .top-bar-inner { width: 100%; }
     .user-menu { font-size: 0.92rem; }
 
@@ -1418,7 +1501,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     .main-visual-row,
     .middle-content,
     .bottom-gallery,
-    .search-page {
+    .search-page,
+    .sitemap-page {
         width: auto;
         margin-left: 16px;
         margin-right: 16px;
@@ -1468,6 +1552,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     }
     .box h1 {
         position: static;
+        top: auto;
+        left: auto;
+        right: auto;
         font-size: 1.35rem;
         line-height: 1.45;
     }
@@ -1476,6 +1563,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     .box2 { display: none; }
     .hero-call {
         position: relative;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        height: auto;
         z-index: 3;
         display: flex;
         align-items: center;
@@ -1494,8 +1585,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
         position: static;
         left: auto;
         top: auto;
+        width: 42px;
+        height: 42px;
         font-size: 18px;
-        padding: 12px;
+        padding: 0;
     }
     .main-slider { width: 100%; height: 240px; border-radius: 22px; }
 

@@ -26,9 +26,14 @@ function galleryIsMobile() {
 }
 
 function galleryStepWidth() {
-    if (!galleryIsMobile()) return gallerySlideWidth;
-    const box = document.querySelector('.slide-container');
-    return box ? box.clientWidth : 0;
+    if (galleryIsMobile()) {
+        const box = document.querySelector('.slide-container');
+        return box ? box.clientWidth : 0;
+    }
+    const first = galleryWrapper ? galleryWrapper.querySelector('.slide-item') : null;
+    if (!first) return gallerySlideWidth;
+    const gap = parseFloat(window.getComputedStyle(galleryWrapper).gap) || 0;
+    return first.getBoundingClientRect().width + gap;
 }
 
 function sizeGalleryItems() {
