@@ -17,7 +17,7 @@
 
 /* 첫 화면 */
 .hm-hero { position: relative; overflow: hidden; min-height: 580px; display: flex; align-items: center; background: #f3eadb; }
-.hm-hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hm-hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
 .hm-hero:not(.is-plain)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(251,248,243,0) 30%, rgba(251,248,243,.9) 55%, rgba(251,248,243,.97) 100%); }
 .hm-hero > .hm-wrap { position: relative; z-index: 1; display: flex; justify-content: flex-end; padding-top: 64px; padding-bottom: 64px; }
 .hm-hero-text { width: 100%; max-width: 580px; display: flex; flex-direction: column; gap: 20px; }
@@ -107,6 +107,7 @@
     .hm-slider-next { right: 8px; }
 }
 @media (max-width: 1180px) {
+    .hm-hero-photo { object-position: 40% center; }
     .hm-hero:not(.is-plain)::after { background: linear-gradient(to right, rgba(251,248,243,.1) 0%, rgba(251,248,243,.94) 45%); }
     .hm-quick-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hm-quick a:nth-child(3) { border-left: 0; }
@@ -120,7 +121,7 @@
     .home h2 { font-size: 26px; }
 
     .hm-hero { display: block; min-height: 0; }
-    .hm-hero-photo { position: static; height: auto; aspect-ratio: 4 / 3; }
+    .hm-hero-photo { object-position: left center; position: static; height: auto; aspect-ratio: 4 / 3; }
     .hm-hero:not(.is-plain)::after { display: none; }
     .hm-hero > .hm-wrap { padding-top: 36px; padding-bottom: 40px; }
     .hm-hero-text { gap: 16px; max-width: none; }

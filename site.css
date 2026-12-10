@@ -57,6 +57,11 @@ body.hm { display: block; }
 .hm-drop a:hover { background: var(--cream); color: var(--gold-ink); }
 .hm-tel { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #f3eadb; font-size: 18px; font-weight: 700; white-space: nowrap; }
 .hm .hm-tel { color: var(--brown); }
+.hm-tools { display: flex; align-items: center; gap: 6px; }
+.hm-tool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 60px; min-height: 60px; padding: 4px 6px; border-radius: 16px; font-size: 14px; font-weight: 500; line-height: 1.2; white-space: nowrap; }
+.hm-tools .hm-tool { color: var(--brown); }
+.hm-tel + .hm-tool { margin-left: 8px; }
+.hm-tool:hover { background: var(--cream); }
 
 .hm-nav a.is-on { color: var(--gold-ink); }
 
@@ -96,12 +101,18 @@ body.hm { display: block; }
     .hm-header .logo img { height: 64px; }
     .hm-nav > ul > li > a { padding: 18px 10px; font-size: 17px; }
 }
+@media (max-width: 1020px) {
+    .hm-nav { display: none; }
+}
 @media (max-width: 860px) {
     .hm-wrap, .hm .footer-inner { padding-left: 20px; padding-right: 20px; }
     .hm-nav { display: none; }
     .hm-header > .hm-wrap { min-height: 76px; }
     .hm-header .logo img { height: 56px; margin-left: -12px; }
     .hm-tel { padding: 0 16px; font-size: 17px; }
+    .hm-tools { gap: 2px; }
+    .hm-tel + .hm-tool { margin-left: 2px; }
+    .hm-tool { min-width: 48px; min-height: 52px; padding: 2px; font-size: 13px; }
     .hm-top .hm-wrap, .hm-top .user-menu { column-gap: 16px; }
     .hm .footer { padding: 36px 0; }
     .sub-plain .search-page, .sub-plain .sitemap-page { padding: 40px 20px 60px; }
@@ -113,9 +124,17 @@ body.hm { display: block; }
     .sub-plain .search-result-main { width: 100%; }
     .hm .footer-sns { margin-left: 0; width: 100%; }
 }
-@media (max-width: 380px) {
+@media (max-width: 480px) {
+    .hm-header > .hm-wrap { gap: 4px; padding-left: 16px; padding-right: 10px; }
     .hm-header .hm-tel svg { display: none; }
-    .hm-header .logo img { height: 48px; }
+    .hm-header .logo img { height: 46px; }
+    .hm-tel { min-height: 46px; padding: 0 11px; font-size: 16px; }
+    .hm-tool { min-width: 44px; font-size: 12px; }
+    .hm-tool-more { display: none; }
+}
+@media (max-width: 370px) {
+    .hm-header .logo img { height: 40px; }
+    .hm-tel { padding: 0 8px; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .hm * { transition: none !important; }
