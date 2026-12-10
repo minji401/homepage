@@ -15,7 +15,7 @@
     <tbody>
     {% for item in items %}
     <tr class="{% if item.is_cancelled %}is-cancelled{% endif %}">
-        <td>{{ item.get_kind_display }}</td>
+        <td class="nowrap">{{ item.get_kind_display }}</td>
         <td>{{ item.name_plain }}</td>
         <td>{{ item.senior_name|default:"-" }}</td>
         <td>{{ item.relationship|default:"-" }}</td>
@@ -26,7 +26,7 @@
             {% if item.cancelled_at %}<div class="cancel-meta">{{ item.cancelled_at|date:"Y-m-d H:i" }}</div>{% endif %}
         </td>
         <td>{{ item.cancel_reason|default:"-" }}</td>
-        <td>{{ item.created_at|date:"Y-m-d H:i" }}</td>
+        <td class="nowrap">{{ item.created_at|date:"Y-m-d H:i" }}</td>
         <td>
             {% if item.is_cancelled %}
             -

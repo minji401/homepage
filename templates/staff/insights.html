@@ -7,7 +7,7 @@
     <form method="post" class="staff-form-row">{% csrf_token %}
         <input type="hidden" name="action" value="add">
         <input name="keyword" placeholder="추천 검색어" required>
-        <input name="recommend_order" type="number" value="0" style="width:80px">
+        <input name="recommend_order" type="number" value="0">
         <button type="submit">등록</button>
     </form>
     <div class="table-wrap">

@@ -103,4 +103,65 @@
             reader.readAsDataURL(file);
         });
     });
+
+    // 고른 사진 미리 보기와 빼기
+    document.querySelectorAll(".js-photo-pick").forEach(function (input) {
+        const list = document.querySelector(input.getAttribute("data-list"));
+        if (!list) return;
+        let picked = [];
+
+        function sync() {
+            const data = new DataTransfer();
+            picked.forEach(function (file) { data.items.add(file); });
+            input.files = data.files;
+        }
+
+        function draw() {
+            list.querySelectorAll("img").forEach(function (img) { URL.revokeObjectURL(img.src); });
+            list.textContent = "";
+            picked.forEach(function (file, index) {
+                const box = document.createElement("div");
+                box.className = "photo-item";
+                const img = document.createElement("img");
+                img.src = URL.createObjectURL(file);
+                img.alt = "고른 사진 " + (index + 1);
+                box.appendChild(img);
+                if (index === 0 && input.multiple) {
+                    const tag = document.createElement("b");
+                    tag.textContent = "대표";
+                    box.appendChild(tag);
+                }
+                const remove = document.createElement("button");
+                remove.type = "button";
+                remove.textContent = "×";
+                remove.setAttribute("aria-label", "이 사진 빼기");
+                remove.addEventListener("click", function () {
+                    picked.splice(index, 1);
+                    sync();
+                    draw();
+                });
+                box.appendChild(remove);
+                list.appendChild(box);
+            });
+        }
+
+        input.addEventListener("change", function () {
+            const added = Array.from(input.files || []);
+            if (!added.length && picked.length) {
+                sync();
+                return;
+            }
+            picked = input.multiple ? picked.concat(added) : added.slice(0, 1);
+            sync();
+            draw();
+        });
+    });
+
+    const menuBtn = document.querySelector(".staff-menu-btn");
+    if (menuBtn) {
+        menuBtn.addEventListener("click", function () {
+            const open = document.getElementById("staffSide").classList.toggle("is-open");
+            menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+    }
 })();

@@ -1,0 +1,40 @@
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-links">
+            <a href="/privacy.html" class="highlight">개인정보처리방침</a>
+            <a href="/terms.html">이용약관</a>
+            <a href="/privacy.html#email-reject">이메일무단수집거부</a>
+            <a href="/sitemap.html">전체 메뉴</a>
+            <a href="/about/location.html">찾아오시는 길</a>
+            <div class="footer-sns">
+                <a href="{% firstof info.blog_url "#" %}" class="footer-sns-btn" title="블로그" aria-label="블로그"><span>b</span></a>
+                <a href="{% firstof info.instagram_url "#" %}" class="footer-sns-btn" title="인스타그램" aria-label="인스타그램"><i class="fa-brands fa-instagram"></i></a>
+                <a href="/service/medical.html" class="footer-sns-btn" title="의료기 판매" aria-label="의료기 판매"><i class="fa-solid fa-kit-medical"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-info">
+            <div class="footer-logo">
+                <img src="{{ site_logo_footer }}" alt="하단 로고">
+            </div>
+            <div class="info-text">
+                <p>
+                    <span>기관명 : {{ info.company|default:"헤리움 케어센터" }}</span>
+                    <span>주소 : {{ info.address|default:"영천시 역전로 16(완산동 1081-5)" }}</span>
+                    <span>대표자 : {{ info.owner|default:"강시중" }}</span>
+                    {% if info.biz_no %}<span>고유번호 : {{ info.biz_no }}</span>{% endif %}
+                </p>
+                <p>
+                    <span>대표전화 : {{ info.phone|default:"054-334-9986" }}</span>
+                    <span>팩스 : {{ info.fax|default:"054-334-9985" }}</span>
+                    {% if info.email %}<span>이메일 : {{ info.email }}</span>{% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<nav class="hm-callbar" aria-label="빠른 상담">
+    <a class="hm-btn-fill" href="tel:{{ info.phone|default:'054-334-9986' }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>전화 상담</a>
+    <a href="/admission/tour.html">견학 신청</a>
+</nav>

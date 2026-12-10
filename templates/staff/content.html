@@ -1,8 +1,8 @@
 {% extends "staff/base.html" %}
 {% block title %}사이트 설정{% endblock %}
-{% block heading %}사이트 정보{% endblock %}
+{% block heading %}메인 사진·사이트 정보{% endblock %}
 {% block content %}
-<section class="staff-section">
+<section class="staff-section" id="photos">
     <h2>로고 · 메인 대표 사진</h2>
     <p class="staff-help">상단 로고와 메인 화면을 가장 먼저 보여주는 대표 사진을 여기서 바꿉니다. 대표 사진은 슬라이드와 별개입니다. 사진은 Cloudinary에 저장됩니다.</p>
     <form method="post" class="staff-form" enctype="multipart/form-data">{% csrf_token %}
@@ -32,6 +32,26 @@
 </section>
 
 <section class="staff-section">
+    <h2>헤리움의 돌봄 사진</h2>
+    <p class="staff-help">메인 화면 ‘헤리움의 돌봄’에 나오는 사진 4장입니다. 갤러리와 따로 관리되고, 가로로 찍은 밝은 사진이 잘 어울립니다. 비워 두면 그림 아이콘이 나옵니다.</p>
+    <form method="post" class="staff-form" enctype="multipart/form-data">{% csrf_token %}
+        <input type="hidden" name="section" value="care_photos">
+        {% for photo in care_photos %}
+        <div class="staff-media-card">
+            <img class="preview-img" id="{{ photo.key }}Preview" src="{{ photo.image }}" alt="{{ photo.name }} 미리보기" {% if not photo.image %}hidden{% endif %}>
+            <div class="staff-media-fields">
+                <label>{{ photo.name }} <input type="file" name="{{ photo.key }}" accept="image/*" class="js-image-input" data-preview="#{{ photo.key }}Preview"></label>
+                {% if photo.image %}<label class="check"><input type="checkbox" name="clear_{{ photo.key }}"> 이 사진 빼기</label>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+        <div class="form-actions">
+            <button type="submit">돌봄 사진 저장</button>
+        </div>
+    </form>
+</section>
+
+<section class="staff-section">
     <h2>메인 팝업</h2>
     <p class="staff-help">컴퓨터에서 안내 이미지를 올리면 메인 화면에 팝업으로 보여 줍니다. 주소 입력은 필요 없습니다.</p>
     <form method="post" class="staff-form" enctype="multipart/form-data">{% csrf_token %}
@@ -52,6 +72,7 @@
 
 <section class="staff-section">
     <h2>메인 배너</h2>
+    <p class="staff-help"><strong>새 메인 화면에는 배너 자리가 없어 지금은 보이지 않습니다.</strong></p>
     <p class="staff-help">슬라이드 사진을 한 화면에서 고친 뒤 아래 버튼으로 한 번에 저장합니다. 새 사진은 여러 장을 한꺼번에 고를 수 있습니다.</p>
     <form method="post" id="banners-save" class="staff-form" enctype="multipart/form-data">{% csrf_token %}
         <input type="hidden" name="section" value="banners">

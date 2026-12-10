@@ -129,6 +129,8 @@ class Application(models.Model):
         "회원 취소": "cancelled",
     }
     CANCELLABLE_STATUSES = {"received", "waiting", "pending"}
+    # 아직 답을 드리지 않은 신청 (새로 들어온 것 포함)
+    OPEN_STATUSES = ("received", "waiting")
     LOCKED_STATUSES = {"done", "approved", "rejected", "cancelled"}
 
     kind = models.CharField("구분", max_length=20, choices=KIND_CHOICES)
@@ -332,6 +334,18 @@ class DailyMenu(models.Model):
             "items": self.banner_items(),
             "meals": self.meal_rows(),
         }
+
+
+CARE_PHOTOS = [
+    ("nursing", "요양원"),
+    ("day", "주야간보호"),
+    ("home", "방문요양·목욕"),
+    ("dementia", "치매특화 프로그램"),
+]
+
+
+def care_photo_key(slug):
+    return f"care_photo_{slug}"
 
 
 USAGE_AS_OF_KEY = "usage_as_of"

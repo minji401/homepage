@@ -1,64 +1,51 @@
 {% extends "staff/base.html" %}
-{% block title %}대시보드{% endblock %}
-{% block heading %}운영 현황{% endblock %}
+{% block title %}첫 화면{% endblock %}
+{% block heading %}안녕하세요, {{ request.user.profile.name|default:"관리자" }}님{% endblock %}
+{% block lead %}<p class="staff-lead">{% if waiting_count %}답을 기다리는 신청이 {{ waiting_count }}건 있어요.{% else %}지금 답을 기다리는 신청은 없어요.{% endif %}</p>{% endblock %}
 {% block content %}
-<div class="staff-cards">
-    <div class="staff-card"><span>정상 회원</span><strong>{{ member_count }}</strong><em>전체 {{ member_total }}명</em></div>
-    <div class="staff-card"><span>이번 주 가입</span><strong>{{ new_week }}</strong></div>
-    <div class="staff-card"><span>대기 신청</span><strong>{{ waiting_count }}</strong></div>
-    <div class="staff-card"><span>오늘 방문</span><strong>{{ today_visits }}</strong></div>
-</div>
+<nav class="staff-quick" aria-label="자주 하는 일">
+    <a class="is-main" href="/staff/posts/gallery/new/"><i class="fa-solid fa-camera" aria-hidden="true"></i><span><strong>사진 올리기</strong>갤러리와 메인 화면</span></a>
+    <a href="/staff/posts/notice/new/"><i class="fa-solid fa-pen" aria-hidden="true"></i><span><strong>공지 쓰기</strong>새 소식 알리기</span></a>
+    <a href="/staff/meals/"><i class="fa-solid fa-bowl-rice" aria-hidden="true"></i><span><strong>식단 입력</strong>오늘의 식단</span></a>
+    <a href="/staff/applications/"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span><strong>신청 확인</strong>견학·입소 상담</span></a>
+</nav>
 <div class="dash-grid">
     <section class="dash-box">
-        <h2>콘텐츠 최신 등록 <small>공지 {{ notice_count }} · 식단 {{ menu_count }} · 갤러리 {{ gallery_count }}</small></h2>
-        <div class="dash-cols">
-            <div>
-                <h3><a href="/staff/posts/notice/">공지사항</a></h3>
-                <ul>
-                    {% for item in latest_notices %}
-                    <li><a href="/staff/posts/{{ item.id }}/edit/">{{ item.title }}</a><span>{{ item.created_at|date:"m.d" }}</span></li>
-                    {% empty %}<li class="empty">등록된 글이 없습니다.</li>
-                    {% endfor %}
-                </ul>
-            </div>
-            <div>
-                <h3><a href="/staff/posts/menu/">식단표</a></h3>
-                <ul>
-                    {% for item in latest_menus %}
-                    <li><a href="/staff/posts/{{ item.id }}/edit/">{{ item.title }}</a><span>{{ item.created_at|date:"m.d" }}</span></li>
-                    {% empty %}<li class="empty">등록된 글이 없습니다.</li>
-                    {% endfor %}
-                </ul>
-            </div>
-            <div>
-                <h3><a href="/staff/posts/gallery/">갤러리</a></h3>
-                <ul>
-                    {% for item in latest_gallery %}
-                    <li><a href="/staff/posts/{{ item.id }}/edit/">{{ item.title }}</a><span>{{ item.created_at|date:"m.d" }}</span></li>
-                    {% empty %}<li class="empty">등록된 글이 없습니다.</li>
-                    {% endfor %}
-                </ul>
-            </div>
-        </div>
+        <div class="dash-head"><h2>답을 기다리는 신청</h2><a href="/staff/applications/">전체 보기 ›</a></div>
+        {% for item in waiting_items %}
+        <a class="dash-row" href="/staff/applications/?kind={{ item.kind }}">
+            <b class="dash-kind">{{ item.get_kind_display }}</b>
+            <span class="dash-name">{{ item.name_plain }}{% if item.preferred_display %}<small>희망 {{ item.preferred_display }}</small>{% endif %}</span>
+            <time>{{ item.created_at|date:"m.d" }} 접수</time>
+        </a>
+        {% empty %}
+        <p class="dash-empty">모두 처리했어요.</p>
+        {% endfor %}
     </section>
     <section class="dash-box">
-        <h2>최근 가입 회원</h2>
-        <div class="table-wrap">
-        <table class="staff-table">
-            <thead><tr><th>이름</th><th>아이디</th><th>권한</th><th>가입일</th></tr></thead>
-            <tbody>
-            {% for u in recent_members %}
-            <tr>
-                <td><a href="/staff/members/{{ u.id }}/">{{ u.profile.name|default:u.username }}</a></td>
-                <td>{{ u.username }}</td>
-                <td>{{ u.profile.get_role_display|default:"일반 회원" }}</td>
-                <td>{{ u.date_joined|date:"Y-m-d" }}</td>
-            </tr>
-            {% endfor %}
-            </tbody>
-        </table>
-        </div>
-        <p class="staff-help"><a href="/staff/members/">회원 전체 보기</a></p>
+        <div class="dash-head"><h2>한눈에 보기</h2><a href="/staff/insights/">통계 ›</a></div>
+        <dl class="dash-stats">
+            <div><dt>오늘 방문</dt><dd>{{ today_visits }}회</dd></div>
+            <div><dt>이번 주 가입</dt><dd>{{ new_week }}명</dd></div>
+            <div><dt>정상 회원</dt><dd>{{ member_count }}명</dd></div>
+            <div><dt>대기 신청</dt><dd>{{ waiting_count }}건</dd></div>
+        </dl>
+    </section>
+</div>
+<div class="dash-grid dash-half">
+    <section class="dash-box">
+        <div class="dash-head"><h2>최근 올린 글</h2><a href="/staff/posts/notice/">공지사항 ›</a></div>
+        {% for item in latest_posts %}
+        <a class="dash-row" href="/staff/posts/{{ item.id }}/edit/"><em>{{ item.board.name }}</em><span class="dash-name">{{ item.title }}</span><time>{{ item.created_at|date:"m.d" }}</time></a>
+        {% empty %}
+        <p class="dash-empty">아직 올린 글이 없어요.</p>
+        {% endfor %}
+    </section>
+    <section class="dash-box">
+        <div class="dash-head"><h2>최근 가입 회원</h2><a href="/staff/members/">회원 전체 ›</a></div>
+        {% for u in recent_members %}
+        <a class="dash-row" href="/staff/members/{{ u.id }}/"><span class="dash-name">{{ u.profile.name|default:u.username }}</span><em>{{ u.profile.get_role_display|default:"일반 회원" }}</em><time>{{ u.date_joined|date:"m.d" }}</time></a>
+        {% endfor %}
     </section>
 </div>
 {% endblock %}

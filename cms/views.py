@@ -28,6 +28,7 @@ from .forms import ApplicationApiForm, SearchLogForm, first_form_error
 from .pii import clean_phone, clean_text, encrypt_text
 from .uploads import FILE_EXTS, IMAGE_EXTS, MAX_UPLOAD_BYTES, STAFF_SHEET_EXTS, safe_mime_for_name, upload_error
 from .models import (
+    CARE_PHOTOS,
     SITE_FIELD_GROUPS,
     SITE_FIELD_KEYS,
     USAGE_AS_OF_KEY,
@@ -46,6 +47,7 @@ from .models import (
     UsageStat,
     VisitLog,
     WaitlistEntry,
+    care_photo_key,
     ensure_site_info,
     ensure_usage_stats,
 )
@@ -236,14 +238,10 @@ def dashboard(request):
         "member_count": User.objects.filter(profile__status=Profile.STATUS_ACTIVE).count(),
         "member_total": User.objects.count(),
         "new_week": User.objects.filter(date_joined__date__gte=week_ago).count(),
-        "waiting_count": Application.objects.filter(status=Application.STATUS_WAITING).count(),
+        "waiting_count": Application.objects.filter(status__in=Application.OPEN_STATUSES).count(),
+        "waiting_items": Application.objects.filter(status__in=Application.OPEN_STATUSES).order_by("-created_at")[:5],
+        "latest_posts": Post.objects.filter(board__slug__in=CONTENT_BOARDS).select_related("board").order_by("-created_at")[:6],
         "today_visits": VisitLog.objects.filter(visited_at__date=today).count(),
-        "notice_count": Post.objects.filter(board__slug="notice").count(),
-        "menu_count": Post.objects.filter(board__slug="menu").count(),
-        "gallery_count": Post.objects.filter(board__slug="gallery").count(),
-        "latest_notices": Post.objects.filter(board__slug="notice").order_by("-created_at")[:5],
-        "latest_menus": Post.objects.filter(board__slug="menu").order_by("-created_at")[:5],
-        "latest_gallery": Post.objects.filter(board__slug="gallery").order_by("-created_at")[:5],
         "recent_members": User.objects.select_related("profile").order_by("-date_joined")[:6],
     })
 
@@ -655,6 +653,24 @@ def content(request):
                 item.save()
                 saved_any = True
             messages.success(request, "로고와 메인 사진을 저장했습니다." if saved_any else "올릴 파일을 선택해 주세요.")
+        elif section == "care_photos":
+            saved_any = False
+            for slug, name in CARE_PHOTOS:
+                key = care_photo_key(slug)
+                if request.POST.get(f"clear_{key}") == "on":
+                    SiteContent.objects.filter(key=key).update(body="")
+                    saved_any = True
+                upload = request.FILES.get(key)
+                if not upload:
+                    continue
+                saved = _save_upload(upload, "care")
+                if not saved:
+                    messages.error(request, f"{name} 사진을 저장하지 못했습니다. 10MB 이하의 jpg, png, webp 사진을 올려 주세요.")
+                    clear_public_cms_cache()
+                    return redirect("/staff/content/")
+                SiteContent.objects.update_or_create(key=key, defaults={"label": f"돌봄 사진 · {name}", "body": saved})
+                saved_any = True
+            messages.success(request, "돌봄 사진을 저장했습니다." if saved_any else "올릴 사진을 선택해 주세요.")
         elif section == "banners":
             invalid = False
             for banner in list(Banner.objects.all()):
@@ -753,6 +769,14 @@ def content(request):
         "logo": contents_by_key.get("logo"),
         "logo_footer": contents_by_key.get("logo_footer"),
         "hero_photo": contents_by_key.get("hero_photo"),
+        "care_photos": [
+            {
+                "key": care_photo_key(slug),
+                "name": name,
+                "image": getattr(contents_by_key.get(care_photo_key(slug)), "body", ""),
+            }
+            for slug, name in CARE_PHOTOS
+        ],
     })
 
 

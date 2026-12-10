@@ -1,103 +1,91 @@
 /* ==========================================================================
-   1. 하단 갤러리 자동 슬라이드 로직 (무한 루프)
+   1. 메인 갤러리: 한 장씩 끊김 없이 넘기기
    ========================================================================== */
-const galleryWrapper = document.querySelector('.slide-container .slide-wrapper');
-const galleryItems = document.querySelectorAll('.slide-container .slide-item');
-const galleryItemsToShow = 3;
-const gallerySlideWidth = 460;
-const galleryMobileQuery = window.matchMedia('(max-width: 860px)');
+(function () {
+    const slider = document.getElementById("hmSlider");
+    if (!slider) return;
+    const view = slider.querySelector(".hm-slider-view");
+    const track = slider.querySelector(".hm-slider-track");
+    const prevBtn = slider.querySelector(".hm-slider-prev");
+    const nextBtn = slider.querySelector(".hm-slider-next");
+    const AUTO_MS = 5000;
+    const MOVE_MS = 500;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let moving = false;
+    let paused = false;
 
-if (galleryWrapper) {
-    const galleryCloneCount = Math.min(galleryItemsToShow, galleryItems.length);
-    for (let i = 0; i < galleryCloneCount; i++) {
-        const clone = galleryItems[i].cloneNode(true);
-        galleryWrapper.appendChild(clone);
+    function step() {
+        const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+        return track.firstElementChild.getBoundingClientRect().width + gap;
     }
-}
 
-let galleryIndex = 0;
-const galleryTotal = galleryItems.length;
-const galleryCurrent = document.getElementById('gallery-current');
-const galleryTotalLabel = document.getElementById('gallery-total');
-if (galleryTotalLabel) galleryTotalLabel.textContent = galleryTotal;
-
-function galleryIsMobile() {
-    return galleryMobileQuery.matches;
-}
-
-function galleryStepWidth() {
-    if (galleryIsMobile()) {
-        const box = document.querySelector('.slide-container');
-        return box ? box.clientWidth : 0;
+    function canMove() {
+        return track.scrollWidth > view.clientWidth + 1;
     }
-    const first = galleryWrapper ? galleryWrapper.querySelector('.slide-item') : null;
-    if (!first) return gallerySlideWidth;
-    const gap = parseFloat(window.getComputedStyle(galleryWrapper).gap) || 0;
-    return first.getBoundingClientRect().width + gap;
-}
 
-function sizeGalleryItems() {
-    const items = galleryWrapper.querySelectorAll('.slide-item');
-    if (!galleryIsMobile()) {
-        items.forEach(function (item) {
-            item.style.flex = '';
-            item.style.width = '';
-        });
-        galleryWrapper.style.gap = '';
-        return;
+    function place(x, animate) {
+        track.style.transition = animate ? "transform " + MOVE_MS + "ms ease" : "none";
+        track.style.transform = x ? "translateX(" + x + "px)" : "none";
     }
-    const width = galleryStepWidth();
-    galleryWrapper.style.gap = '0px';
-    items.forEach(function (item) {
-        item.style.flex = '0 0 ' + width + 'px';
-        item.style.width = width + 'px';
+
+    function move(dir) {
+        if (moving || !canMove()) return;
+        const animate = !calm.matches;
+        const width = step();
+        moving = true;
+        if (dir > 0) {
+            place(-width, animate);
+        } else {
+            track.prepend(track.lastElementChild);
+            place(-width, false);
+            track.getBoundingClientRect();
+            place(0, animate);
+        }
+        window.setTimeout(function () {
+            if (dir > 0) track.append(track.firstElementChild);
+            place(0, false);
+            moving = false;
+        }, animate ? MOVE_MS : 0);
+    }
+
+    function syncArrows() {
+        const on = canMove();
+        prevBtn.hidden = !on;
+        nextBtn.hidden = !on;
+    }
+
+    prevBtn.addEventListener("click", function () { move(-1); });
+    nextBtn.addEventListener("click", function () { move(1); });
+    slider.addEventListener("mouseenter", function () { paused = true; });
+    slider.addEventListener("mouseleave", function () { paused = false; });
+    slider.addEventListener("focusin", function (e) {
+        if (e.target.matches(":focus-visible")) paused = true;
     });
-}
+    slider.addEventListener("focusout", function () { paused = false; });
 
-function paintGallery(animate) {
-    sizeGalleryItems();
-    galleryWrapper.style.transition = animate ? 'transform 0.5s ease' : 'none';
-    galleryWrapper.style.transform = 'translateX(-' + (galleryIndex * galleryStepWidth()) + 'px)';
-    if (galleryCurrent) {
-        const shown = galleryIndex % galleryTotal;
-        galleryCurrent.textContent = String(shown + 1);
-    }
-}
-
-function nextGallerySlide() {
-    galleryIndex++;
-    paintGallery(true);
-    if (galleryIndex === galleryTotal) {
-        setTimeout(function () {
-            galleryIndex = 0;
-            paintGallery(false);
-        }, 500);
-    }
-}
-
-function prevGallerySlide() {
-    if (galleryIndex <= 0) {
-        galleryIndex = galleryTotal - 1;
-        paintGallery(false);
-        return;
-    }
-    galleryIndex--;
-    paintGallery(true);
-}
-
-if (galleryWrapper && galleryTotal) {
-    paintGallery(false);
-    setInterval(nextGallerySlide, 3000);
-
-    const galleryPrev = document.getElementById('gallery-prev');
-    const galleryNext = document.getElementById('gallery-next');
-    if (galleryPrev) galleryPrev.addEventListener('click', prevGallerySlide);
-    if (galleryNext) galleryNext.addEventListener('click', nextGallerySlide);
-    window.addEventListener('resize', function () {
-        galleryIndex = 0;
-        paintGallery(false);
+    let startX = null;
+    let startY = 0;
+    view.addEventListener("touchstart", function (e) {
+        paused = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+    }, { passive: true });
+    view.addEventListener("touchend", function (e) {
+        paused = false;
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        startX = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
     });
-}
+    view.addEventListener("touchcancel", function () { paused = false; startX = null; });
+
+    syncArrows();
+    window.addEventListener("resize", syncArrows);
+    window.setInterval(function () {
+        if (!paused && !document.hidden && !calm.matches) move(1);
+    }, AUTO_MS);
+})();
 
 
 /* ==========================================================================

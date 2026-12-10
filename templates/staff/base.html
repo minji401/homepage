@@ -4,42 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}관리자{% endblock %} | 헤리움 케어센터</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/staff.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     {% block extra_head %}{% endblock %}
 </head>
 <body>
 <div class="staff-shell">
-    <aside class="staff-side">
-        <a class="staff-brand" href="/staff/">헤리움 관리자</a>
-        <nav>
-            <a href="/staff/" class="{% if request.path == '/staff/' %}is-on{% endif %}"><i class="fa-solid fa-chart-line"></i> 대시보드</a>
-            <p class="staff-group">콘텐츠 관리</p>
-            <a href="/staff/posts/notice/" class="{% if slug == 'notice' or '/posts/notice/' in request.path %}is-on{% endif %}">공지사항</a>
-            <a href="/staff/posts/menu/" class="{% if slug == 'menu' or '/posts/menu/' in request.path %}is-on{% endif %}">식단표 사진</a>
-            <a href="/staff/meals/" class="{% if '/meals/' in request.path %}is-on{% endif %}">메인 식단</a>
-            <a href="/staff/posts/gallery/" class="{% if slug == 'gallery' or '/posts/gallery/' in request.path %}is-on{% endif %}">갤러리</a>
-            <a href="/staff/posts/faq/" class="{% if slug == 'faq' or '/posts/faq/' in request.path %}is-on{% endif %}">자주 묻는 질문</a>
-            <p class="staff-group">정보 관리</p>
-            <a href="/staff/members/" class="{% if '/members/' in request.path %}is-on{% endif %}">회원 관리</a>
-            <a href="/staff/password-help/" class="{% if '/password-help/' in request.path %}is-on{% endif %}">비밀번호 요청</a>
-            <a href="/staff/applications/" class="{% if '/applications/' in request.path %}is-on{% endif %}">신청 관리</a>
-            <a href="/staff/calendar/" class="{% if '/calendar/' in request.path %}is-on{% endif %}">상담·일정 캘린더</a>
-            <p class="staff-group">사이트 설정</p>
-            <a href="/staff/content/" class="{% if '/content/' in request.path %}is-on{% endif %}">사이트 정보</a>
-            <a href="/staff/usage/" class="{% if '/usage/' in request.path %}is-on{% endif %}">이용 현황·대기</a>
-            <a href="/staff/insights/" class="{% if '/insights/' in request.path %}is-on{% endif %}">검색·통계</a>
+    <aside class="staff-side" id="staffSide">
+        <div class="staff-brand-row">
+            <a class="staff-brand" href="/staff/"><span aria-hidden="true">H</span>헤리움 관리자</a>
+            <button type="button" class="staff-menu-btn" aria-expanded="false" aria-controls="staffNav">메뉴</button>
+        </div>
+        <nav id="staffNav" aria-label="관리자 메뉴">
+            <a href="/staff/"{% if request.path == '/staff/' %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-house" aria-hidden="true"></i><span>첫 화면</span></a>
+            <p class="staff-group">신청·상담</p>
+            <a href="/staff/applications/"{% if '/applications/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>신청 관리</span>{% with count=staff_waiting_count %}{% if count %}<b class="staff-badge" aria-label="대기 {{ count }}건">{{ count }}</b>{% endif %}{% endwith %}</a>
+            <a href="/staff/calendar/"{% if '/calendar/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>상담·일정 캘린더</span></a>
+            <p class="staff-group">글과 사진</p>
+            <a href="/staff/posts/notice/"{% if slug == 'notice' or '/posts/notice/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span>공지사항</span></a>
+            <a href="/staff/posts/gallery/"{% if slug == 'gallery' or '/posts/gallery/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-images" aria-hidden="true"></i><span>갤러리</span></a>
+            <a href="/staff/meals/"{% if '/meals/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-bowl-rice" aria-hidden="true"></i><span>메인 식단</span></a>
+            <a href="/staff/posts/menu/"{% if slug == 'menu' or '/posts/menu/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>식단표 사진</span></a>
+            <a href="/staff/posts/faq/"{% if slug == 'faq' or '/posts/faq/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-circle-question" aria-hidden="true"></i><span>자주 묻는 질문</span></a>
+            <p class="staff-group">회원</p>
+            <a href="/staff/members/"{% if '/members/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-users" aria-hidden="true"></i><span>회원 관리</span></a>
+            <a href="/staff/password-help/"{% if '/password-help/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-key" aria-hidden="true"></i><span>비밀번호 요청</span></a>
+            <p class="staff-group">홈페이지 설정</p>
+            <a href="/staff/content/"{% if '/content/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>메인 사진·사이트 정보</span></a>
+            <a href="/staff/usage/"{% if '/usage/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-chart-simple" aria-hidden="true"></i><span>이용 현황·대기</span></a>
+            <a href="/staff/insights/"{% if '/insights/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i><span>검색·통계</span></a>
         </nav>
     </aside>
     <div class="staff-main">
         <header class="staff-top">
-            <h1>{% block heading %}관리자{% endblock %}</h1>
+            <div><h1>{% block heading %}관리자{% endblock %}</h1>{% block lead %}{% endblock %}</div>
             <div class="staff-user">
-                <a class="btn-site" href="/main.html" target="_blank" rel="noopener">내 사이트 보기</a>
-                <span>{{ request.user.profile.name|default:request.user.username }} 관리자</span>
+                <a class="btn-site" href="/main.html" target="_blank" rel="noopener">홈페이지 보기</a>
                 <form method="post" action="/accounts/logout/" class="inline">
                     {% csrf_token %}
-                    <button type="submit">로그아웃</button>
+                    <button type="submit" class="staff-logout">로그아웃</button>
                 </form>
             </div>
         </header>

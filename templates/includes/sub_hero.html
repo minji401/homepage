@@ -1,0 +1,18 @@
+{% load cms_images %}<section class="sub-hero{% if not hero_photo %} is-plain{% endif %}">
+    {% if hero_photo %}<img class="sub-hero-photo" src="{{ hero_photo|sized:1400 }}" alt="" decoding="async">{% endif %}
+    <div class="hm-wrap">
+        {% for section in site_menu %}{% if section.slug == current_section %}<p class="sub-hero-section">{{ section.name }}</p>{% endif %}{% endfor %}
+        <h1>{{ title }}</h1>
+        {% if lead %}<p class="sub-hero-lead">{{ lead }}</p>{% endif %}
+        {% if user.is_staff and staff_url %}<a class="inline-add" href="{{ staff_url }}">{{ staff_label }}</a>{% endif %}
+    </div>
+</section>
+{% for section in site_menu %}{% if section.slug == current_section %}
+<nav class="sub-nav" aria-label="{{ section.name }} 메뉴">
+    <div class="hm-wrap">
+        {% for page in section.pages %}
+        <a href="{{ page.url }}"{% if page.url == current_page or page.url == current %} aria-current="page"{% endif %}>{{ page.name }}</a>
+        {% endfor %}
+    </div>
+</nav>
+{% endif %}{% endfor %}

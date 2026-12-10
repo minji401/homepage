@@ -28,6 +28,8 @@ urlpatterns = [
     path("", include("cms.urls")),
     path("", include("pages.urls")),
     path("main.css", serve, {"document_root": settings.BASE_DIR, "path": "main.css"}),
+    path("site.css", serve, {"document_root": settings.BASE_DIR, "path": "site.css"}),
+    path("home.css", serve, {"document_root": settings.BASE_DIR, "path": "home.css"}),
     path("sub.css", serve, {"document_root": settings.BASE_DIR, "path": "sub.css"}),
     path("auth.js", serve, {"document_root": settings.BASE_DIR, "path": "auth.js"}),
     path("mypage.js", serve, {"document_root": settings.BASE_DIR, "path": "mypage.js"}),

@@ -7,6 +7,7 @@ from django.core.cache import cache
 from django.utils import timezone
 
 from .models import (
+    CARE_PHOTOS,
     SITE_FIELD_GROUPS,
     USAGE_AS_OF_KEY,
     Banner,
@@ -16,13 +17,14 @@ from .models import (
     SearchTerm,
     SiteContent,
     UsageStat,
+    care_photo_key,
     ensure_site_info,
     ensure_usage_stats,
 )
 
 logger = logging.getLogger("herium")
 
-PUBLIC_CMS_CACHE_KEY = "herium:public_cms:v1"
+PUBLIC_CMS_CACHE_KEY = "herium:public_cms:v2"
 PUBLIC_CMS_CACHE_TTL = 60
 
 
@@ -89,6 +91,7 @@ def _default_context():
         "site_logo": "/img/logo.png",
         "site_logo_footer": "/img/logo2.png",
         "hero_photo": "",
+        "care_photos": {},
         "cms_popup": None,
         "cms_banners": [],
         "cms_notices": [],
@@ -155,6 +158,11 @@ def public_cms(request):
         hero_photo = (contents.get("hero_photo") or "").strip()
         if hero_photo and not is_staff_upload(hero_photo):
             hero_photo = ""
+        care_photos = {}
+        for slug, _name in CARE_PHOTOS:
+            photo = (contents.get(care_photo_key(slug)) or "").strip()
+            if is_staff_upload(photo):
+                care_photos[slug] = photo
         hero_path = hero_photo.split("?")[0]
         banners = []
         for banner in Banner.objects.filter(is_active=True).order_by("sort_order", "id"):
@@ -189,6 +197,7 @@ def public_cms(request):
                 "site_logo": contents.get("logo") or "/img/logo.png",
                 "site_logo_footer": contents.get("logo_footer") or "/img/logo2.png",
                 "hero_photo": hero_photo,
+                "care_photos": care_photos,
                 "cms_popup": _active_popup(),
                 "cms_banners": banners,
                 "cms_notices": notice_posts[:4],

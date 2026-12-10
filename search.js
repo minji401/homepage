@@ -451,99 +451,16 @@
         });
     }
 
-    function closeCrumbLists() {
-        document.querySelectorAll(".m-crumb-list").forEach(function (el) { el.hidden = true; });
-        document.querySelectorAll(".m-crumb-btn.is-open").forEach(function (el) { el.classList.remove("is-open"); });
-    }
-
-    function crumbButton(label, items) {
-        var wrap = document.createElement("div");
-        wrap.className = "m-crumb-drop";
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "m-crumb-btn";
-        var name = document.createElement("span");
-        name.textContent = label;
-        var icon = document.createElement("i");
-        icon.className = "fas fa-chevron-down";
-        icon.setAttribute("aria-hidden", "true");
-        btn.appendChild(name);
-        btn.appendChild(icon);
-        var list = document.createElement("div");
-        list.className = "m-crumb-list";
-        list.hidden = true;
-        items.forEach(function (item) {
-            var link = document.createElement("a");
-            link.href = item.href;
-            link.textContent = item.text;
-            if (item.text === label) link.className = "is-on";
-            list.appendChild(link);
-        });
-        btn.addEventListener("click", function (event) {
-            event.stopPropagation();
-            var willOpen = list.hidden;
-            closeCrumbLists();
-            list.hidden = !willOpen;
-            btn.classList.toggle("is-open", willOpen);
-        });
-        wrap.appendChild(btn);
-        wrap.appendChild(list);
-        return wrap;
-    }
-
-    function buildMobileCrumbs(crumb) {
-        var side = document.querySelector(".side-menu");
-        var sections = [];
-        document.querySelectorAll(".main-nav > ul > li > a").forEach(function (link) {
-            sections.push({ text: link.textContent.trim(), href: link.getAttribute("href") });
-        });
-        var pages = [];
-        if (side) {
-            side.querySelectorAll("li a").forEach(function (link) {
-                pages.push({ text: link.textContent.replace(/\s+/g, " ").trim(), href: link.getAttribute("href") });
-            });
-        }
-        if (!sections.length || !pages.length) return;
-        var sectionName = side && side.querySelector("h3") ? side.querySelector("h3").textContent.trim() : "";
-        var currentPage = "";
-        var active = side && side.querySelector("li.active a");
-        if (active) currentPage = active.textContent.replace(/\s+/g, " ").trim();
-        if (!currentPage) {
-            var matched = pages.filter(function (item) { return item.text === sectionName; })[0];
-            currentPage = matched ? matched.text : pages[0].text;
-        }
-        var home = document.querySelector(".logo a");
-        crumb.textContent = "";
-        crumb.classList.add("m-crumb");
-        var homeLink = document.createElement("a");
-        homeLink.className = "m-crumb-home";
-        homeLink.href = home ? home.getAttribute("href") : "main.html";
-        homeLink.innerHTML = '<i class="fas fa-home"></i> Home';
-        crumb.appendChild(homeLink);
-        crumb.appendChild(crumbButton(sectionName, sections));
-        crumb.appendChild(crumbButton(currentPage, pages));
-    }
-
-    function setupMobileCrumbs() {
-        var crumb = document.querySelector(".content-title .breadcrumb");
-        if (!crumb) return;
-        var original = crumb.innerHTML;
-        var mobileQuery = window.matchMedia("(max-width: 860px)");
-        function apply() {
-            if (mobileQuery.matches) {
-                if (!crumb.classList.contains("m-crumb")) buildMobileCrumbs(crumb);
-            } else if (crumb.classList.contains("m-crumb")) {
-                crumb.classList.remove("m-crumb");
-                crumb.innerHTML = original;
-            }
-        }
-        document.addEventListener("click", closeCrumbLists);
-        apply();
-        window.addEventListener("resize", apply);
+    // 휴대폰에서 옆으로 미는 하위 메뉴: 지금 페이지가 보이게 맞춘다.
+    function showCurrentSubMenu() {
+        const current = document.querySelector(".sub-nav [aria-current]");
+        if (!current) return;
+        const row = current.parentElement;
+        row.scrollLeft = current.offsetLeft - row.offsetLeft - (row.clientWidth - current.offsetWidth) / 2;
     }
 
     document.addEventListener("DOMContentLoaded", function () {
-        setupMobileCrumbs();
+        showCurrentSubMenu();
         SearchOverlay.init();
         SearchResults.init();
         bindAllMenuLink();

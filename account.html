@@ -5,25 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>내 정보 | 헤리움 케어센터</title>
     <link rel="stylesheet" href="main.css" type="text/css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    {% include "includes/site_head.html" %}
 </head>
-<body>
-<div class="top-bar">
-    <div class="user-menu">
-        <a href="login.html">로그인</a>
-        <a href="signup.html">회원가입</a>
-    </div>
-</div>
-<div class="header-top-row">
-    <div class="header-top-inner">
-        <div class="logo">
-            <a href="main.html"><img src="{{ site_logo }}" alt="홈페이지 로고"></a>
-        </div>
-    </div>
-</div>
+<body class="hm sub sub-plain">
+{% include "includes/site_header.html" %}
 <div class="auth-wrap">
     <div class="auth-inner">
         <section class="auth-hero">
@@ -89,6 +75,8 @@
         </section>
     </div>
 </div>
+{% include "includes/site_footer.html" %}
+<script src="search.js"></script>
 <script src="auth.js"></script>
 </body>
 </html>

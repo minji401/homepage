@@ -5,25 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>마이페이지 | 헤리움 케어센터</title>
     <link rel="stylesheet" href="/main.css" type="text/css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    {% include "includes/site_head.html" %}
 </head>
-<body>
-<div class="top-bar">
-    <div class="user-menu">
-        <a href="/login.html">로그인</a>
-        <a href="/signup.html">회원가입</a>
-    </div>
-</div>
-<div class="header-top-row">
-    <div class="header-top-inner">
-        <div class="logo">
-            <a href="/main.html"><img src="{{ site_logo }}" alt="홈페이지 로고"></a>
-        </div>
-    </div>
-</div>
+<body class="hm sub sub-plain">
+{% include "includes/site_header.html" %}
 
 <main class="mypage-wrap">
     {% csrf_token %}
@@ -161,35 +147,7 @@
     </section>
 </main>
 
-<footer class="footer">
-    <div class="footer-inner">
-        <div class="footer-links">
-            <a href="/privacy.html" class="highlight">개인정보처리방침</a>
-            <a href="/terms.html">이용약관</a>
-            <a href="/privacy.html#email-reject">이메일무단수집거부</a>
-            <a href="/sitemap.html">전체 메뉴</a>
-            <a href="/about/location.html">찾아오시는 길</a>
-        </div>
-        <div class="footer-info">
-            <div class="footer-logo">
-                <img src="{{ site_logo_footer }}" alt="하단 로고" loading="lazy" decoding="async">
-            </div>
-            <div class="info-text">
-                <p>
-                    <span>기관명 : {{ info.company|default:"헤리움 케어센터" }}</span>
-                    <span>주소 : {{ info.address|default:"영천시 역전로 16(완산동 1081-5)" }}</span>
-                    <span>대표자 : {{ info.owner|default:"강시중" }}</span>
-                    {% if info.biz_no %}<span>고유번호 : {{ info.biz_no }}</span>{% endif %}
-                </p>
-                <p>
-                    <span>대표전화 : {{ info.phone|default:"054-334-9986" }}</span>
-                    <span>팩스 : {{ info.fax|default:"054-334-9985" }}</span>
-                    {% if info.email %}<span>이메일 : {{ info.email }}</span>{% endif %}
-                </p>
-            </div>
-        </div>
-    </div>
-</footer>
+{% include "includes/site_footer.html" %}
 
 <div class="consult-done-overlay" id="cancelAppModal" hidden>
     <div class="consult-done-box" role="dialog" aria-modal="true" aria-labelledby="cancelAppTitle">
@@ -208,6 +166,7 @@
         </div>
     </div>
 </div>
+<script src="/search.js"></script>
 <script src="/auth.js"></script>
 <script src="/page.js"></script>
 <script src="/mypage.js"></script>

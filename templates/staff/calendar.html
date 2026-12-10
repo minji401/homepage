@@ -3,7 +3,7 @@
 {% block heading %}상담·일정 캘린더{% endblock %}
 {% block content %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css">
-<style>#careCalendar { min-height: 640px; background: #fff; border: 1px solid #eee8dc; border-radius: 14px; padding: 8px; }</style>
+<style>#careCalendar { min-height: 640px; background: #fff; border: 1px solid #efe6d6; border-radius: 20px; padding: 20px; }</style>
 <div class="cal-layout">
     <aside class="cal-pending">
         <h2>대기/미확정</h2>
@@ -82,6 +82,7 @@
         calendar = new FullCalendar.Calendar(document.getElementById("careCalendar"), {
         initialView: "dayGridMonth",
         locale: "ko",
+        buttonText: { today: "오늘", month: "월", week: "주", day: "일" },
         headerToolbar: { left: "prev,next today", center: "title", right: "dayGridMonth,timeGridWeek,timeGridDay" },
         editable: true,
         droppable: true,

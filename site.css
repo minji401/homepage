@@ -1,0 +1,128 @@
+/* ==========================================================================
+   모든 화면 공통: 색, 머리말, 바닥글 (메인은 home.css, 하위 페이지는 sub.css)
+   ========================================================================== */
+.hm {
+    --ink: #3a332c;
+    --ink-soft: #5e5347;
+    --brown: #5a4632;
+    --gold: #a8844a;
+    --gold-ink: #7a5c2e;
+    --line: #efe6d6;
+    --line-strong: #d9c7a8;
+    --cream: #f6f0e4;
+    --paper: #fffdf9;
+    --photo: #ede3d3;
+    --serif: 'Gowun Batang', 'Batang', serif;
+    font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: #fbf8f3;
+    word-break: keep-all;
+}
+body.hm { display: block; }
+.hm h1, .hm h2 { font-family: var(--serif); font-weight: 700; }
+.hm [hidden] { display: none !important; }
+.hm-top a, .hm-header a, .hm-callbar a { color: inherit; text-decoration: none; }
+.hm-header img, .hm-header svg, .hm-callbar svg { display: block; }
+.hm-wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+.hm a:focus-visible, .hm button:focus-visible { outline: 3px solid var(--gold-ink); outline-offset: 3px; }
+.hm-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 1px solid var(--brown); border-radius: 999px; font-size: 17px; font-weight: 500; transition: background-color .2s; }
+.hm main .hm-btn { color: var(--brown); background: var(--paper); }
+.hm main .hm-btn:hover { background: var(--cream); }
+.hm main .hm-btn-fill { color: #fff; background: var(--brown); }
+.hm main .hm-btn-fill:hover { background: #463624; }
+
+/* 맨 위 작은 메뉴 */
+.hm-top { background: var(--cream); font-size: 15px; color: var(--ink-soft); }
+.hm-top .hm-wrap { min-height: 42px; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 22px; }
+.hm-top a { padding: 8px 0; }
+.hm-top a:hover { color: var(--gold-ink); text-decoration: underline; }
+.hm-top .user-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; font-size: 15px; color: inherit; }
+.hm-top .user-menu a, .hm-top .user-menu .user-name { margin: 0; }
+.hm-top .user-menu .user-name { color: var(--gold-ink); }
+
+/* 로고와 주 메뉴 */
+.hm-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+.hm-header::after { display: none; }
+.hm-header > .hm-wrap { min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.hm-header .logo img { height: 76px; margin-left: -22px; mix-blend-mode: multiply; }
+.hm-nav > ul { display: flex; list-style: none; gap: 6px; }
+.hm-nav > ul > li { position: relative; }
+.hm-nav > ul > li > a { display: block; padding: 18px; font-size: 18px; font-weight: 500; white-space: nowrap; }
+.hm-nav > ul > li > a:hover, .hm-nav > ul > li:focus-within > a { color: var(--gold-ink); }
+.hm-drop { position: absolute; top: 100%; left: 50%; min-width: 220px; padding: 10px; list-style: none; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 28px rgba(90, 70, 50, .1); transform: translateX(-50%); visibility: hidden; opacity: 0; transition: opacity .15s, visibility .15s; z-index: 20; }
+.hm-nav > ul > li:hover .hm-drop, .hm-nav > ul > li:focus-within .hm-drop { visibility: visible; opacity: 1; }
+.hm-drop a { display: block; padding: 10px 16px; border-radius: 12px; font-size: 16px; white-space: nowrap; }
+.hm-drop a:hover { background: var(--cream); color: var(--gold-ink); }
+.hm-tel { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: #f3eadb; font-size: 18px; font-weight: 700; white-space: nowrap; }
+.hm .hm-tel { color: var(--brown); }
+
+.hm-nav a.is-on { color: var(--gold-ink); }
+
+/* 맨 아래 */
+.hm .footer { margin-top: 0; padding: 48px 0; background: #4a4037; color: #ddd3c4; font-size: 15px; }
+.hm .footer-inner { width: 100%; max-width: 1240px; padding: 0 32px; }
+.hm .footer-links { flex-wrap: wrap; gap: 10px 26px; border-color: #6a5d50; }
+.hm .footer-links a { color: #ddd3c4; }
+.hm .footer-links a.highlight { color: #fff; }
+.hm .info-text span:not(:last-child)::after { color: #8c7f70; }
+.hm-callbar { display: none; }
+
+/* 로그인·마이페이지·검색·전체 메뉴 */
+.sub-plain .auth-wrap { background: none; padding: 64px 20px 88px; font-family: inherit; }
+.sub-plain .auth-inner { max-width: 480px; }
+.sub-plain .auth-hero h1, .sub-plain .mypage-hero h1 { font-family: var(--serif); color: var(--brown); }
+.sub-plain .auth-hero .eyebrow { border-color: var(--line-strong); background: var(--cream); }
+.sub-plain .auth-card { padding: 38px 34px; background: var(--paper); box-shadow: none; }
+.sub-plain .auth-input input, .sub-plain .auth-field select, .sub-plain .auth-field textarea { min-height: 56px; border-color: var(--line-strong); border-radius: 14px; background: #fff; font-size: 17px; }
+.sub-plain .auth-submit { height: 58px; border-radius: 999px; box-shadow: none; font-size: 18px; }
+.sub-plain .auth-links { flex-wrap: wrap; }
+.sub-plain .mypage-hero { background: none; border: 0; }
+.sub-plain .mypage-card { background: var(--paper); border-color: var(--line); border-radius: 24px; box-shadow: none; }
+.sub-plain .mypage-card h2 { font-size: 24px; color: var(--ink); }
+.sub-plain .search-page, .sub-plain .sitemap-page { width: 100%; max-width: 1240px; margin: 0 auto; padding: 56px 32px 88px; }
+.sub-plain .search-page-head { border-bottom: 1px solid var(--line-strong); }
+.sub-plain .search-page-head h2 { font-size: 36px; color: var(--brown); }
+.sub-plain .sitemap-grid { border: 0; background: none; gap: 20px; }
+.sub-plain .sitemap-col { padding: 30px 26px; min-height: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
+.sub-plain .sitemap-col h3 { margin-bottom: 14px; font-family: var(--serif); font-size: 23px; letter-spacing: 0; color: var(--brown); }
+.sub-plain .sitemap-col li a { font-size: 17px; }
+.sub-plain .search-filter-box { border: 0; border-radius: 24px; background: var(--cream); }
+.sub-plain .search-filter-keyword input[type="search"], .sub-plain .search-filter-submit { height: 54px; border-color: var(--line-strong); border-radius: 999px; font-size: 17px; }
+.sub-plain .popular-box { border-radius: 20px; }
+
+@media (max-width: 1180px) {
+    .hm-header > .hm-wrap { gap: 12px; }
+    .hm-header .logo img { height: 64px; }
+    .hm-nav > ul > li > a { padding: 18px 10px; font-size: 17px; }
+}
+@media (max-width: 860px) {
+    .hm { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+    .hm-wrap, .hm .footer-inner { padding-left: 20px; padding-right: 20px; }
+    .hm-nav { display: none; }
+    .hm-header > .hm-wrap { min-height: 76px; }
+    .hm-header .logo img { height: 56px; margin-left: -12px; }
+    .hm-tel { padding: 0 16px; font-size: 17px; }
+    .hm-top .hm-wrap, .hm-top .user-menu { column-gap: 16px; }
+    .hm .footer { padding: 36px 0; }
+    .sub-plain .search-page, .sub-plain .sitemap-page { padding: 40px 20px 60px; }
+    .sub-plain .auth-wrap { padding: 44px 16px 60px; }
+    .sub-plain .auth-card { padding: 30px 22px; }
+    .sub-plain .search-page-head h2 { font-size: 30px; }
+    .sub-plain .search-layout { flex-direction: column; }
+    .sub-plain .popular-box { width: 100%; }
+    .sub-plain .search-result-main { width: 100%; }
+    .hm .footer-sns { margin-left: 0; width: 100%; }
+    .hm-callbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: flex; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
+    .hm-callbar a { flex: 1; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--brown); border-radius: 999px; font-size: 18px; font-weight: 700; }
+    .hm-callbar a { color: var(--brown); }
+    .hm-callbar .hm-btn-fill { background: var(--brown); color: #fff; }
+}
+@media (max-width: 380px) {
+    .hm-header .hm-tel svg { display: none; }
+    .hm-header .logo img { height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hm * { transition: none !important; }
+}

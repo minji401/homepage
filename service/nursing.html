@@ -9,150 +9,19 @@
     <link rel="stylesheet" href="../main.css" type="text/css">
     <!-- 서브 영역(서브배너, 사이드바, 본문정렬)을 적용하기 위해 불러옴 -->
     <link rel="stylesheet" href="../sub.css" type="text/css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    {% include "includes/site_head.html" %}
 </head>
-<body>
+<body class="hm sub">
 
-<!-- 1. 최상단 영역 (기존 유지) -->
-<div class="top-bar">
-    <div class="user-menu">
-        <a href="../login.html">로그인</a>
-        <a href="../signup.html">회원가입</a>
-    </div>
-</div>
+{% include "includes/site_header.html" %}
 
-<!-- 상단 로고 및 유틸리티 영역 (흰색 배경 또는 독립된 줄) -->
-<div class="header-top-row">
-    <div class="header-top-inner">
-        <!-- 로고 -->
-        <div class="logo">
-            <a href="../main.html"><img src="{{ site_logo }}" alt="홈페이지 로고"></a>
-        </div>
+{% include "includes/sub_hero.html" with title="요양원" lead="영천 요양원 입소와 치매전담 케어를 안내합니다." %}
 
-        <!-- 우측 검색 & 전체메뉴 -->
-        <div class="header-right">
-            <a href="#" class="js-open-search" aria-expanded="false" aria-controls="searchOverlay"><i class="fas fa-search"> 검색</i></a>
-            <a class="sp" href="../sitemap.html">
-                <span class="all-menu-btn" title="전체 메뉴" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                </span>
-                <span>전체 메뉴</span>
-            </a>
-        </div>
-    </div>
-</div>
-
-<!-- 3. 메인 내비게이션 (기존 유지) -->
-<header>
-    <div class="header-inner">
-        <nav class="main-nav">
-            <ul>
-                <li><a href="../about/about.html">기관 소개</a>
-                    <ul class="dropdown">
-                        <li><a href="../about/about.html">인사말</a></li>
-                        <li><a href="../about/facility.html">시설 둘러보기</a></li>
-                        <li><a href="../about/location.html">오시는 길</a></li>
-                        <li><a href="../about/organization.html">조직표</a></li>
-                        <li><a href="../about/disclosure.html">경영공시</a></li>
-                        <li><a href="../about/system.html">제도소개</a></li>
-                        <li><a href="../about/partners.html">협력기관</a></li>
-                    </ul>
-                </li>
-                <li><a href="nighttime.html">서비스 안내</a>
-                    <ul class="dropdown">
-                        <li><a href="nighttime.html">주야간보호</a></li>
-                        <li><a href="nursing.html">요양원</a></li>
-                        <li><a href="home_visit.html">가정방문급여</a></li>
-                        <li><a href="medical.html">의료기</a></li>
-                    </ul>
-                </li>
-                <li><a href="../admission/procedure.html">이용 방법</a>
-                    <ul class="dropdown">
-                        <li><a href="../admission/procedure.html">서비스 이용 절차</a></li>
-                        <li><a href="../admission/fees.html">이용 요금 및 급여 안내</a></li>
-                        <li><a href="../admission/status.html">이용 현황</a></li>
-                        <li><a href="../admission/waitlist.html">대기자 명단</a></li>
-                        <li><a href="../admission/period.html">장기요양등급 신청 안내</a></li>
-                        <li><a href="../admission/tour.html">시설 방문/견학 신청</a></li>
-                        <li><a href="../admission/requirements.html">입소 준비물 및 유의사항</a></li>
-                    </ul>
-                </li>
-                <li><a href="../volunteer/intro.html">사랑나눔</a>
-                    <ul class="dropdown">
-                        <li><a href="../volunteer/intro.html">자원봉사</a></li>
-                        <li><a href="../volunteer/application.html">후원</a></li>
-                    </ul>
-                </li>
-                <li><a href="../community/notice.html">기관 소식</a>
-                    <ul class="dropdown">
-                        <li><a href="../community/notice.html">공지사항</a></li>
-                        <li><a href="../community/gallery.html">활동 갤러리</a></li>
-                        <li><a href="../community/menu.html">주간 식단표</a></li>
-                        <li><a href="../community/faq.html">자주 묻는 질문</a></li>
-                        <li><a href="../community/inquiry.html">1:1 상담 및 문의</a></li>
-                    </ul>
-                </li>
-            </ul>
-        </nav>
-    </div>
-    <div class="search-overlay" id="searchOverlay" hidden>
-        <div class="search-overlay-inner">
-            <form class="search-overlay-form js-search-form" action="../search.html" method="get">
-                <div class="search-overlay-field">
-                    <input type="search" name="q" class="js-overlay-input" placeholder="검색어를 입력해 주세요" autocomplete="off">
-                    <button type="submit" class="search-overlay-submit" aria-label="검색"><i class="fas fa-search"></i></button>
-                </div>
-                <div class="search-recommend">
-                    <strong>추천검색어</strong>
-                    <div class="search-recommend-tags">
-                        <a href="../search.html?q=입소안내">입소안내</a>
-                        <a href="../search.html?q=이용요금">이용요금</a>
-                        <a href="../search.html?q=주야간보호">주야간보호</a>
-                        <a href="../search.html?q=방문요양">방문요양</a>
-                        <a href="../search.html?q=오시는 길">오시는 길</a>
-                        <a href="../search.html?q=자원봉사">자원봉사</a>
-                        <a href="../search.html?q=식단표">식단표</a>
-                    </div>
-                </div>
-            </form>
-            <button type="button" class="search-overlay-close js-close-search" aria-label="검색창 닫기">
-                <i class="fas fa-times"></i>
-                <span>닫기</span>
-            </button>
-        </div>
-    </div>
-</header>
-
-<!-- 4. 서브 페이지 배너 (너비는 꽉 채우고 높이는 짧게) -->
-<div class="sub-visual">
-    <div class="sub-visual-text">
-        <h2>요양원</h2>
-        <p>영천 요양원 입소와 치매전담 케어를 안내합니다.</p>
-    </div>
-</div>
-
-<!-- 5. 본문 영역 (좌측 메뉴 + 우측 공지사항) -->
 <div class="sub-container">
     
-    <!-- 5-1. 왼쪽 사이드 메뉴 -->
-        <aside class="side-menu">
-        <h3>서비스 안내</h3>
-        <ul>
-            <li><a href="nighttime.html">주야간보호 <i class="fas fa-chevron-right"></i></a></li>
-            <li class="active"><a href="nursing.html">요양원 <i class="fas fa-chevron-right"></i></a></li>
-            <li><a href="home_visit.html">가정방문급여 <i class="fas fa-chevron-right"></i></a></li>
-            <li><a href="medical.html">의료기 <i class="fas fa-chevron-right"></i></a></li>
-        </ul>
-    </aside>
 
-    <!-- 5-2. 오른쪽 세부사항 및 공지사항 본문 -->
     <main class="sub-content">
-        <div class="content-title">
-            <h2>요양원</h2>
-            <div class="breadcrumb">
-                <span><i class="fas fa-home"></i> Home</span> &gt; <span>서비스 안내</span> &gt; <strong>요양원</strong>
-            </div>
-        </div>
 
         <div class="page-body">
             <p class="page-lead">영천 요양원에서 24시간 입소 생활과 치매전담형 유닛을 함께 운영합니다.</p>
@@ -166,25 +35,13 @@
             <div class="tab-panel is-active" id="tab-custom">
                 <p class="page-lead">맞춤형 케어는 신체·인지 기능에 따라 5종의 유닛으로 배정하고, 4개 영역 프로그램과 11개 부문 서비스를 조합해 개인별 케어 포인트를 정합니다. (예시 구성)</p>
                 <div class="kp-box">
-                    <div><i class="fa-regular fa-circle"></i><span><strong>5 Unit</strong><br>신체·인지 기능에 따른 5종 유닛</span></div>
-                    <div><i class="fa-regular fa-circle"></i><span><strong>4 Program</strong><br>4개 영역 프로그램</span></div>
-                    <div><i class="fa-regular fa-circle"></i><span><strong>11 Services</strong><br>11개 부문 서비스</span></div>
-                    <div><i class="fa-regular fa-circle"></i><span><strong>70 Keypoint</strong><br>개인별 케어 포인트</span></div>
+                    <div><i class="fa-regular fa-circle"></i><span><strong>5가지 유닛</strong><br>신체·인지 기능에 따른 5종 유닛</span></div>
+                    <div><i class="fa-regular fa-circle"></i><span><strong>4가지 프로그램</strong><br>4개 영역 프로그램</span></div>
+                    <div><i class="fa-regular fa-circle"></i><span><strong>11가지 서비스</strong><br>11개 부문 서비스</span></div>
+                    <div><i class="fa-regular fa-circle"></i><span><strong>70가지 케어</strong><br>개인별 케어 포인트</span></div>
                 </div>
 
-                <p class="section-label">유닛 (5 Unit)</p>
-                <div class="wheel-wrap">
-                    <div class="pie pie-5">
-                        <div class="pie-labels">
-                            <b>기능회복형</b>
-                            <b>전문간호형</b>
-                            <b>관계회복형</b>
-                            <b>인지향상형</b>
-                            <b>치매전담형</b>
-                        </div>
-                        <span class="hub">5 UNIT</span>
-                    </div>
-                </div>
+                <p class="section-label">다섯 가지 유닛</p>
                 <ul class="unit-desc">
                     <li><strong>인지향상형</strong>경도 변화 및 인지 향상을 목표로 하는 유닛</li>
                     <li><strong>관계회복형</strong>입소 후 소통과 관계 강화, 인지기능 유지를 돕는 유닛</li>
@@ -193,25 +50,15 @@
                     <li><strong>전문간호형</strong>의료·간호 필요가 높은 어르신을 위한 유닛</li>
                 </ul>
 
-                <p class="section-label">프로그램 (4 Program)</p>
+                <p class="section-label">네 가지 프로그램</p>
                 <p>신체·인지 기능을 기준으로 특성화한 4개 영역 프로그램입니다.</p>
-                <div class="program-wheel">
-                    <div class="program-side">
-                        <h4>생활지원</h4>
-                        <ul><li>일상지원 서비스</li><li>신체지원 서비스</li><li>영양급식 서비스</li></ul>
-                        <h4>가족지원 및 특화</h4>
-                        <ul><li>가족지원 서비스</li><li>특화 서비스</li><li>임종돌봄 서비스</li></ul>
-                    </div>
-                    <div class="pie pie-4"><span class="hub">4 Types<br>PROGRAM</span></div>
-                    <div class="program-side">
-                        <h4>기능유지 및 증진</h4>
-                        <ul><li>건강증진 서비스</li><li>기능회복 서비스</li><li>인지향상 서비스</li></ul>
-                        <h4>여가 및 정서</h4>
-                        <ul><li>여가지원 서비스</li><li>정서지원 서비스</li></ul>
-                    </div>
+                <div class="program-cards">
+                    <div><h4>생활지원</h4><ul><li>일상지원 서비스</li><li>신체지원 서비스</li><li>영양급식 서비스</li></ul></div>
+                    <div><h4>기능유지 및 증진</h4><ul><li>건강증진 서비스</li><li>기능회복 서비스</li><li>인지향상 서비스</li></ul></div>
+                    <div><h4>여가 및 정서</h4><ul><li>여가지원 서비스</li><li>정서지원 서비스</li></ul></div>
+                    <div><h4>가족지원 및 특화</h4><ul><li>가족지원 서비스</li><li>특화 서비스</li><li>임종돌봄 서비스</li></ul></div>
                 </div>
-
-                <p class="section-label">서비스 (11 Services)</p>
+                <p class="section-label">열한 가지 서비스</p>
                 <div class="svc-groups">
                     <div class="svc-group g1">
                         <h4><i></i>일상지원서비스</h4>
@@ -335,46 +182,12 @@
                 <p class="page-note">게시글은 예시입니다. 실제 월간표로 교체하시면 됩니다.</p>
             </div>
         </div>
+        {% include "includes/sub_cta.html" %}
     </main>
 
 </div>
 
-<!-- 6. 푸터 영역 (기존 유지) -->
-<footer class="footer">
-    <div class="footer-inner">
-        <div class="footer-links">
-            <a href="../privacy.html" class="highlight">개인정보처리방침</a>
-            <a href="../terms.html">이용약관</a>
-            <a href="#">이메일무단수집거부</a>
-            <a href="../sitemap.html">전체 메뉴</a>
-            <a href="../about/location.html">찾아오시는 길</a>
-            <div class="footer-sns">
-                <a href="{% firstof info.blog_url "#" %}" class="footer-sns-btn" title="블로그" aria-label="블로그"><span>b</span></a>
-                <a href="{% firstof info.instagram_url "#" %}" class="footer-sns-btn" title="인스타그램" aria-label="인스타그램"><i class="fa-brands fa-instagram"></i></a>
-                <a href="medical.html" class="footer-sns-btn" title="의료기 판매" aria-label="의료기 판매"><i class="fa-solid fa-kit-medical"></i></a>
-            </div>
-        </div>
-        
-        <div class="footer-info">
-            <div class="footer-logo">
-                <img src="{{ site_logo_footer }}" alt="하단 로고">
-            </div>
-            <div class="info-text">
-                <p>
-                    <span>기관명 : {{ info.company|default:"헤리움 케어센터" }}</span>
-                    <span>주소 : {{ info.address|default:"영천시 역전로 16(완산동 1081-5)" }}</span>
-                    <span>대표자 : {{ info.owner|default:"강시중" }}</span>
-                    <span>사업자등록번호 : {{ info.biz_no|default:"123-45-67890" }}</span>
-                </p>
-                <p>
-                    <span>대표전화 : {{ info.phone|default:"054-334-9986" }}</span>
-                    <span>팩스 : {{ info.fax|default:"054-334-9985" }}</span>
-                    <span>이메일 : {{ info.email|default:"info@example.com" }}</span>
-                </p>
-            </div>
-        </div>
-    </div>
-</footer>
+{% include "includes/site_footer.html" %}
 <script src="../search.js"></script>
 <script src="../auth.js"></script>
 <script src="../page.js"></script>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% load cms_images %}<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -30,13 +30,11 @@
     }
     </script>
     <link rel="stylesheet" href="main.css" type="text/css">
+    {% include "includes/site_head.html" %}
+    <link rel="stylesheet" href="home.css" type="text/css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <!-- Google Fonts: Noto Serif KR 불러오기 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="hm home">
 {% if cms_popup %}
 <div class="site-popup" id="sitePopup" data-hide-key="herium_popup_{{ cms_popup.pk }}_{{ cms_popup.updated_at|date:'YmdHis' }}">
     <div class="site-popup-box">
@@ -51,316 +49,153 @@
 </div>
 {% endif %}
 
-<div class="top-bar">
-    <div class="user-menu">
-        <a href="login.html">로그인</a>
-        <a href="signup.html">회원가입</a>
-    </div>
-</div>
+{% include "includes/site_header.html" %}
 
-<!-- 상단 로고 및 유틸리티 영역 (흰색 배경 또는 독립된 줄) -->
-<div class="header-top-row">
-    <div class="header-top-inner">
-        <!-- 로고 -->
-        <div class="logo">
-            <a href="main.html"><img src="{{ site_logo }}" alt="헤리움 케어센터, 영천 요양원·주야간보호"></a>
-        </div>
-
-        <!-- 우측 검색 & 전체메뉴 -->
-        <div class="header-right">
-            <a href="#" class="js-open-search" aria-expanded="false" aria-controls="searchOverlay"><i class="fas fa-search"> 검색</i></a>
-            <a class="sp" href="sitemap.html">
-                <span class="all-menu-btn" title="전체 메뉴" aria-hidden="true">
-                    <span></span><span></span><span></span>
-                </span>
-                <span>전체 메뉴</span>
-            </a>
+<main>
+<section class="hm-hero{% if not hero_photo %} is-plain{% endif %}">
+    {% if hero_photo %}<img class="hm-hero-photo" src="{{ hero_photo|sized:1800 }}" alt="" fetchpriority="high" decoding="async">{% endif %}
+    <div class="hm-wrap">
+        <div class="hm-hero-text">
+            <p class="hm-hero-eyebrow">어르신의 오늘이 더 편안하도록</p>
+            <h1>{% if cms.main_headline %}{{ cms.main_headline|safe }}{% else %}따스한 손길로 전하는 사랑,<br>헤리움이 함께합니다.{% endif %}</h1>
+            <p class="hm-hero-lead">평가 A 장기요양기관 헤리움 케어센터가 가족의 마음으로 언제나 곁에 있겠습니다.</p>
+            <div class="hm-hero-btns">
+                <a class="hm-btn hm-btn-fill" href="about/facility.html">시설 둘러보기</a>
+                <a class="hm-btn" href="community/inquiry.html">입소 상담 신청</a>
+            </div>
+            <a class="hm-hero-tel" href="tel:{{ info.phone|default:'054-334-9986' }}"><span>상담 전화</span><strong>{{ info.phone|default:'054-334-9986' }}</strong></a>
         </div>
     </div>
-</div>
+</section>
 
-<!-- 회색 띠 배경이 들어가는 네비게이션 영역 -->
-<header>
-    <div class="header-inner">
-        <nav class="main-nav">
-            <ul>
-                <li><a href="about/about.html">기관 소개</a>
-                    <ul class="dropdown">
-                        <li><a href="about/about.html">인사말</a></li>
-                        <li><a href="about/facility.html">시설 둘러보기</a></li>
-                        <li><a href="about/location.html">오시는 길</a></li>
-                        <li><a href="about/organization.html">조직표</a></li>
-                        <li><a href="about/disclosure.html">경영공시</a></li>
-                        <li><a href="about/system.html">제도소개</a></li>
-                        <li><a href="about/partners.html">협력기관</a></li>
-                    </ul>
-                </li>
-                <li><a href="service/nighttime.html">서비스 안내</a>
-                    <ul class="dropdown">
-                        <li><a href="service/nighttime.html">주야간보호</a></li>
-                        <li><a href="service/nursing.html">요양원</a></li>
-                        <li><a href="service/home_visit.html">가정방문급여</a></li>
-                        <li><a href="service/medical.html">의료기</a></li>
-                    </ul>
-                </li>
-                <li><a href="admission/procedure.html">이용 방법</a>
-                    <ul class="dropdown">
-                        <li><a href="admission/procedure.html">서비스 이용 절차</a></li>
-                        <li><a href="admission/fees.html">이용 요금 및 급여 안내</a></li>
-                        <li><a href="admission/status.html">이용 현황</a></li>
-                        <li><a href="admission/waitlist.html">대기자 명단</a></li>
-                        <li><a href="admission/period.html">장기요양등급 신청 안내</a></li>
-                        <li><a href="admission/tour.html">시설 방문/견학 신청</a></li>
-                        <li><a href="admission/requirements.html">입소 준비물 및 유의사항</a></li>
-                    </ul>
-                </li>
-                <li><a href="volunteer/intro.html">사랑나눔</a>
-                    <ul class="dropdown">
-                        <li><a href="volunteer/intro.html">자원봉사</a></li>
-                        <li><a href="volunteer/application.html">후원</a></li>
-                    </ul>
-                </li>
-                <li><a href="community/notice.html">기관 소식</a>
-                    <ul class="dropdown">
-                        <li><a href="community/notice.html">공지사항</a></li>
-                        <li><a href="community/gallery.html">활동 갤러리</a></li>
-                        <li><a href="community/menu.html">주간 식단표</a></li>
-                        <li><a href="community/faq.html">자주 묻는 질문</a></li>
-                        <li><a href="community/inquiry.html">1:1 상담 및 문의</a></li>
-                    </ul>
-                </li>
-            </ul>
-        </nav>
+<nav class="hm-quick" aria-label="자주 찾는 메뉴">
+    <div class="hm-quick-in">
+        <a href="admission/period.html">
+            <span class="hm-quick-icon"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><circle cx="9" cy="11" r="2"/><path d="M6.5 15.5c.6-1.3 1.5-2 2.5-2s1.9.7 2.5 2M14 10h4M14 13h3"/></svg></span>
+            <span><strong>등급 신청</strong><small>장기요양등급 신청 방법</small></span>
+        </a>
+        <a href="admission/tour.html">
+            <span class="hm-quick-icon"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8l8-4 8 4v12"/><path d="M10 20v-6h4v6M3 20h18"/></svg></span>
+            <span><strong>시설 견학</strong><small>방문 날짜 신청</small></span>
+        </a>
+        <a href="community/inquiry.html">
+            <span class="hm-quick-icon"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
+            <span><strong>상담 문의</strong><small>온라인 1:1 상담</small></span>
+        </a>
+        <a href="about/location.html">
+            <span class="hm-quick-icon"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <span><strong>오시는 길</strong><small>영천시 역전로 16</small></span>
+        </a>
     </div>
-    <div class="search-overlay" id="searchOverlay" hidden>
-        <div class="search-overlay-inner">
-            <form class="search-overlay-form js-search-form" action="search.html" method="get">
-                <div class="search-overlay-field">
-                    <input type="search" name="q" class="js-overlay-input" placeholder="검색어를 입력해 주세요" autocomplete="off">
-                    <button type="submit" class="search-overlay-submit" aria-label="검색"><i class="fas fa-search"></i></button>
-                </div>
-                <div class="search-recommend">
-                    <strong>추천검색어</strong>
-                    <div class="search-recommend-tags">
-                        <a href="search.html?q=입소안내">입소안내</a>
-                        <a href="search.html?q=이용요금">이용요금</a>
-                        <a href="search.html?q=주야간보호">주야간보호</a>
-                        <a href="search.html?q=방문요양">방문요양</a>
-                        <a href="search.html?q=오시는 길">오시는 길</a>
-                        <a href="search.html?q=자원봉사">자원봉사</a>
-                        <a href="search.html?q=식단표">식단표</a>
-                    </div>
-                </div>
-            </form>
-            <button type="button" class="search-overlay-close js-close-search" aria-label="검색창 닫기">
-                <i class="fas fa-times"></i>
-                <span>닫기</span>
-            </button>
+</nav>
+
+<div class="hm-wrap hm-news">
+    <section class="hm-notice" aria-labelledby="hmNotice">
+        <div class="hm-notice-head">
+            <h2 id="hmNotice">공지사항</h2>
+            <a class="hm-more" href="community/notice.html">더보기 ›</a>
         </div>
-    </div>
-</header>
-
-<div class="main-visual-row">
-    <div class="box{% if hero_photo %} has-hero-photo{% endif %}"{% if hero_photo %} style="--hero-photo: url('{{ hero_photo }}?v={{ img_v }}')"{% endif %}>
-        <div>
-            <h1>{% if cms.main_headline %}{{ cms.main_headline|safe }}{% else %}<span>따스한 손길</span>로 전하는 <span>사랑</span>,<br><span>헤리움 케어센터</span>가 함께합니다.{% endif %}</h1>
-        </div>
-
-        <!-- 퀵 아이콘 이미지를 FontAwesome 아이콘으로 변경 -->
-        <div class="quick-icons">
-            <a href="admission/period.html" class="menu-item">
-                <i class="fa-solid fa-id-card" style="font-size: 50px; color: #b38b4d; margin-bottom: 6px;"></i>
-                <span>등급신청</span>
-            </a>
-            <a href="admission/tour.html" class="menu-item">
-                <i class="fa-solid fa-door-open" style="font-size: 50px; color: #b38b4d; margin-bottom: 6px;"></i>
-                <span>시설견학</span>
-            </a>
-            <a href="community/inquiry.html" class="menu-item">
-                <i class="fa-solid fa-headset" style="font-size: 50px; color: #b38b4d; margin-bottom: 6px;"></i>
-                <span>상담문의</span>
-            </a>
-            <a href="about/location.html" class="menu-item">
-                <i class="fa-solid fa-location-dot" style="font-size: 50px; color: #b38b4d; margin-bottom: 6px;"></i>
-                <span>오시는 길</span>
-            </a>
-        </div>
-
-        <div class="hero-call">
-            <h2 class="hero-phone-num"><a href="tel:{{ info.phone|default:'054-334-9986' }}">{{ info.phone|default:"054-334-9986" }}</a></h2>
-            <i class="fa-solid fa-phone call hero-phone-icon" aria-hidden="true"></i>
-        </div>
-
-        <div class="box2"></div>
-    </div>
-
-    {% if cms_banners %}
-    <div class="main-slider">
-        <div class="slider-wrapper">
-            {% for banner in cms_banners %}
-            <div class="slider-item"><img src="{{ banner.image }}?v={{ img_v }}" alt="{{ banner.title }}" decoding="async"></div>
+        <ul>
+            {% for notice in cms_notices %}
+            <li><a href="/community/post/{{ notice.id }}/"><span class="hm-notice-title">{% if notice.is_pinned %}<b>중요</b>{% endif %}{{ notice.title }}</span><time datetime="{{ notice.created_at|date:'Y-m-d' }}">{{ notice.created_at|date:"Y.m.d" }}</time></a></li>
+            {% empty %}
+            <li class="hm-empty">등록된 공지사항이 없습니다.</li>
             {% endfor %}
-        </div>
-        <div class="slider-controls">
-            <div class="slider-counter">
-                <span id="slide-current">1</span> / <span id="slide-total">{{ cms_banners|length }}</span>
-            </div>
-            <div class="control-buttons">
-                <button id="slider-prev" class="slider-btn" type="button" aria-label="이전 배너"><i class="fas fa-chevron-left"></i></button>
-                <button id="slider-toggle" class="slider-btn" type="button" aria-label="배너 자동재생"><i class="fas fa-pause"></i></button>
-                <button id="slider-next" class="slider-btn" type="button" aria-label="다음 배너"><i class="fas fa-chevron-right"></i></button>
-            </div>
-        </div>
-    </div>
-    {% endif %}
-
-    <nav class="m-shortcuts" aria-label="자주 찾는 메뉴">
-        <a href="service/nighttime.html"><i class="fa-solid fa-cloud-sun"></i><span>주야간보호</span></a>
-        <a href="service/nursing.html"><i class="fa-solid fa-house-medical"></i><span>요양원</span></a>
-        <a href="admission/period.html"><i class="fa-solid fa-id-card"></i><span>등급신청</span></a>
-        <a href="admission/tour.html"><i class="fa-solid fa-door-open"></i><span>시설견학</span></a>
-        <a href="community/inquiry.html"><i class="fa-solid fa-headset"></i><span>상담문의</span></a>
-        <a href="about/location.html"><i class="fa-solid fa-location-dot"></i><span>오시는 길</span></a>
-        <a href="admission/fees.html"><i class="fa-solid fa-won-sign"></i><span>이용요금</span></a>
-        <a href="community/menu.html"><i class="fa-solid fa-utensils"></i><span>식단표</span></a>
-    </nav>
+        </ul>
+    </section>
+    <section class="hm-hours" aria-labelledby="hmHours">
+        <h2 id="hmHours">상담·면회 시간</h2>
+        <dl>
+            {% if info.hours %}<div><dt>상담</dt><dd>{{ info.hours }}</dd></div>{% endif %}
+            {% if info.visit_hours %}<div><dt>면회</dt><dd>{{ info.visit_hours }}</dd></div>{% endif %}
+            {% if info.tour_hours %}<div><dt>견학</dt><dd>{{ info.tour_hours }}</dd></div>{% endif %}
+        </dl>
+        <a class="hm-more" href="admission/requirements.html">면회 안내 보기 ›</a>
+    </section>
 </div>
 
-<div class="middle-content">
-    <div class="notice-section">
-        <div class="section-header">
-            <!-- 공지사항 이미지를 새싹 아이콘으로 변경 -->
-            <h3>
-                <i class="fa-solid fa-seedling notice-icon" style="color: #b38b4d; margin-right: 10px; font-size: 25px; vertical-align: middle;"></i>
-                <span class="section-title" style="vertical-align: middle;">공지사항</span>
-            </h3>            
-            <div class="notice-btn"><a href="community/notice.html"><i class="fas fa-plus"></i> 더보기</a></div>
-        </div>
-        <div class="notice-container">
-            <div class="notice-list">
-                <ul>
-                    {% for notice in cms_notices %}
-                    <li><a href="/community/post/{{ notice.id }}/"><p class="title">{% if notice.is_pinned %}[공지] {% endif %}{{ notice.title }}</p><p class="date">{{ notice.created_at|date:"Y.m.d" }}</p></a></li>
-                    {% empty %}
-                    <li><a href="community/notice.html"><p class="title">2024년 6월 프로그램 안내</p><p class="date">2024.06.01</p></a></li>
-                    <li><a href="community/notice.html"><p class="title">시설 점검 안내</p><p class="date">2024.06.01</p></a></li>
-                    <li><a href="volunteer/intro.html"><p class="title">자원봉사자 모집 공고</p><p class="date">2024.06.01</p></a></li>
-                    {% endfor %}
-                </ul>
-            </div>
-        </div>
+<section class="hm-wrap hm-care" aria-labelledby="hmCare">
+    <div class="hm-head">
+        <h2 id="hmCare">헤리움의 돌봄</h2>
+        <a class="hm-more" href="service/nursing.html">서비스 전체 보기 ›</a>
     </div>
+    <div class="hm-care-grid">
+        <a href="service/nursing.html">
+            <span class="hm-care-photo">{% if care_photos.nursing %}<img src="{{ care_photos.nursing|sized:700 }}" alt="" loading="lazy" decoding="async">{% else %}<svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M12 17.2s-3-1.8-3-3.7a1.5 1.5 0 0 1 3-.6 1.5 1.5 0 0 1 3 .6c0 1.9-3 3.7-3 3.7z"/></svg>{% endif %}</span>
+            <strong>요양원</strong>
+            <small>24시간 편안한 생활 공간</small>
+        </a>
+        <a href="service/nighttime.html">
+            <span class="hm-care-photo">{% if care_photos.day %}<img src="{{ care_photos.day|sized:700 }}" alt="" loading="lazy" decoding="async">{% else %}<svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M13.2 14.4c.9-.3 1.8-.4 2.8-.4 2.7 0 4.9 2 5.5 5"/></svg>{% endif %}</span>
+            <strong>주야간보호</strong>
+            <small>함께하는 즐거운 하루</small>
+        </a>
+        <a href="service/home_visit.html">
+            <span class="hm-care-photo">{% if care_photos.home %}<img src="{{ care_photos.home|sized:700 }}" alt="" loading="lazy" decoding="async">{% else %}<svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>{% endif %}</span>
+            <strong>방문요양·목욕</strong>
+            <small>댁에서 받는 든든한 돌봄</small>
+        </a>
+        <a href="service/dementia.html">
+            <span class="hm-care-photo">{% if care_photos.dementia %}<img src="{{ care_photos.dementia|sized:700 }}" alt="" loading="lazy" decoding="async">{% else %}<svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9 11.5h6M12 8.5v6"/></svg>{% endif %}</span>
+            <strong>치매특화 프로그램</strong>
+            <small>인지 활동과 재활을 함께</small>
+        </a>
+    </div>
+</section>
 
-    <div class="diet-section">
-        <div class="section-header">
-            <!-- 식단 항목에 수저 아이콘 추가 -->
-            <h3><i class="fa-solid fa-utensils" style="color: #b38b4d; margin-right: 6px;"></i> 오늘의 식단</h3>
-            <div class="notice-btn">
-                <a href="community/menu.html"><i class="fas fa-plus"></i> 더보기</a>
-            </div>
+<div class="hm-band">
+<div class="hm-wrap hm-info">
+    <section class="hm-strong" aria-labelledby="hmStrong">
+        <h2 id="hmStrong">믿고 맡기실 수 있는 헤리움</h2>
+        <ul>
+            <li>장기요양기관 평가 A등급</li>
+            <li>치매전담 주야간보호 운영</li>
+            <li>요양원부터 방문요양까지 한 곳에서</li>
+        </ul>
+        <a class="hm-btn" href="about/about.html">기관 소개 보기</a>
+    </section>
+    <section class="hm-meal" aria-labelledby="hmMeal">
+        <div class="hm-meal-head">
+            <h2 id="hmMeal">오늘의 식단</h2>
+            <button type="button" id="prev-day" class="hm-round" aria-label="이전 날짜"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <span id="current-date" aria-live="polite">식단 준비 중</span>
+            <button type="button" id="next-day" class="hm-round" aria-label="다음 날짜"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+            <a class="hm-more" href="community/menu.html">주간 식단표 ›</a>
         </div>
-    
-        <div class="diet-card meal-card">
-            <div class="meal-header">
-                <button type="button" id="prev-day" class="nav-btn" aria-label="이전 날짜">&lt;</button>
-                <span id="current-date" class="meal-date">식단 준비 중</span>
-                <button type="button" id="next-day" class="nav-btn" aria-label="다음 날짜">&gt;</button>
-            </div>
-            <div class="meal-body" id="menu-list">
-                <p class="meal-empty">관리자가 식단을 등록하면 여기에 표시됩니다.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- 4개 그리드 상자 내부에 아이콘 배치 -->
-    <div class="service-grid-section">
-        <div class="section-header">
-            <h3><i class="fa-solid fa-table-cells-large" style="color: #b38b4d; margin-right: 6px;"></i> 자주 찾는 메뉴</h3>
-        </div>
-        <div class="grid-container">
-            <a href="service/nighttime.html" class="grid-item">
-                <div class="item-img-box"><i class="fa-solid fa-cloud-sun" style="font-size: 25px; color: #b38b4d;"></i></div>
-                <span class="item-text">주야간보호</span>
-            </a>
-            <a href="service/home_visit.html" class="grid-item">
-                <div class="item-img-box"><i class="fa-solid fa-house-chimney-user" style="font-size: 25px; color: #b38b4d;"></i></div>
-                <span class="item-text">방문요양</span>
-            </a>
-            <a href="service/dementia.html" class="grid-item">
-                <div class="item-img-box"><i class="fa-solid fa-brain" style="font-size: 25px; color: #b38b4d;"></i></div>
-                <span class="item-text">치매·재활</span>
-            </a>
-            <a href="admission/procedure.html" class="grid-item">
-                <div class="item-img-box"><i class="fa-solid fa-list-check" style="font-size: 25px; color: #b38b4d;"></i></div>
-                <span class="item-text">이용 절차</span>
-            </a>
-        </div>
-    </div>
+        <div id="menu-list"></div>
+    </section>
+</div>
 </div>
 
-<div class="bottom-gallery">
-    <div class="section-header">
-        <h3>갤러리</h3>
-        <div class="notice-btn">
-            <a href="community/gallery.html"><i class="fas fa-plus"></i> 더보기</a>
-        </div>
-    </div>
-    
-    <div class="slide-container">
-        <div class="slide-wrapper">
-            {% if cms_gallery_slides %}
-            {% for post in cms_gallery_slides %}
-            <div class="slide-item"><img src="{{ post.image }}?v={{ img_v }}" alt="{{ post.title }}" loading="lazy" decoding="async"></div>
-            {% endfor %}
-            {% else %}
-            <p class="empty-hint">관리자에서 올린 갤러리 사진이 아직 없습니다.</p>
-            {% endif %}
+<section class="hm-gallery" aria-labelledby="hmGallery">
+    <div class="hm-wrap">
+        <div class="hm-head">
+            <div>
+                <h2 id="hmGallery">헤리움의 하루</h2>
+                <p>어르신들의 생활과 프로그램 모습을 전해 드려요.</p>
+            </div>
+            <a class="hm-more" href="community/gallery.html">갤러리 전체 보기 ›</a>
         </div>
         {% if cms_gallery_slides %}
-        <div class="gallery-controls">
-            <button type="button" id="gallery-prev" aria-label="이전 사진"><i class="fas fa-chevron-left"></i></button>
-            <span><span id="gallery-current">1</span> / <span id="gallery-total">{{ cms_gallery_slides|length }}</span></span>
-            <button type="button" id="gallery-next" aria-label="다음 사진"><i class="fas fa-chevron-right"></i></button>
+        <div class="hm-slider" id="hmSlider">
+            <div class="hm-slider-view">
+                <div class="hm-slider-track">
+                    {% for post in cms_gallery_slides %}
+                    <a href="/community/post/{{ post.id }}/"><img src="{{ post.image|sized:800 }}" alt="{{ post.title }}" loading="lazy" decoding="async" draggable="false"></a>
+                    {% endfor %}
+                </div>
+            </div>
+            <button type="button" class="hm-round hm-slider-prev" aria-label="이전 사진"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button type="button" class="hm-round hm-slider-next" aria-label="다음 사진"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
         </div>
+        {% else %}
+        <p class="hm-empty">곧 새로운 사진을 전해 드릴게요.</p>
         {% endif %}
     </div>
-</div>
+</section>
+</main>
 
-<footer class="footer">
-    <div class="footer-inner">
-        <div class="footer-links">
-            <a href="privacy.html" class="highlight">개인정보처리방침</a>
-            <a href="terms.html">이용약관</a>
-            <a href="privacy.html#email-reject">이메일무단수집거부</a>
-            <a href="sitemap.html">전체 메뉴</a>
-            <a href="about/location.html">찾아오시는 길</a>
-            <div class="footer-sns">
-                <a href="{% firstof info.blog_url "#" %}" class="footer-sns-btn" title="블로그" aria-label="블로그"><span>b</span></a>
-                <a href="{% firstof info.instagram_url "#" %}" class="footer-sns-btn" title="인스타그램" aria-label="인스타그램"><i class="fa-brands fa-instagram"></i></a>
-                <a href="service/medical.html" class="footer-sns-btn" title="의료기 판매" aria-label="의료기 판매"><i class="fa-solid fa-kit-medical"></i></a>
-            </div>
-        </div>
-        
-        <div class="footer-info">
-            <div class="footer-logo">
-                <img src="{{ site_logo_footer }}" alt="하단 로고">
-            </div>
-            <div class="info-text">
-                <p>
-                    <span>기관명 : {{ info.company|default:"헤리움 케어센터" }}</span>
-                    <span>주소 : {{ info.address|default:"영천시 역전로 16(완산동 1081-5)" }}</span>
-                    <span>대표자 : {{ info.owner|default:"강시중" }}</span>
-                    {% if info.biz_no %}<span>고유번호 : {{ info.biz_no }}</span>{% endif %}
-                </p>
-                <p>
-                    <span>대표전화 : {{ info.phone|default:"054-334-9986" }}</span>
-                    <span>팩스 : {{ info.fax|default:"054-334-9985" }}</span>
-                    {% if info.email %}<span>이메일 : {{ info.email }}</span>{% endif %}
-                </p>
-            </div>
-        </div>
-    </div>
-</footer>
+{% include "includes/site_footer.html" %}
 
 {{ diet_days|json_script:"diet-data" }}
 <script src="main.js"></script>

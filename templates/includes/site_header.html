@@ -1,0 +1,58 @@
+<div class="hm-top">
+    <div class="hm-wrap">
+        <div class="user-menu">
+            <a href="/login.html">로그인</a>
+            <a href="/signup.html">회원가입</a>
+        </div>
+        <a href="#" class="js-open-search" aria-expanded="false" aria-controls="searchOverlay">검색</a>
+        <a href="/sitemap.html">전체 메뉴</a>
+    </div>
+</div>
+
+<header class="hm-header">
+    <div class="hm-wrap">
+        <div class="logo">
+            <a href="/main.html"><img src="{{ site_logo }}" alt="헤리움 케어센터, 영천 요양원·주야간보호"></a>
+        </div>
+        <nav class="hm-nav" aria-label="주 메뉴">
+            <ul>
+                {% for section in site_menu %}
+                <li><a href="{{ section.url }}"{% if section.slug == current_section %} class="is-on"{% endif %}>{{ section.name }}</a>
+                    <ul class="hm-drop">
+                        {% for page in section.pages %}
+                        <li><a href="{{ page.url }}">{{ page.name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </li>
+                {% endfor %}
+            </ul>
+        </nav>
+        <a class="hm-tel" href="tel:{{ info.phone|default:'054-334-9986' }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>{{ info.phone|default:'054-334-9986' }}</a>
+    </div>
+    <div class="search-overlay" id="searchOverlay" hidden>
+        <div class="search-overlay-inner">
+            <form class="search-overlay-form js-search-form" action="/search.html" method="get">
+                <div class="search-overlay-field">
+                    <input type="search" name="q" class="js-overlay-input" placeholder="검색어를 입력해 주세요" autocomplete="off">
+                    <button type="submit" class="search-overlay-submit" aria-label="검색"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="search-recommend">
+                    <strong>추천검색어</strong>
+                    <div class="search-recommend-tags">
+                        <a href="/search.html?q=입소안내">입소안내</a>
+                        <a href="/search.html?q=이용요금">이용요금</a>
+                        <a href="/search.html?q=주야간보호">주야간보호</a>
+                        <a href="/search.html?q=방문요양">방문요양</a>
+                        <a href="/search.html?q=오시는 길">오시는 길</a>
+                        <a href="/search.html?q=자원봉사">자원봉사</a>
+                        <a href="/search.html?q=식단표">식단표</a>
+                    </div>
+                </div>
+            </form>
+            <button type="button" class="search-overlay-close js-close-search" aria-label="검색창 닫기">
+                <i class="fas fa-times"></i>
+                <span>닫기</span>
+            </button>
+        </div>
+    </div>
+</header>
