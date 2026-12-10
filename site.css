@@ -23,8 +23,8 @@
 body.hm { display: block; }
 .hm h1, .hm h2 { font-family: var(--serif); font-weight: 700; }
 .hm [hidden] { display: none !important; }
-.hm-top a, .hm-header a, .hm-callbar a { color: inherit; text-decoration: none; }
-.hm-header img, .hm-header svg, .hm-callbar svg { display: block; }
+.hm-top a, .hm-header a { color: inherit; text-decoration: none; }
+.hm-header img, .hm-header svg { display: block; }
 .hm-wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 32px; }
 .hm a:focus-visible, .hm button:focus-visible { outline: 3px solid var(--gold-ink); outline-offset: 3px; }
 .hm-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 1px solid var(--brown); border-radius: 999px; font-size: 17px; font-weight: 500; transition: background-color .2s; }
@@ -67,7 +67,6 @@ body.hm { display: block; }
 .hm .footer-links a { color: #ddd3c4; }
 .hm .footer-links a.highlight { color: #fff; }
 .hm .info-text span:not(:last-child)::after { color: #8c7f70; }
-.hm-callbar { display: none; }
 
 /* 로그인·마이페이지·검색·전체 메뉴 */
 .sub-plain .auth-wrap { background: none; padding: 64px 20px 88px; font-family: inherit; }
@@ -98,7 +97,6 @@ body.hm { display: block; }
     .hm-nav > ul > li > a { padding: 18px 10px; font-size: 17px; }
 }
 @media (max-width: 860px) {
-    .hm { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
     .hm-wrap, .hm .footer-inner { padding-left: 20px; padding-right: 20px; }
     .hm-nav { display: none; }
     .hm-header > .hm-wrap { min-height: 76px; }
@@ -114,10 +112,6 @@ body.hm { display: block; }
     .sub-plain .popular-box { width: 100%; }
     .sub-plain .search-result-main { width: 100%; }
     .hm .footer-sns { margin-left: 0; width: 100%; }
-    .hm-callbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: flex; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
-    .hm-callbar a { flex: 1; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--brown); border-radius: 999px; font-size: 18px; font-weight: 700; }
-    .hm-callbar a { color: var(--brown); }
-    .hm-callbar .hm-btn-fill { background: var(--brown); color: #fff; }
 }
 @media (max-width: 380px) {
     .hm-header .hm-tel svg { display: none; }
