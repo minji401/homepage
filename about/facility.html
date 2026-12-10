@@ -167,7 +167,7 @@
             <div class="tab-panel is-active" id="tab-overview">
                 {% if hero_photo %}
                 <div class="facility-hero">
-                    <img src="{{ hero_photo }}?v={{ img_v }}" alt="헤리움 케어센터 전경">
+                    <img src="{{ hero_photo }}?v={{ img_v }}" alt="헤리움 케어센터 전경" decoding="async">
                 </div>
                 {% endif %}
                 <dl class="spec-list">
@@ -248,7 +248,7 @@
                 <div class="gallery-grid gallery-grid-2">
                     {% for post in cms_gallery_slides %}
                     <a class="gallery-card" href="/community/post/{{ post.id }}/">
-                        <img src="{{ post.image }}?v={{ img_v }}" alt="{{ post.title }}">
+                        <img src="{{ post.image }}?v={{ img_v }}" alt="{{ post.title }}" loading="lazy" decoding="async">
                         <figcaption><strong>{{ post.title }}</strong></figcaption>
                     </a>
                     {% empty %}

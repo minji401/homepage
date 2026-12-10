@@ -11,7 +11,12 @@ from django.conf import settings
 
 
 def _secret():
-    return (os.environ.get("JWT_SECRET") or getattr(settings, "SECRET_KEY", "") or "dev-jwt").encode("utf-8")
+    return (
+        os.environ.get("JWT_SECRET")
+        or getattr(settings, "JWT_SECRET", "")
+        or getattr(settings, "SECRET_KEY", "")
+        or "dev-jwt"
+    ).encode("utf-8")
 
 
 def _b64(data: bytes) -> str:
@@ -41,12 +46,15 @@ def read_token(token: str):
         return None
     header, payload, sig = token.split(".")
     expect = hmac.new(_secret(), f"{header}.{payload}".encode("ascii"), hashlib.sha256).digest()
-    given = _unb64(sig)
+    try:
+        given = _unb64(sig)
+    except Exception:
+        return None
     if len(expect) != len(given) or not hmac.compare_digest(expect, given):
         return None
     try:
         data = json.loads(_unb64(payload).decode("utf-8"))
-    except (ValueError, UnicodeDecodeError):
+    except (ValueError, UnicodeDecodeError, Exception):
         return None
     if int(data.get("exp") or 0) < int(time.time()):
         return None

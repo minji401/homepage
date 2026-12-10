@@ -161,6 +161,36 @@
     </section>
 </main>
 
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-links">
+            <a href="/privacy.html" class="highlight">개인정보처리방침</a>
+            <a href="/terms.html">이용약관</a>
+            <a href="/privacy.html#email-reject">이메일무단수집거부</a>
+            <a href="/sitemap.html">전체 메뉴</a>
+            <a href="/about/location.html">찾아오시는 길</a>
+        </div>
+        <div class="footer-info">
+            <div class="footer-logo">
+                <img src="{{ site_logo_footer }}" alt="하단 로고" loading="lazy" decoding="async">
+            </div>
+            <div class="info-text">
+                <p>
+                    <span>기관명 : {{ info.company|default:"헤리움 케어센터" }}</span>
+                    <span>주소 : {{ info.address|default:"영천시 역전로 16(완산동 1081-5)" }}</span>
+                    <span>대표자 : {{ info.owner|default:"강시중" }}</span>
+                    {% if info.biz_no %}<span>고유번호 : {{ info.biz_no }}</span>{% endif %}
+                </p>
+                <p>
+                    <span>대표전화 : {{ info.phone|default:"054-334-9986" }}</span>
+                    <span>팩스 : {{ info.fax|default:"054-334-9985" }}</span>
+                    {% if info.email %}<span>이메일 : {{ info.email }}</span>{% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
 <div class="consult-done-overlay" id="cancelAppModal" hidden>
     <div class="consult-done-box" role="dialog" aria-modal="true" aria-labelledby="cancelAppTitle">
         <h2 id="cancelAppTitle">상담/견학 신청을 취소하시겠습니까?</h2>

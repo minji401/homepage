@@ -46,6 +46,11 @@ def _user_id(request):
 
 @require_POST
 def consult_create(request):
+    from .views import _client_ip, _too_many
+    from .pii import clean_text
+
+    if _too_many(_client_ip(request), "consult_create", limit=8, seconds=600):
+        return JsonResponse({"ok": False, "message": "잠시 후 다시 신청해 주세요."}, status=429)
     if not shared_enabled():
         return JsonResponse({"ok": False, "message": "공유 DB가 연결되지 않았습니다."}, status=503)
     data = _json_body(request)
@@ -53,14 +58,18 @@ def consult_create(request):
     if not form.is_valid():
         return JsonResponse({"ok": False, "message": first_form_error(form)}, status=400)
     cleaned = form.cleaned_data
-    name = cleaned["applicant_name"]
+    try:
+        name = clean_text(cleaned["applicant_name"], 40)
+        relation = clean_text(cleaned.get("relation_type") or "", 40)
+        senior_name = clean_text(cleaned.get("senior_name") or "", 40)
+        consult_kind = clean_text(cleaned.get("consult_kind") or "입소 상담", 40)
+    except ValueError as exc:
+        return JsonResponse({"ok": False, "message": str(exc)}, status=400)
     phone = cleaned["applicant_phone"]
-    relation = (cleaned.get("relation_type") or "").strip()
     care_level = cleaned.get("care_level") or ""
     mobility = cleaned.get("mobility_status") or ""
     slot = cleaned.get("preferred_time_slot") or "시간무관"
     date = (cleaned.get("preferred_date") or "").strip() or None
-    senior_name = cleaned.get("senior_name") or ""
     patient_id = cleaned.get("patient_id") or ""
     if patient_id and request.user.is_authenticated:
         from accounts.models import SeniorProfile
@@ -79,7 +88,6 @@ def consult_create(request):
                 }.get(senior.care_grade)
                 if mapped:
                     care_level = mapped
-    consult_kind = cleaned.get("consult_kind") or "입소 상담"
     item = create_consultation(
         {
             "user_id": _user_id(request),
@@ -235,10 +243,12 @@ def _pending_from_application(item):
 @staff_required
 @require_GET
 def calendar_api(request):
+    all_consultations = list(list_consultations())
+    all_apps = list(Application.objects.filter(kind__in=[Application.KIND_CONSULT, Application.KIND_TOUR]))
     pending = []
     seen_pending = set()
     cancelled_ids = set()
-    for row in list_consultations():
+    for row in all_consultations:
         cid = str(row.get("id") or "")
         if _is_cancelled_status(row.get("status")):
             if cid:
@@ -248,7 +258,7 @@ def calendar_api(request):
             payload = _pending_from_care(row)
             pending.append(payload)
             seen_pending.add(cid)
-    for item in Application.objects.filter(kind__in=[Application.KIND_CONSULT, Application.KIND_TOUR]):
+    for item in all_apps:
         if item.is_cancelled:
             linked = str(item.extra_data.get("consultation_id") or "")
             if linked:
@@ -287,7 +297,7 @@ def calendar_api(request):
                 },
             }
         )
-    for row in list_consultations():
+    for row in all_consultations:
         cid = str(row.get("id") or "")
         if not cid or cid in scheduled_ids or _is_cancelled_status(row.get("status")):
             continue
@@ -316,7 +326,7 @@ def calendar_api(request):
             }
         )
         scheduled_ids.add(cid)
-    for item in Application.objects.filter(kind__in=[Application.KIND_CONSULT, Application.KIND_TOUR]):
+    for item in all_apps:
         if item.is_cancelled:
             continue
         extra = item.extra_data

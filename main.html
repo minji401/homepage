@@ -198,7 +198,7 @@
     <div class="main-slider">
         <div class="slider-wrapper">
             {% for banner in cms_banners %}
-            <div class="slider-item"><img src="{{ banner.image }}?v={{ img_v }}" alt="{{ banner.title }}"></div>
+            <div class="slider-item"><img src="{{ banner.image }}?v={{ img_v }}" alt="{{ banner.title }}" decoding="async"></div>
             {% endfor %}
         </div>
         <div class="slider-controls">
@@ -310,7 +310,7 @@
         <div class="slide-wrapper">
             {% if cms_gallery_slides %}
             {% for post in cms_gallery_slides %}
-            <div class="slide-item"><img src="{{ post.image }}?v={{ img_v }}" alt="{{ post.title }}"></div>
+            <div class="slide-item"><img src="{{ post.image }}?v={{ img_v }}" alt="{{ post.title }}" loading="lazy" decoding="async"></div>
             {% endfor %}
             {% else %}
             <p class="empty-hint">관리자에서 올린 갤러리 사진이 아직 없습니다.</p>
@@ -331,7 +331,7 @@
         <div class="footer-links">
             <a href="privacy.html" class="highlight">개인정보처리방침</a>
             <a href="terms.html">이용약관</a>
-            <a href="#">이메일무단수집거부</a>
+            <a href="privacy.html#email-reject">이메일무단수집거부</a>
             <a href="sitemap.html">전체 메뉴</a>
             <a href="about/location.html">찾아오시는 길</a>
             <div class="footer-sns">
@@ -350,12 +350,12 @@
                     <span>기관명 : {{ info.company|default:"헤리움 케어센터" }}</span>
                     <span>주소 : {{ info.address|default:"영천시 역전로 16(완산동 1081-5)" }}</span>
                     <span>대표자 : {{ info.owner|default:"강시중" }}</span>
-                    <span>사업자등록번호 : {{ info.biz_no|default:"123-45-67890" }}</span>
+                    {% if info.biz_no %}<span>고유번호 : {{ info.biz_no }}</span>{% endif %}
                 </p>
                 <p>
                     <span>대표전화 : {{ info.phone|default:"054-334-9986" }}</span>
                     <span>팩스 : {{ info.fax|default:"054-334-9985" }}</span>
-                    <span>이메일 : {{ info.email|default:"info@example.com" }}</span>
+                    {% if info.email %}<span>이메일 : {{ info.email }}</span>{% endif %}
                 </p>
             </div>
         </div>

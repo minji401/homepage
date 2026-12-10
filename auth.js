@@ -110,13 +110,22 @@
         });
     }
 
+    function escHtml(v) {
+        return String(v == null ? "" : v)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
     const AuthService = {
         loginWithKakao: function () { this.loginWithSocial("kakao"); },
         loginWithNaver: function () { this.loginWithSocial("naver"); },
         loginWithGoogle: function () { this.loginWithSocial("google"); },
         loginWithSocial: function (provider) {
             const names = { kakao: "카카오", naver: "네이버", google: "구글" };
-            window.alert(names[provider] + " 로그인 연동을 준비 중입니다.\n(SDK 키를 연결하면 이 함수에서 인증을 시작합니다.)");
+            window.alert((names[provider] || "소셜") + " 로그인은 준비 중입니다. 일반 아이디·이메일 로그인을 이용해 주세요.");
         }
     };
 
@@ -135,7 +144,7 @@
                     var extra = data.is_admin ? '<a href="/staff/">관리페이지</a>' : "";
                     var who = data.needs_guardian ? "회원" : (data.name || "회원");
                     menu.innerHTML =
-                        '<span class="user-name">' + who + "님</span>" + extra +
+                        '<span class="user-name">' + escHtml(who) + "님</span>" + extra +
                         '<a href="/mypage/">마이페이지</a>' +
                         '<a href="/accounts/logout/" id="logoutLink">로그아웃</a>';
                     const logout = document.getElementById("logoutLink");
@@ -145,7 +154,8 @@
                             method: "POST",
                             credentials: "same-origin",
                             headers: csrfHeaders()
-                        }).then(function () {
+                        }).catch(function () {}).finally(function () {
+                            try { localStorage.removeItem("sso_access_token"); } catch (_err) {}
                             window.location.href = BASE + "main.html";
                         });
                     });

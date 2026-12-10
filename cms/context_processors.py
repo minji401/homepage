@@ -3,9 +3,11 @@ from datetime import timedelta
 from pathlib import Path
 
 from django.conf import settings
+from django.core.cache import cache
 from django.utils import timezone
 
 from .models import (
+    SITE_FIELD_GROUPS,
     USAGE_AS_OF_KEY,
     Banner,
     DailyMenu,
@@ -13,11 +15,22 @@ from .models import (
     Post,
     SearchTerm,
     SiteContent,
+    UsageStat,
     ensure_site_info,
     ensure_usage_stats,
 )
 
 logger = logging.getLogger("herium")
+
+PUBLIC_CMS_CACHE_KEY = "herium:public_cms:v1"
+PUBLIC_CMS_CACHE_TTL = 60
+
+
+def clear_public_cms_cache():
+    try:
+        cache.delete(PUBLIC_CMS_CACHE_KEY)
+    except Exception:
+        pass
 
 
 def is_staff_upload(url):
@@ -69,8 +82,8 @@ def _active_popup():
         return None
 
 
-def public_cms(request):
-    context = {
+def _default_context():
+    return {
         "cms": {},
         "info": {},
         "site_logo": "/img/logo.png",
@@ -92,21 +105,53 @@ def public_cms(request):
         "diet_days": [],
         "img_v": "1",
     }
-    context["cms_popup"] = _active_popup()
+
+
+def _site_info_from_contents(contents):
+    info = {}
+    for _title, fields in SITE_FIELD_GROUPS:
+        for key, _label, default in fields:
+            info[key] = contents.get(key) if key in contents else default
+    if not info.get("company"):
+        info["company"] = info.get("center_name") or "헤리움 케어센터"
+    return info
+
+
+def public_cms(request):
+    path = getattr(request, "path", "") or ""
+    if path.startswith("/staff/") or path.startswith("/api/"):
+        return _default_context()
+
+    cached = cache.get(PUBLIC_CMS_CACHE_KEY)
+    if cached is not None:
+        return dict(cached)
+
+    context = _default_context()
     try:
-        usage = ensure_usage_stats()
-        info = ensure_site_info()
-        contents = {item.key: item.body for item in SiteContent.objects.all()}
+        if not UsageStat.objects.exists():
+            usage = ensure_usage_stats()
+        else:
+            usage = {item.slug: item for item in UsageStat.objects.all()}
+
+        contents = dict(SiteContent.objects.values_list("key", "body"))
+        if not contents:
+            ensure_site_info()
+            contents = dict(SiteContent.objects.values_list("key", "body"))
+        info = _site_info_from_contents(contents)
+
+        gallery_qs = list(
+            Post.objects.filter(board__slug="gallery", is_hidden=False).order_by("-created_at")[:60]
+        )
         gallery = [
             item
-            for item in Post.objects.filter(board__slug="gallery", is_hidden=False).order_by("-created_at")
+            for item in gallery_qs
             if is_staff_upload(item.image) or any(is_staff_upload(url) for url in item.image_list())
         ]
         grouped = {"night": [], "nursing": [], "home": []}
         for item in gallery:
             key = item.category if item.category in grouped else "nursing"
             grouped[key].append(item)
-        gallery_slides = [item for item in gallery if is_staff_upload(item.image)]
+        gallery_slides = [item for item in gallery if is_staff_upload(item.image)][:12]
         hero_photo = (contents.get("hero_photo") or "").strip()
         if hero_photo and not is_staff_upload(hero_photo):
             hero_photo = ""
@@ -129,6 +174,14 @@ def public_cms(request):
         )
         if not diet:
             diet = list(reversed(list(DailyMenu.objects.order_by("-date")[:10])))
+        notice_posts = list(
+            Post.objects.filter(board__slug="notice", is_hidden=False).order_by("-is_pinned", "-created_at")[:50]
+        )
+        faq_posts = list(Post.objects.filter(board__slug="faq", is_hidden=False)[:50])
+        menu_posts = list(
+            Post.objects.filter(board__slug="menu", is_hidden=False).order_by("-is_pinned", "-created_at")[:50]
+        )
+        keywords = list(SearchTerm.objects.filter(is_recommended=True).order_by("recommend_order", "keyword")[:12])
         context.update(
             {
                 "cms": contents,
@@ -136,16 +189,13 @@ def public_cms(request):
                 "site_logo": contents.get("logo") or "/img/logo.png",
                 "site_logo_footer": contents.get("logo_footer") or "/img/logo2.png",
                 "hero_photo": hero_photo,
+                "cms_popup": _active_popup(),
                 "cms_banners": banners,
-                "cms_notices": Post.objects.filter(board__slug="notice", is_hidden=False).order_by(
-                    "-is_pinned", "-created_at"
-                )[:4],
-                "cms_keywords": SearchTerm.objects.filter(is_recommended=True).order_by("recommend_order", "keyword"),
-                "cms_notice_posts": Post.objects.filter(board__slug="notice", is_hidden=False),
-                "cms_faq_posts": Post.objects.filter(board__slug="faq", is_hidden=False),
-                "cms_menu_posts": Post.objects.filter(board__slug="menu", is_hidden=False).order_by(
-                    "-is_pinned", "-created_at"
-                ),
+                "cms_notices": notice_posts[:4],
+                "cms_keywords": keywords,
+                "cms_notice_posts": notice_posts,
+                "cms_faq_posts": faq_posts,
+                "cms_menu_posts": menu_posts,
                 "cms_gallery": grouped,
                 "cms_gallery_slides": gallery_slides,
                 "cms_has_gallery": bool(gallery),
@@ -156,9 +206,9 @@ def public_cms(request):
                 "img_v": _img_version(),
             }
         )
-        context["cms_popup"] = _active_popup()
+        cache.set(PUBLIC_CMS_CACHE_KEY, context, PUBLIC_CMS_CACHE_TTL)
     except Exception:
         logger.exception("public_cms failed")
         context["cms_popup"] = context.get("cms_popup") or _active_popup()
         context["img_v"] = _img_version()
-    return context
+    return dict(context)

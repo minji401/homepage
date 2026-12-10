@@ -56,7 +56,21 @@ def _consult_rows(user):
     apps = list(Application.objects.filter(user=user).order_by("-created_at"))
     linked_ids = {(item.extra_data.get("consultation_id") or "") for item in apps}
     try:
-        for item in list_consultations_for_user(_shared_id(user), phone):
+        care_items = list(list_consultations_for_user(_shared_id(user), phone))
+        pending_cids = [str(item.get("id") or "") for item in care_items if item.get("id") and item.get("id") not in linked_ids]
+        linked_by_cid = {}
+        if pending_cids:
+            try:
+                for row in Application.objects.filter(extra__consultation_id__in=pending_cids):
+                    key = str(row.extra_data.get("consultation_id") or "")
+                    if key and key not in linked_by_cid:
+                        linked_by_cid[key] = row
+            except Exception:
+                for row in apps:
+                    key = str(row.extra_data.get("consultation_id") or "")
+                    if key and key not in linked_by_cid:
+                        linked_by_cid[key] = row
+        for item in care_items:
             cid = item.get("id") or ""
             if cid and cid in linked_ids:
                 continue
@@ -64,12 +78,7 @@ def _consult_rows(user):
             status_key = Application.normalize_status(status)
             cancelled = status_key == "cancelled"
             locked = status_key == "done"
-            linked_app = None
-            if cid:
-                try:
-                    linked_app = Application.objects.filter(extra__consultation_id=cid).first()
-                except Exception:
-                    linked_app = next((row for row in apps if row.extra_data.get("consultation_id") == cid), None)
+            linked_app = linked_by_cid.get(str(cid)) if cid else None
             rows.append(
                 {
                     "id": cid,
@@ -145,7 +154,7 @@ def mypage_page(request):
 @login_required
 @require_POST
 def mypage_profile_api(request):
-    from django.contrib.auth import authenticate
+    from django.contrib.auth import authenticate, update_session_auth_hash
 
     data = _json_body(request)
     name = (data.get("name") or "").strip()
@@ -200,6 +209,8 @@ def mypage_profile_api(request):
     user.email = email
     user.first_name = name
     user.save()
+    if new_password:
+        update_session_auth_hash(request, user)
     profile = _get_profile(user)
     Profile.objects.update_or_create(
         user=user,

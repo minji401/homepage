@@ -65,12 +65,20 @@ document.addEventListener("DOMContentLoaded", function () {
                 (data && data.preferred_date) || payload.preferred_date || "",
                 (data && data.preferred_time_slot) || payload.preferred_time_slot || ""
             ].filter(Boolean).join(" ");
+            function escHtml(v) {
+                return String(v == null ? "" : v)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
             const summary = document.getElementById("consultDoneSummary");
             if (summary) {
                 summary.innerHTML =
-                    "<div>신청인: " + applicant + "</div>" +
-                    "<div>어르신: " + senior + "</div>" +
-                    "<div>희망 일시: " + (when || "미지정") + "</div>";
+                    "<div>신청인: " + escHtml(applicant) + "</div>" +
+                    "<div>어르신: " + escHtml(senior) + "</div>" +
+                    "<div>희망 일시: " + escHtml(when || "미지정") + "</div>";
             }
             overlay.hidden = false;
             const ok = overlay.querySelector(".consult-done-ok");
@@ -147,26 +155,33 @@ document.addEventListener("DOMContentLoaded", function () {
             e.preventDefault();
             const kind = form.getAttribute("data-apply");
             if (!kind) {
-                alert(form.getAttribute("data-success") || "접수되었습니다. 담당자가 확인 후 연락드리겠습니다. (임시)");
+                alert(form.getAttribute("data-success") || "접수되었습니다. 담당자가 확인 후 연락드리겠습니다.");
                 form.reset();
                 return;
             }
+            const btn = form.querySelector('button[type="submit"]');
+            if (btn && btn.disabled) return;
             const payload = { kind: kind };
             form.querySelectorAll("input, select, textarea").forEach(function (el) {
-                if (!el.name || el.type === "checkbox") return;
-                payload[el.name] = el.value;
+                if (!el.name) return;
+                payload[el.name] = el.type === "checkbox" ? el.checked : el.value;
             });
             const csrf = (document.cookie.match(/(?:^|; )csrftoken=([^;]+)/) || [])[1] || "";
+            if (btn) btn.disabled = true;
             fetch("/api/apply/", {
                 method: "POST",
                 credentials: "same-origin",
                 headers: { "Content-Type": "application/json", "X-CSRFToken": decodeURIComponent(csrf) },
                 body: JSON.stringify(payload)
-            }).then(function (res) { return res.json(); }).then(function (data) {
-                alert(data.message || form.getAttribute("data-success") || "접수되었습니다.");
-                if (data.ok) form.reset();
+            }).then(function (res) {
+                return res.json().catch(function () { return { ok: false, message: "응답을 처리하지 못했습니다." }; });
+            }).then(function (data) {
+                alert((data && data.message) || form.getAttribute("data-success") || "접수되었습니다.");
+                if (data && data.ok) form.reset();
             }).catch(function () {
-                alert("서버에 연결할 수 없습니다. Django를 실행한 뒤 다시 시도해 주세요.");
+                alert("서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.");
+            }).finally(function () {
+                if (btn) btn.disabled = false;
             });
         });
     });
@@ -199,6 +214,14 @@ document.addEventListener("DOMContentLoaded", function () {
             e.preventDefault();
             filterBoard(form);
         });
+        const input = form.querySelector('[name="q"]');
+        if (input) {
+            let timer = null;
+            input.addEventListener("input", function () {
+                clearTimeout(timer);
+                timer = setTimeout(function () { filterBoard(form); }, 250);
+            });
+        }
     });
 
     document.querySelectorAll(".sub-tabs").forEach(function (tabBar) {
@@ -221,21 +244,36 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const waitForm = document.getElementById("waitForm");
     if (waitForm) {
+        const escWait = function (v) {
+            return String(v == null ? "" : v)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        };
         waitForm.addEventListener("submit", function (e) {
             e.preventDefault();
             const q = (document.getElementById("waitName").value || "").trim();
             const box = document.getElementById("waitResult");
+            box.innerHTML = '<p class="page-note">대기 순번을 조회하고 있습니다...</p>';
             fetch("/api/waitlist/?name=" + encodeURIComponent(q), { credentials: "same-origin" })
-                .then(function (res) { return res.json(); })
+                .then(function (res) {
+                    return res.json().catch(function () { return { ok: false, message: "조회 결과를 확인하지 못했습니다." }; });
+                })
                 .then(function (data) {
-                    const hits = data.items || [];
+                    if (data && data.ok === false && data.message) {
+                        box.innerHTML = '<p class="page-note">' + escWait(data.message) + "</p>";
+                        return;
+                    }
+                    const hits = (data && data.items) || [];
                     if (!hits.length) {
                         box.innerHTML = '<p class="page-note">조회된 대기자가 없습니다. 성명을 다시 확인해 주세요.</p>';
                         return;
                     }
                     box.innerHTML = '<table class="page-table"><thead><tr><th>성명</th><th>구분</th><th>대기 순번</th></tr></thead><tbody>' +
                         hits.map(function (row) {
-                            return "<tr><td>" + row.name + "</td><td>" + row.type + "</td><td>" + row.no + "</td></tr>";
+                            return "<tr><td>" + escWait(row.name) + "</td><td>" + escWait(row.type) + "</td><td>" + escWait(row.no) + "</td></tr>";
                         }).join("") +
                         "</tbody></table>";
                 })

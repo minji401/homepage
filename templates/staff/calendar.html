@@ -96,7 +96,7 @@
             });
         },
         eventDrop: function (info) {
-            fetch("/staff/calendar/events/" + info.event.id + "/", {
+            fetch("/staff/calendar/events/" + encodeURIComponent(info.event.id) + "/", {
                 method: "PATCH",
                 credentials: "same-origin",
                 headers: headers(),
@@ -107,36 +107,56 @@
                     category: (info.event.extendedProps || {}).category,
                     consultation_id: (info.event.extendedProps || {}).consultation_id
                 })
+            }).then(function (r) {
+                if (!r.ok) throw new Error("일정 변경을 저장하지 못했습니다.");
+            }).catch(function (err) {
+                info.revert();
+                alert((err && err.message) || "일정 변경을 저장하지 못했습니다.");
             });
         },
         eventClick: function (info) {
             const cid = (info.event.extendedProps || {}).consultation_id;
             if (!cid) return;
             if (!confirm("이 상담의 확정 문자를 작성할까요?")) return;
-            fetch("/staff/consultations/" + cid + "/sms-preview/", { credentials: "same-origin" })
-                .then(function (r) { return r.json(); })
+            fetch("/staff/consultations/" + encodeURIComponent(cid) + "/sms-preview/", { credentials: "same-origin" })
+                .then(function (r) {
+                    if (!r.ok) throw new Error("문자 미리보기를 불러오지 못했습니다.");
+                    return r.json();
+                })
                 .then(function (data) {
                     smsId = cid;
                     smsTo.value = data.to || "";
                     smsText.value = data.text || "";
                     document.getElementById("smsHelp").textContent = data.configured ? "전송 전에 문구를 확인해 주세요." : "문자 API가 없으면 전송이 거절됩니다.";
                     openModal();
+                })
+                .catch(function (err) {
+                    alert((err && err.message) || "문자 미리보기를 불러오지 못했습니다.");
                 });
         }
         });
         calendar.render();
     } else {
-        load().then(function (data) { renderPending(data.pending || []); });
+        load().then(function (data) { renderPending(data.pending || []); }).catch(function () { renderPending([]); });
         const box = document.getElementById("careCalendar");
         if (box) box.innerHTML = '<p class="staff-help">캘린더 스크립트를 불러오지 못했습니다. 페이지를 새로고침해 주세요.</p>';
+    }
+    function escHtml(v) {
+        return String(v == null ? "" : v)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
     }
     function renderPending(items) {
         pendingEl.innerHTML = items.length ? items.map(function (row) {
             const when = row.preferred_label || [row.preferred_date, row.preferred_time_slot].filter(Boolean).join(" ") || "날짜 미정";
             const names = [row.applicant_name || "", row.senior_name || ""].filter(Boolean).join(" / ");
-            return '<div class="pending-card" draggable="true" data-id="' + row.id + '"><strong>' + names +
-                '</strong><span>(' + when + ')</span><span>' + (row.relation_type || "") +
-                '</span><button type="button" data-sms="' + row.id + '">확정 문자 발송</button></div>';
+            const rid = escHtml(row.id);
+            return '<div class="pending-card" draggable="true" data-id="' + rid + '"><strong>' + escHtml(names) +
+                '</strong><span>(' + escHtml(when) + ')</span><span>' + escHtml(row.relation_type || "") +
+                '</span><button type="button" data-sms="' + rid + '">확정 문자 발송</button></div>';
         }).join("") : '<p class="empty">대기 건이 없습니다.</p>';
         pendingEl.querySelectorAll(".pending-card").forEach(function (card) {
             card.addEventListener("dragstart", function (e) {
@@ -146,13 +166,19 @@
         pendingEl.querySelectorAll("[data-sms]").forEach(function (btn) {
             btn.onclick = function () {
                 const id = btn.getAttribute("data-sms");
-                fetch("/staff/consultations/" + id + "/sms-preview/", { credentials: "same-origin" })
-                    .then(function (r) { return r.json(); })
+                fetch("/staff/consultations/" + encodeURIComponent(id) + "/sms-preview/", { credentials: "same-origin" })
+                    .then(function (r) {
+                        if (!r.ok) throw new Error("문자 미리보기를 불러오지 못했습니다.");
+                        return r.json();
+                    })
                     .then(function (data) {
                         smsId = id;
                         smsTo.value = data.to || "";
                         smsText.value = data.text || "";
                         openModal();
+                    })
+                    .catch(function (err) {
+                        alert((err && err.message) || "문자 미리보기를 불러오지 못했습니다.");
                     });
             };
         });
@@ -162,23 +188,35 @@
         if (!id) return;
         const start = prompt("확정 일시 (예: 2026-11-03T10:00)", new Date().toISOString().slice(0, 16));
         if (!start) return;
-        fetch("/staff/consultations/" + id + "/confirm/", {
+        fetch("/staff/consultations/" + encodeURIComponent(id) + "/confirm/", {
             method: "POST",
             credentials: "same-origin",
             headers: headers(),
             body: JSON.stringify({ start: start })
-        }).then(function () { if (calendar) calendar.refetchEvents(); else bindCalendar(null); });
+        }).then(function (r) {
+            if (!r.ok) throw new Error("상담 일정을 확정하지 못했습니다.");
+            if (calendar) calendar.refetchEvents();
+        }).catch(function (err) {
+            alert((err && err.message) || "상담 일정을 확정하지 못했습니다.");
+        });
     });
     document.getElementById("smsSend").onclick = function () {
         if (!smsId) return;
-        fetch("/staff/consultations/" + smsId + "/sms/", {
+        const sendBtn = document.getElementById("smsSend");
+        if (sendBtn.disabled) return;
+        sendBtn.disabled = true;
+        fetch("/staff/consultations/" + encodeURIComponent(smsId) + "/sms/", {
             method: "POST",
             credentials: "same-origin",
             headers: headers(),
             body: JSON.stringify({ to: smsTo.value, text: smsText.value })
-        }).then(function (r) { return r.json(); }).then(function (data) {
+        }).then(function (r) { return r.json().catch(function () { return { ok: false, message: "응답을 해석하지 못했습니다." }; }); }).then(function (data) {
             alert(data.message || (data.ok ? "발송했습니다." : "발송하지 못했습니다."));
             if (data.ok) closeModal();
+        }).catch(function () {
+            alert("문자 발송 중 오류가 발생했습니다.");
+        }).finally(function () {
+            sendBtn.disabled = false;
         });
     };
 })();

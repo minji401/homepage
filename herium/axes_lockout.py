@@ -16,4 +16,4 @@ def lockout_response(request, credentials, *args, **kwargs):
     )
     if wants_json:
         return JsonResponse({"ok": False, "message": LOCKOUT_MESSAGE}, status=423)
-    return render(request, "429.html", {"message": LOCKOUT_MESSAGE}, status=403)
+    return render(request, "429.html", {"message": LOCKOUT_MESSAGE}, status=429)

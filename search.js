@@ -185,7 +185,8 @@
     }
 
     function periodRange(period, from, to) {
-        const today = new Date("2026-09-14T00:00:00");
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         if (period === "week") return { from: addDays(today, -7), to: today };
         if (period === "month") return { from: addDays(today, -30), to: today };
         if (period === "year") return { from: addDays(today, -365), to: today };
@@ -553,7 +554,7 @@
             if (data.recommended && data.recommended.length) {
                 document.querySelectorAll(".search-recommend-tags").forEach(function (box) {
                     box.innerHTML = data.recommended.map(function (word) {
-                        return '<a href="' + SEARCH_PAGE + "?q=" + encodeURIComponent(word) + '">' + word + "</a>";
+                        return '<a href="' + SEARCH_PAGE + "?q=" + encodeURIComponent(word) + '">' + escapeHtml(word) + "</a>";
                     }).join("");
                 });
             }

@@ -18,8 +18,8 @@ def _key():
         if len(key) != 32:
             raise RuntimeError("DATA_ENCRYPTION_KEY는 32바이트를 base64로 넣은 값이어야 합니다.")
         return key
-    if os.environ.get("RENDER"):
-        raise RuntimeError("RENDER 환경에는 DATA_ENCRYPTION_KEY가 필요합니다.")
+    if os.environ.get("RENDER") or os.environ.get("DEBUG", "").lower() in ("false", "0"):
+        raise RuntimeError("운영 환경에는 DATA_ENCRYPTION_KEY가 필요합니다.")
     return _DEV_KEY
 
 
@@ -45,7 +45,11 @@ def clean_text(value, limit):
     text = str(value or "").replace("\x00", "").strip()
     if len(text) > limit:
         text = text[:limit]
-    if re.search(r"<\s*/?\s*script", text, re.I):
+    if (
+        re.search(r"<\s*/?\s*(script|iframe|object|embed|svg|style|link|meta|base|form)\b", text, re.I)
+        or re.search(r"\bon[a-z]+\s*=", text, re.I)
+        or re.search(r"javascript\s*:", text, re.I)
+    ):
         raise ValueError("허용되지 않는 내용입니다.")
     return text
 

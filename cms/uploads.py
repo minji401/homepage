@@ -7,7 +7,58 @@ BLOCKED_UPLOAD_EXTS = {
 }
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 FILE_EXTS = IMAGE_EXTS | {".pdf"}
-STAFF_SHEET_EXTS = {".xlsx", ".xlsm", ".csv"}
+STAFF_SHEET_EXTS = {".xlsx", ".csv"}
+
+SAFE_MIME_BY_EXT = {
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".webp": "image/webp",
+    ".pdf": "application/pdf",
+}
+
+
+def safe_mime_for_name(name):
+    suffix = Path(name or "").suffix.lower()
+    return SAFE_MIME_BY_EXT.get(suffix, "application/octet-stream")
+
+
+def _read_magic(upload):
+    try:
+        pos = upload.tell()
+    except Exception:
+        pos = None
+    try:
+        if hasattr(upload, "seek"):
+            upload.seek(0)
+        head = upload.read(16) or b""
+    except Exception:
+        head = b""
+    finally:
+        try:
+            if pos is not None and hasattr(upload, "seek"):
+                upload.seek(pos)
+            elif hasattr(upload, "seek"):
+                upload.seek(0)
+        except Exception:
+            pass
+    return head
+
+
+def _magic_matches(suffix, head):
+    if suffix in (".jpg", ".jpeg"):
+        return head.startswith(b"\xff\xd8\xff")
+    if suffix == ".png":
+        return head.startswith(b"\x89PNG\r\n\x1a\n")
+    if suffix == ".webp":
+        return len(head) >= 12 and head[:4] == b"RIFF" and head[8:12] == b"WEBP"
+    if suffix == ".pdf":
+        return head.startswith(b"%PDF-")
+    if suffix == ".xlsx":
+        return head.startswith(b"PK\x03\x04")
+    if suffix == ".csv":
+        return bool(head) and b"\x00" not in head
+    return True
 
 
 def upload_error(upload, allowed=None):
@@ -22,4 +73,7 @@ def upload_error(upload, allowed=None):
     size = int(getattr(upload, "size", 0) or 0)
     if size <= 0 or size > MAX_UPLOAD_BYTES:
         return "파일은 10MB 이하만 올릴 수 있습니다."
+    head = _read_magic(upload)
+    if not _magic_matches(suffix, head):
+        return "파일 내용과 확장자가 일치하지 않습니다. 올바른 파일을 올려 주세요."
     return ""

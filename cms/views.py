@@ -15,15 +15,18 @@ from django.db.models.functions import TruncDate, TruncMonth
 from django.http import HttpResponse, HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.utils.html import escape
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from accounts.models import Profile
 
 logger = logging.getLogger("herium")
+from .context_processors import clear_public_cms_cache
 from .menu_import import parse_menu_table, rows_from_csv, rows_from_xlsx
 from .forms import ApplicationApiForm, SearchLogForm, first_form_error
 from .pii import clean_phone, clean_text, encrypt_text
-from .uploads import FILE_EXTS, IMAGE_EXTS, MAX_UPLOAD_BYTES, STAFF_SHEET_EXTS, upload_error
+from .uploads import FILE_EXTS, IMAGE_EXTS, MAX_UPLOAD_BYTES, STAFF_SHEET_EXTS, safe_mime_for_name, upload_error
 from .models import (
     SITE_FIELD_GROUPS,
     SITE_FIELD_KEYS,
@@ -154,8 +157,28 @@ def _upload_cloudinary(payload, folder, name, suffix):
         public_id=Path(name).stem,
         resource_type=resource_type,
         overwrite=True,
+        timeout=15,
     )
     return (result.get("secure_url") or result.get("url") or "").strip()
+
+
+def _safe_next_url(request, fallback):
+    candidate = (request.POST.get("next") or "").strip()
+    if candidate and url_has_allowed_host_and_scheme(
+        candidate,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        return candidate
+    return fallback
+
+
+def _sanitize_headline(value):
+    escaped = escape(str(value or "").strip())
+    escaped = re.sub(r"&lt;br\s*/?&gt;", "<br>", escaped, flags=re.I)
+    escaped = re.sub(r"&lt;span&gt;", "<span>", escaped, flags=re.I)
+    escaped = re.sub(r"&lt;/span&gt;", "</span>", escaped, flags=re.I)
+    return escaped
 
 
 def _save_upload(upload, folder="posts", allowed=None):
@@ -177,7 +200,7 @@ def _save_upload(upload, folder="posts", allowed=None):
     stored = StoredUpload.objects.create(
         folder=folder,
         filename=name,
-        content_type=(getattr(upload, "content_type", "") or "application/octet-stream")[:120],
+        content_type=safe_mime_for_name(name),
         data=payload,
     )
     dest_dir = Path(settings.MEDIA_ROOT) / folder
@@ -190,10 +213,13 @@ def _save_upload(upload, folder="posts", allowed=None):
 
 
 def serve_stored_upload(_request, file_id, name):
-    stored = get_object_or_404(StoredUpload, pk=file_id)
-    response = HttpResponse(bytes(stored.data), content_type=stored.content_type or "application/octet-stream")
+    stored = get_object_or_404(StoredUpload, pk=file_id, filename=name)
+    safe_ct = safe_mime_for_name(stored.filename)
+    disposition = "inline" if safe_ct.startswith("image/") else "attachment"
+    response = HttpResponse(bytes(stored.data), content_type=safe_ct)
+    response["X-Content-Type-Options"] = "nosniff"
     response["Cache-Control"] = "public, max-age=86400"
-    response["Content-Disposition"] = f'inline; filename="{stored.filename}"'
+    response["Content-Disposition"] = f'{disposition}; filename="{stored.filename}"'
     return response
 
 
@@ -279,7 +305,7 @@ def member_action(request, user_id):
     admin_count = User.objects.filter(Q(is_staff=True) | Q(profile__role=Profile.ROLE_ADMIN)).exclude(
         profile__status=Profile.STATUS_WITHDRAWN
     ).count()
-    next_url = request.POST.get("next") or "/staff/members/"
+    next_url = _safe_next_url(request, "/staff/members/")
 
     if action == "suspend":
         if target == request.user:
@@ -700,9 +726,11 @@ def content(request):
             for key in SITE_FIELD_KEYS:
                 item = SiteContent.objects.filter(key=key).first()
                 if item:
-                    item.body = request.POST.get(key, item.body)
+                    raw_val = request.POST.get(key, item.body)
+                    item.body = _sanitize_headline(raw_val) if key == "main_headline" else raw_val
                     item.save(update_fields=["body"])
             messages.success(request, "사이트 정보를 저장했습니다.")
+        clear_public_cms_cache()
         return redirect("/staff/content/")
     ensure_site_info()
     site_groups = []
@@ -841,13 +869,13 @@ def application_action(request, app_id):
         _apply_application_cancel(item, reason, by_admin=True)
         _audit(request, "application_admin_cancel", f"{item.id}")
         messages.success(request, "신청을 취소했습니다.")
-        return redirect(request.POST.get("next") or "/staff/applications/")
+        return redirect(_safe_next_url(request, "/staff/applications/"))
     if status in dict(Application.STATUS_CHOICES):
         item.status = status
         item.save(update_fields=["status"])
         _audit(request, "application_status", f"{item.id}:{status}")
         messages.success(request, "신청 상태를 변경했습니다.")
-    return redirect(request.POST.get("next") or "/staff/applications/")
+    return redirect(_safe_next_url(request, "/staff/applications/"))
 
 
 CANCEL_LOCKED_MESSAGE = "이미 확정된 일정은 온라인 취소가 불가합니다. 센터(054-334-9986)로 문의해 주세요."
@@ -1118,11 +1146,16 @@ def apply_api(request):
 
 @require_POST
 def search_log_api(request):
+    if _too_many(_client_ip(request), "search_log", limit=30, seconds=600):
+        return JsonResponse({"ok": False, "message": "요청이 너무 많습니다."}, status=429)
     data = _json_body(request)
     form = SearchLogForm(data)
     if not form.is_valid():
         return JsonResponse({"ok": True})
-    keyword = (form.cleaned_data.get("q") or "").strip()
+    try:
+        keyword = clean_text(form.cleaned_data.get("q") or "", 40)
+    except ValueError:
+        return JsonResponse({"ok": True})
     if keyword:
         term, _ = SearchTerm.objects.get_or_create(keyword=keyword)
         term.search_count += 1
@@ -1132,12 +1165,14 @@ def search_log_api(request):
 
 @require_GET
 def waitlist_api(request):
+    if _too_many(_client_ip(request), "waitlist", limit=15, seconds=600):
+        return JsonResponse({"ok": False, "message": "조회 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요."}, status=429)
     name = (request.GET.get("name") or "").strip()
-    if not name:
+    if not name or len(name) > 40:
         return JsonResponse({"ok": True, "items": []})
     items = [
         {"name": row.name, "type": row.service_type, "no": row.queue_no}
-        for row in WaitlistEntry.objects.filter(name=name)
+        for row in WaitlistEntry.objects.filter(name=name)[:20]
     ]
     return JsonResponse({"ok": True, "items": items})
 

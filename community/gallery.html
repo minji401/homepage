@@ -173,7 +173,7 @@
                 <div class="gallery-grid">
                     {% for post in cms_gallery.night %}
                     <a class="gallery-card" href="/community/post/{{ post.id }}/" data-title="{{ post.title }}" data-body="{{ post.body }}">
-                        <img src="{{ post.image }}" alt="{{ post.title }}">
+                        <img src="{{ post.image }}" alt="{{ post.title }}" loading="lazy" decoding="async">
                         <figcaption><strong>{{ post.title }}</strong><span>{{ post.body }}</span></figcaption>
                     </a>
                     {% empty %}
@@ -185,7 +185,7 @@
                 <div class="gallery-grid">
                     {% for post in cms_gallery.nursing %}
                     <a class="gallery-card" href="/community/post/{{ post.id }}/" data-title="{{ post.title }}" data-body="{{ post.body }}">
-                        <img src="{{ post.image }}" alt="{{ post.title }}">
+                        <img src="{{ post.image }}" alt="{{ post.title }}" loading="lazy" decoding="async">
                         <figcaption><strong>{{ post.title }}</strong><span>{{ post.body }}</span></figcaption>
                     </a>
                     {% empty %}
@@ -197,7 +197,7 @@
                 <div class="gallery-grid">
                     {% for post in cms_gallery.home %}
                     <a class="gallery-card" href="/community/post/{{ post.id }}/" data-title="{{ post.title }}" data-body="{{ post.body }}">
-                        <img src="{{ post.image }}" alt="{{ post.title }}">
+                        <img src="{{ post.image }}" alt="{{ post.title }}" loading="lazy" decoding="async">
                         <figcaption><strong>{{ post.title }}</strong><span>{{ post.body }}</span></figcaption>
                     </a>
                     {% empty %}

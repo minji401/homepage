@@ -439,8 +439,25 @@ def find_page(request):
     return render(request, "find-account.html")
 
 
+def _mask_found_id(value):
+    text = str(value or "").strip()
+    if not text:
+        return ""
+    if "@" in text:
+        local, domain = text.split("@", 1)
+        head = local[: min(2, len(local))]
+        return head + ("*" * max(2, len(local) - len(head))) + "@" + domain
+    if len(text) <= 2:
+        return text[0] + "*"
+    return text[:2] + ("*" * max(2, len(text) - 2))
+
+
 @require_http_methods(["POST"])
 def find_api(request):
+    ip = _client_ip(request)
+    _note_help(ip)
+    if _help_blocked(ip):
+        return JsonResponse({"ok": False, "message": "요청이 너무 많습니다. 10분 뒤에 다시 시도해 주세요."}, status=429)
     data = _json_body(request)
     find_type = (data.get("type") or request.GET.get("type") or "id").strip()
     phone = (data.get("phone") or "").strip()
@@ -467,18 +484,20 @@ def find_api(request):
         label = guardian or ((shared.name or "") if shared is not None and int(shared.herium_linked or 0) == 1 else "")
         if shared is not None and label.replace(" ", "") == name.replace(" ", ""):
             shown = (shared.username or "").strip() or username_from_note(shared.herium_note) or shared.phone
+            masked = _mask_found_id(shown)
             if shown == shared.phone or shown == normalize_phone(shared.phone):
-                message = f"회원님의 로그인 번호는 {shared.phone} 입니다. 헤리움 아이디가 있으면 아이디로도 로그인할 수 있습니다."
+                message = f"회원님의 로그인 번호는 {masked} 입니다. 헤리움 아이디가 있으면 아이디로도 로그인할 수 있습니다."
             else:
-                message = f"회원님의 아이디는 {shown} 입니다."
-            return JsonResponse({"ok": True, "id": shown, "message": message})
+                message = f"회원님의 아이디는 {masked} 입니다."
+            return JsonResponse({"ok": True, "id": masked, "message": message})
     try:
         user = User.objects.select_related("profile").get(profile__name=name, profile__phone=phone)
     except User.DoesNotExist:
         user = find_local_by_login(digits)
         if user is None or not _get_profile(user) or _get_profile(user).name != name:
             return JsonResponse({"ok": False, "message": "일치하는 회원 정보가 없습니다."}, status=400)
-    return JsonResponse({"ok": True, "id": user.username, "message": f"회원님의 아이디는 {user.username} 입니다."})
+    masked_user = _mask_found_id(user.username)
+    return JsonResponse({"ok": True, "id": masked_user, "message": f"회원님의 아이디는 {masked_user} 입니다."})
 
 
 def _shared_for_user(user):
@@ -496,12 +515,14 @@ def guardian_page(request):
 
 @require_POST
 def guardian_api(request):
+    from .password_policy import name_error
+
     if not request.user.is_authenticated:
         return JsonResponse({"ok": False, "message": "로그인이 필요합니다."}, status=401)
     data = _json_body(request)
     name = (data.get("name") or "").strip()
-    if len(name) < 2:
-        return JsonResponse({"ok": False, "message": "보호자 성함을 입력해 주세요."}, status=400)
+    if name_error(name):
+        return JsonResponse({"ok": False, "message": "보호자 성함을 한글 또는 영문 2자 이상으로 입력해 주세요."}, status=400)
     user = request.user
     user.first_name = name
     user.save(update_fields=["first_name"])
@@ -530,6 +551,9 @@ def account_page(request):
 
 @require_POST
 def profile_api(request):
+    from django.contrib.auth import update_session_auth_hash
+    from .password_policy import name_error
+
     if not request.user.is_authenticated:
         return JsonResponse({"ok": False, "message": "로그인이 필요합니다."}, status=401)
     data = _json_body(request)
@@ -538,8 +562,8 @@ def profile_api(request):
     email = (data.get("email") or "").strip()
     current = data.get("currentPassword") or data.get("current_password") or ""
     new_password = data.get("newPassword") or data.get("new_password") or ""
-    if len(name) < 2:
-        return JsonResponse({"ok": False, "message": "보호자 성함을 입력해 주세요."}, status=400)
+    if name_error(name):
+        return JsonResponse({"ok": False, "message": "보호자 성함을 한글 또는 영문 2자 이상으로 입력해 주세요."}, status=400)
     digits = normalize_phone(phone)
     if len(digits) < 10:
         return JsonResponse({"ok": False, "message": "올바른 휴대폰 번호를 입력해 주세요."}, status=400)
@@ -574,6 +598,8 @@ def profile_api(request):
     user.email = email
     user.first_name = name
     user.save()
+    if new_password:
+        update_session_auth_hash(request, user)
     profile = _get_profile(user)
     role = profile.role if profile else Profile.ROLE_MEMBER
     status = profile.status if profile else Profile.STATUS_ACTIVE
@@ -614,7 +640,7 @@ def format_phone_or_digits(digits):
     return format_phone(digits) or digits
 
 
-RESET_SENT = "가입된 이메일이라면 재설정 링크를 보냈습니다. 30분 안에 메일을 확인해 주세요."
+RESET_SENT = "가입된 이메일이라면 재설정 링크를 보냈습니다. 1시간 안에 메일을 확인해 주세요."
 HELP_SENT = "요청을 접수했습니다. 고객센터(054-334-9986)에서 본인 확인 후 연락드립니다."
 
 
@@ -654,10 +680,13 @@ def password_reset_request(request):
         link = settings.SITE_URL + "/reset-password.html?token=" + token
         try:
             send_mail(
-                "헤리움 케어센터 비밀번호 재설정",
-                "아래 주소에서 새 비밀번호를 정해 주세요. 이 링크는 1시간 뒤에 만료됩니다.\n\n"
+                "[헤리움 케어센터] 비밀번호 재설정 안내",
+                "안녕하세요, 헤리움 케어센터입니다.\n\n"
+                "아래 주소에서 새 비밀번호를 설정해 주세요. 이 링크는 1시간 뒤에 만료됩니다.\n\n"
                 + link
-                + "\n\n본인이 요청하지 않았다면 이 메일을 무시하세요.",
+                + "\n\n본인이 요청하지 않았다면 이 메일을 무시하세요.\n"
+                "발신: 헤리움 케어센터 (고객센터: 054-334-9986, 경북 영천시 역전로 16)\n"
+                "※ 본 메일은 비밀번호 재설정 요청에 따른 발신전용 안내 메일입니다.",
                 settings.DEFAULT_FROM_EMAIL,
                 [email],
                 fail_silently=False,

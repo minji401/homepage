@@ -161,7 +161,7 @@
                 {% if photos %}
                 <div class="post-photos">
                     {% for url in photos %}
-                    <img src="{{ url }}" alt="{{ post.title }}">
+                    <img src="{{ url }}" alt="{{ post.title }}" loading="lazy" decoding="async">
                     {% endfor %}
                 </div>
                 {% endif %}

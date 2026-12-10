@@ -300,6 +300,7 @@ EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587") or "587")
 EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "true").lower() in ("1", "true", "yes")
+EMAIL_TIMEOUT = 10
 DEFAULT_FROM_EMAIL = os.environ.get("EMAIL_FROM", "") or EMAIL_HOST_USER or "noreply@heriumcare.com"
 CSRF_FAILURE_VIEW = "herium.csrf.csrf_failure"
 CORS_ALLOW_ALL_ORIGINS = False
