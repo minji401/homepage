@@ -26,8 +26,8 @@
             <p class="staff-group">글과 사진</p>
             <a href="/staff/posts/notice/"{% if slug == 'notice' or '/posts/notice/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span>공지사항</span></a>
             <a href="/staff/posts/gallery/"{% if slug == 'gallery' or '/posts/gallery/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-images" aria-hidden="true"></i><span>갤러리</span></a>
-            <a href="/staff/meals/"{% if '/meals/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-bowl-rice" aria-hidden="true"></i><span>메인 식단</span></a>
-            <a href="/staff/posts/menu/"{% if slug == 'menu' or '/posts/menu/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>식단표 사진</span></a>
+            <a href="/staff/meals/"{% if '/meals/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-bowl-rice" aria-hidden="true"></i><span>오늘의 식단</span></a>
+            <a href="/staff/posts/menu/"{% if slug == 'menu' or '/posts/menu/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>주간 식단표</span></a>
             <a href="/staff/posts/faq/"{% if slug == 'faq' or '/posts/faq/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-circle-question" aria-hidden="true"></i><span>자주 묻는 질문</span></a>
             <p class="staff-group">회원</p>
             <a href="/staff/members/"{% if '/members/' in request.path %} class="is-on" aria-current="page"{% endif %}><i class="fa-solid fa-users" aria-hidden="true"></i><span>회원 관리</span></a>

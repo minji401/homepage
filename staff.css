@@ -536,3 +536,4 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .staff-shell button.btn-line.is-danger { background: #9b3d2c; color: #fff; border-color: #9b3d2c; }
 .staff-shell button.btn-line.is-danger:hover { background: #7f2f21; border-color: #7f2f21; color: #fff; }
 .post-title .th-title-text { flex: 1 1 auto; text-align: center; }
+.post-list .post-title { vertical-align: middle; }

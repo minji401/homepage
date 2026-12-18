@@ -1,6 +1,6 @@
 {% extends "staff/base.html" %}
-{% block title %}{{ board.name }}{% endblock %}
-{% block heading %}{{ board.name }} 관리{% endblock %}
+{% block title %}{{ meta.name|default:board.name }}{% endblock %}
+{% block heading %}{{ meta.name|default:board.name }} 관리{% endblock %}
 {% block content %}
 <div class="toolbar">
     <form class="staff-search" method="get">
@@ -74,7 +74,7 @@
             </td>
         </tr>
         {% empty %}
-        <tr><td colspan="7" class="post-empty">등록된 콘텐츠가 없습니다.</td></tr>
+        <tr><td colspan="{% if meta.has_category and meta.has_image %}7{% elif meta.has_category or meta.has_image %}6{% else %}5{% endif %}" class="post-empty">등록된 콘텐츠가 없습니다.</td></tr>
         {% endfor %}
         </tbody>
     </table>

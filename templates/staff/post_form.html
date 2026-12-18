@@ -1,7 +1,7 @@
 {% extends "staff/base.html" %}
-{% block title %}{{ board.name }} {% if post %}수정{% else %}등록{% endif %}{% endblock %}
-{% block heading %}{% if slug == 'gallery' and not post %}사진 올리기{% else %}{{ board.name }} {% if post %}수정{% else %}쓰기{% endif %}{% endif %}{% endblock %}
-{% block lead %}{% if slug == 'gallery' %}<p class="staff-lead">올린 사진은 갤러리와 메인 화면에 나와요.</p>{% elif slug == 'menu' %}<p class="staff-lead">주간 식단표 게시판에 올릴 사진이에요. 메인 ‘오늘의 식단’ 글자는 <a href="/staff/meals/">메인 식단</a>에서 입력해 주세요.</p>{% endif %}{% endblock %}
+{% block title %}{{ meta.name|default:board.name }} {% if post %}수정{% else %}등록{% endif %}{% endblock %}
+{% block heading %}{% if slug == 'gallery' and not post %}사진 올리기{% else %}{{ meta.name|default:board.name }} {% if post %}수정{% else %}쓰기{% endif %}{% endif %}{% endblock %}
+{% block lead %}{% if slug == 'gallery' %}<p class="staff-lead">올린 사진은 갤러리와 메인 화면에 나와요.</p>{% elif slug == 'menu' %}<p class="staff-lead">홈페이지 ‘주간 식단표’ 게시판에 올릴 사진이에요. 첫 화면 ‘오늘의 식단’에 나오는 메뉴는 <a href="/staff/meals/">오늘의 식단</a>에서 입력해 주세요.</p>{% endif %}{% endblock %}
 {% block content %}
 <form method="post" class="write-form" enctype="multipart/form-data">{% csrf_token %}
     <section class="dash-box write-main">

@@ -57,7 +57,7 @@ from .models import (
 
 CONTENT_BOARDS = {
     "notice": {"name": "공지사항", "has_image": False, "has_category": False, "has_attachment": True, "has_multiple": False},
-    "menu": {"name": "식단표", "has_image": True, "has_category": False, "has_attachment": True, "has_multiple": False},
+    "menu": {"name": "주간 식단표", "has_image": True, "has_category": False, "has_attachment": True, "has_multiple": False},
     "gallery": {"name": "갤러리", "has_image": True, "has_category": True, "has_attachment": True, "has_multiple": True},
     "faq": {"name": "자주 묻는 질문", "has_image": False, "has_category": False, "has_attachment": False, "has_multiple": False},
 }
