@@ -39,16 +39,16 @@
             </div>
         </fieldset>
         {% endif %}
-        <label class="write-field"><span class="write-label">제목을 적어 주세요</span>
-            <input type="text" name="title" value="{{ post.title|default:'' }}" required {% if slug == 'gallery' %}placeholder="예) 가을 원예 활동"{% endif %}>
+        <label class="write-field"><span class="write-label">{% if slug == 'faq' %}질문{% else %}제목을 적어 주세요{% endif %}</span>
+            <input type="text" name="title" value="{{ post.title|default:'' }}" required {% if slug == 'gallery' %}placeholder="예) 가을 원예 활동"{% elif slug == 'faq' %}placeholder="예) 면회는 언제 할 수 있나요?"{% endif %}>
         </label>
         {% if meta.has_image %}
         <label class="write-field"><span class="write-label">설명 <small>안 적어도 돼요</small></span>
             <textarea name="body" rows="4">{{ post.body|default:'' }}</textarea>
         </label>
         {% else %}
-        <div class="write-field"><span class="write-label">내용</span>
-            <textarea name="body" rows="12" class="js-rich" aria-label="내용" {% if slug == 'notice' %}required{% endif %}>{{ post.body|default:'' }}</textarea>
+        <div class="write-field"><span class="write-label">{% if slug == 'faq' %}답변{% else %}내용{% endif %}</span>
+            <textarea name="body" rows="12" class="js-rich" aria-label="{% if slug == 'faq' %}답변{% else %}내용{% endif %}" {% if slug == 'notice' or slug == 'faq' %}required{% endif %}>{{ post.body|default:'' }}</textarea>
         </div>
         {% endif %}
         {% if meta.has_attachment %}

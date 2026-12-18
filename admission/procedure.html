@@ -69,7 +69,7 @@
                             <li>시설입소: 장기요양인정서 사본 필수</li>
                             <li>개인별장기요양이용계획서 (국민건강보험공단 발급)</li>
                         </ol>
-                        <button type="button" class="btn-line" onclick="alert('준비 중인 서식입니다. (임시)')">이용신청서 다운로드</button>
+                        {% if cms.form_nursing_application %}<a class="btn-line" href="{{ cms.form_nursing_application }}" download>이용신청서 다운로드</a>{% else %}<p class="page-note">서식은 센터({{ info.phone|default:"054-334-9986" }})로 문의해 주시면 팩스나 문자로 보내 드립니다.</p>{% endif %}
                     </div>
                 </div>
                 <div class="tl-item">
@@ -99,7 +99,7 @@
                             <li>의료급여수급권자 증명서 (해당자에 한함)</li>
                         </ol>
                         <p>전염성 질환이 있어 질병치료 등이 필요한 경우 입소하지 못할 수 있습니다.</p>
-                        <button type="button" class="btn-line" onclick="alert('준비 중인 서식입니다. (임시)')">사전건강조사표 다운로드</button>
+                        {% if cms.form_health_survey %}<a class="btn-line" href="{{ cms.form_health_survey }}" download>사전건강조사표 다운로드</a>{% else %}<p class="page-note">서식은 센터({{ info.phone|default:"054-334-9986" }})로 문의해 주시면 팩스나 문자로 보내 드립니다.</p>{% endif %}
                     </div>
                 </div>
                 <div class="tl-item">
@@ -123,7 +123,7 @@
                             <li>장기요양인정서 (국민건강보험공단 발급)</li>
                             <li>개인별장기요양이용계획서 (국민건강보험공단 발급)</li>
                         </ol>
-                        <button type="button" class="btn-line" onclick="alert('준비 중인 서식입니다. (임시)')">이용신청서 다운로드</button>
+                        {% if cms.form_day_application %}<a class="btn-line" href="{{ cms.form_day_application }}" download>이용신청서 다운로드</a>{% else %}<p class="page-note">서식은 센터({{ info.phone|default:"054-334-9986" }})로 문의해 주시면 팩스나 문자로 보내 드립니다.</p>{% endif %}
                     </div>
                 </div>
                 <div class="tl-item">

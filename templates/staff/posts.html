@@ -33,7 +33,7 @@
         <thead>
             <tr>
                 <th style="width:36px"></th>
-                <th>제목</th>
+                <th>{% if slug == "faq" %}질문{% else %}제목{% endif %}</th>
                 {% if meta.has_category %}<th>분류</th>{% endif %}
                 {% if meta.has_image %}<th>이미지</th>{% endif %}
                 <th>상태</th>

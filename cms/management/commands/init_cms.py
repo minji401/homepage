@@ -147,7 +147,7 @@ class Command(BaseCommand):
         for i, word in enumerate(keywords):
             SearchTerm.objects.get_or_create(
                 keyword=word,
-                defaults={"search_count": 20 - i, "is_recommended": True, "recommend_order": i},
+                defaults={"search_count": 0, "is_recommended": True, "recommend_order": i},
             )
 
         if seed_samples and not Application.objects.exists():

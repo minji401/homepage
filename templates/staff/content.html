@@ -51,6 +51,28 @@
     </form>
 </section>
 
+<section class="staff-section" id="forms">
+    <h2>내려받는 서식</h2>
+    <p class="staff-help">이용 절차 페이지의 ‘다운로드’ 버튼에 연결되는 파일입니다. PDF, 한글(hwp·hwpx), 워드 파일을 올릴 수 있습니다. 파일이 없으면 버튼 대신 “센터로 문의해 주세요” 안내가 보입니다.</p>
+    <form method="post" class="staff-form" enctype="multipart/form-data">{% csrf_token %}
+        <input type="hidden" name="section" value="form_files">
+        {% for f in form_files %}
+        <div class="staff-file-row">
+            <label>{{ f.name }} <input type="file" name="{{ f.key }}" accept=".pdf,.hwp,.hwpx,.doc,.docx"></label>
+            {% if f.url %}
+            <p class="staff-help">지금 올라간 파일: <a href="{{ f.url }}" target="_blank" rel="noopener">내려받아 확인</a></p>
+            <label class="check"><input type="checkbox" name="clear_{{ f.key }}"> 이 파일 빼기</label>
+            {% else %}
+            <p class="staff-help">아직 올린 파일이 없습니다.</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+        <div class="form-actions">
+            <button type="submit">서식 저장</button>
+        </div>
+    </form>
+</section>
+
 <section class="staff-section">
     <h2>메인 팝업</h2>
     <p class="staff-help">컴퓨터에서 안내 이미지를 올리면 메인 화면에 팝업으로 보여 줍니다. 주소 입력은 필요 없습니다.</p>

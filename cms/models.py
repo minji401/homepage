@@ -382,11 +382,19 @@ USAGE_DEFAULTS = [
     },
 ]
 WAITLIST_TYPES = ["입소시설", "주·야간보호 일반", "주·야간 치매전담"]
-WAITLIST_DEFAULTS = [
+# 예전에 예시로 자동 등록되던 대기자. 0011 마이그레이션이 이 값과 똑같은 줄만 지운다.
+WAITLIST_SAMPLE_ROWS = [
     ("김순자", "입소시설", 3),
     ("박영수", "주·야간보호 일반", 1),
     ("이정숙", "입소시설", 7),
     ("최만호", "주·야간 치매전담", 2),
+]
+
+# 이용 절차 페이지에서 내려받는 서식 (관리자 > 메인 사진·사이트 정보에서 올림)
+FORM_FILES = [
+    ("form_nursing_application", "요양원 이용신청서"),
+    ("form_health_survey", "사전건강조사표"),
+    ("form_day_application", "주·야간보호 이용신청서"),
 ]
 
 
@@ -397,10 +405,6 @@ def ensure_usage_stats():
         key=USAGE_AS_OF_KEY,
         defaults={"label": "이용 현황 기준일", "body": "2026년 9월 15일"},
     )
-    if not WaitlistEntry.objects.exists():
-        WaitlistEntry.objects.bulk_create(
-            [WaitlistEntry(name=name, service_type=kind, queue_no=no) for name, kind, no in WAITLIST_DEFAULTS]
-        )
     return {item.slug: item for item in UsageStat.objects.all()}
 
 

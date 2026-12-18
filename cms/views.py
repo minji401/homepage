@@ -10,7 +10,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
-from django.db.models import Count, Q
+from django.db.models import Count, Max, Q
 from django.db.models.functions import TruncDate, TruncMonth
 from django.http import HttpResponse, HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -26,10 +26,11 @@ from .context_processors import clear_public_cms_cache
 from .menu_import import parse_menu_table, rows_from_csv, rows_from_xlsx
 from .forms import ApplicationApiForm, SearchLogForm, first_form_error
 from .pii import clean_phone, clean_text, encrypt_text
-from .uploads import FILE_EXTS, IMAGE_EXTS, MAX_UPLOAD_BYTES, STAFF_SHEET_EXTS, safe_mime_for_name, upload_error
+from .uploads import FILE_EXTS, FORM_EXTS, IMAGE_EXTS, MAX_UPLOAD_BYTES, STAFF_SHEET_EXTS, safe_mime_for_name, upload_error
 from .richtext import headline_from_text, headline_to_text, rich_plain, sanitize_rich
 from .models import (
     CARE_PHOTOS,
+    FORM_FILES,
     SITE_FIELD_GROUPS,
     SITE_FIELD_KEYS,
     site_phone,
@@ -670,6 +671,24 @@ def content(request):
                 SiteContent.objects.update_or_create(key=key, defaults={"label": f"돌봄 사진 · {name}", "body": saved})
                 saved_any = True
             messages.success(request, "돌봄 사진을 저장했습니다." if saved_any else "올릴 사진을 선택해 주세요.")
+        elif section == "form_files":
+            saved_any = False
+            for key, name in FORM_FILES:
+                if request.POST.get(f"clear_{key}") == "on":
+                    SiteContent.objects.filter(key=key).update(body="")
+                    saved_any = True
+                upload = request.FILES.get(key)
+                if not upload:
+                    continue
+                problem = upload_error(upload, FORM_EXTS)
+                saved = "" if problem else _save_upload(upload, "forms", allowed=FORM_EXTS)
+                if not saved:
+                    messages.error(request, f"{name}: {problem or '파일을 저장하지 못했습니다.'} PDF·한글(hwp)·워드 파일을 10MB 이하로 올려 주세요.")
+                    clear_public_cms_cache()
+                    return redirect("/staff/content/#forms")
+                SiteContent.objects.update_or_create(key=key, defaults={"label": f"서식 · {name}", "body": saved})
+                saved_any = True
+            messages.success(request, "서식 파일을 저장했습니다." if saved_any else "올릴 파일을 선택해 주세요.")
         elif section == "banners":
             invalid = False
             for banner in list(Banner.objects.all()):
@@ -781,6 +800,10 @@ def content(request):
                 "image": getattr(contents_by_key.get(care_photo_key(slug)), "body", ""),
             }
             for slug, name in CARE_PHOTOS
+        ],
+        "form_files": [
+            {"key": key, "name": name, "url": getattr(contents_by_key.get(key), "body", "")}
+            for key, name in FORM_FILES
         ],
     })
 
@@ -1038,8 +1061,10 @@ def insights(request):
             keyword = (request.POST.get("keyword") or "").strip()
             if keyword:
                 term, _ = SearchTerm.objects.get_or_create(keyword=keyword)
+                if not term.is_recommended:
+                    last = SearchTerm.objects.filter(is_recommended=True).aggregate(m=Max("recommend_order"))["m"]
+                    term.recommend_order = (last or 0) + 1
                 term.is_recommended = True
-                term.recommend_order = int(request.POST.get("recommend_order") or 0)
                 term.save()
                 messages.success(request, "추천 검색어를 등록했습니다.")
         elif action == "delete":

@@ -3,32 +3,33 @@
 {% block heading %}통합검색 및 통계 관리{% endblock %}
 {% block content %}
 <section class="staff-section">
-    <h2>추천 검색어 등록</h2>
+    <h2>검색어</h2>
+    <p class="staff-help">방문자가 홈페이지 검색창에 실제로 입력한 말과 횟수입니다. 어떤 정보를 많이 찾는지 볼 때 참고하세요.</p>
+    <p class="staff-help"><strong>검색창 추천</strong>에 넣은 말은 검색창을 열었을 때 “추천검색어” 아래에 버튼으로 보입니다. 꼭 쓰지 않아도 되고, 많이 찾는 말을 넣어 두면 어르신·보호자가 글자를 치지 않고 눌러서 찾을 수 있습니다.</p>
     <form method="post" class="staff-form-row">{% csrf_token %}
         <input type="hidden" name="action" value="add">
-        <input name="keyword" placeholder="추천 검색어" required>
-        <input name="recommend_order" type="number" value="0">
-        <button type="submit">등록</button>
+        <input name="keyword" placeholder="예: 면회 시간" aria-label="검색창 추천에 넣을 말" required>
+        <button type="submit">검색창 추천에 넣기</button>
     </form>
     <div class="table-wrap">
     <table class="staff-table">
-        <thead><tr><th>검색어</th><th>검색 횟수</th><th>추천</th><th></th></tr></thead>
+        <thead><tr><th>검색어</th><th>검색 횟수</th><th>검색창 추천</th><th></th></tr></thead>
         <tbody>
         {% for term in terms %}
         <tr>
             <td>{{ term.keyword }}</td>
-            <td>{{ term.search_count }}</td>
-            <td>{% if term.is_recommended %}추천{% else %}-{% endif %}</td>
+            <td>{{ term.search_count }}회</td>
+            <td>{% if term.is_recommended %}보이는 중{% else %}-{% endif %}</td>
             <td class="actions">
                 <form method="post">{% csrf_token %}
                     <input type="hidden" name="id" value="{{ term.id }}">
-                    <button name="action" value="toggle">추천 전환</button>
-                    <button name="action" value="delete" class="danger">삭제</button>
+                    <button name="action" value="toggle">{% if term.is_recommended %}추천에서 빼기{% else %}추천에 넣기{% endif %}</button>
+                    <button name="action" value="delete" class="danger" data-confirm="이 검색어를 지울까요?">삭제</button>
                 </form>
             </td>
         </tr>
         {% empty %}
-        <tr><td colspan="4">검색어가 없습니다.</td></tr>
+        <tr><td colspan="4">아직 검색한 기록이 없습니다.</td></tr>
         {% endfor %}
         </tbody>
     </table>

@@ -51,41 +51,38 @@
 
 <section class="staff-section">
     <h2>대기자 명단</h2>
-    <p class="staff-help">대기자 명단 페이지에서 성명으로 조회할 수 있습니다. 성명은 공개 페이지에 미리 노출되지 않습니다.</p>
-    <form method="post" class="staff-form-row staff-wait-form">{% csrf_token %}
-        <input type="hidden" name="action" value="wait_add">
-        <input name="name" placeholder="성명" required>
-        <select name="service_type">
-            {% for kind in wait_types %}
-            <option value="{{ kind }}">{{ kind }}</option>
-            {% endfor %}
-        </select>
-        <input name="queue_no" type="number" min="1" value="1" title="대기 순번">
-        <button type="submit">대기자 등록</button>
-    </form>
+    <p class="staff-help">자리가 나기를 기다리는 어르신 명단입니다. 보호자가 홈페이지 <a href="/admission/waitlist.html" target="_blank" rel="noopener">대기자 명단</a> 페이지에서 어르신 성함을 넣으면 몇 번째로 기다리고 있는지 확인할 수 있습니다. 성함을 넣기 전에는 명단이 보이지 않습니다.</p>
+    <p class="staff-help"><strong>대기 순번</strong>은 같은 구분(입소시설, 주·야간보호 일반, 주·야간 치매전담) 안에서 몇 번째인지를 적는 숫자입니다. 앞사람이 입소하면 순번을 하나씩 당겨 저장해 주세요.</p>
     <div class="table-wrap">
-    <table class="staff-table">
-        <thead><tr><th>성명</th><th>구분</th><th>대기 순번</th><th></th></tr></thead>
+    <table class="staff-table staff-wait-table">
+        <thead><tr><th>어르신 성함</th><th>구분</th><th>대기 순번</th><th></th></tr></thead>
         <tbody>
+        <tr class="is-new">
+            <td><input form="wait-new" name="name" placeholder="새 대기자 성함" aria-label="새 대기자 성함" required></td>
+            <td><select form="wait-new" name="service_type" aria-label="구분">
+                {% for kind in wait_types %}<option value="{{ kind }}">{{ kind }}</option>{% endfor %}
+            </select></td>
+            <td><input form="wait-new" name="queue_no" type="number" min="1" value="1" aria-label="대기 순번"> 번째</td>
+            <td>
+                <form method="post" id="wait-new">{% csrf_token %}<input type="hidden" name="action" value="wait_add"></form>
+                <button type="submit" form="wait-new">추가</button>
+            </td>
+        </tr>
         {% for entry in waitlist %}
         <tr>
-            <td colspan="4">
-                <form method="post" class="staff-form-row staff-wait-form">{% csrf_token %}
-                    <input type="hidden" name="id" value="{{ entry.id }}">
-                    <input name="name" value="{{ entry.name }}" required>
-                    <select name="service_type">
-                        {% for kind in wait_types %}
-                        <option value="{{ kind }}" {% if entry.service_type == kind %}selected{% endif %}>{{ kind }}</option>
-                        {% endfor %}
-                    </select>
-                    <input name="queue_no" type="number" min="1" value="{{ entry.queue_no }}">
-                    <button name="action" value="wait_save">저장</button>
-                    <button name="action" value="wait_delete" class="danger" data-confirm="이 대기자를 삭제할까요?">삭제</button>
-                </form>
+            <td><input form="wait-{{ entry.id }}" name="name" value="{{ entry.name }}" aria-label="어르신 성함" required></td>
+            <td><select form="wait-{{ entry.id }}" name="service_type" aria-label="구분">
+                {% for kind in wait_types %}<option value="{{ kind }}" {% if entry.service_type == kind %}selected{% endif %}>{{ kind }}</option>{% endfor %}
+            </select></td>
+            <td><input form="wait-{{ entry.id }}" name="queue_no" type="number" min="1" value="{{ entry.queue_no }}" aria-label="대기 순번"> 번째</td>
+            <td>
+                <form method="post" id="wait-{{ entry.id }}">{% csrf_token %}<input type="hidden" name="id" value="{{ entry.id }}"></form>
+                <button form="wait-{{ entry.id }}" name="action" value="wait_save">저장</button>
+                <button form="wait-{{ entry.id }}" name="action" value="wait_delete" class="danger" data-confirm="이 대기자를 삭제할까요?">삭제</button>
             </td>
         </tr>
         {% empty %}
-        <tr><td colspan="4">등록된 대기자가 없습니다.</td></tr>
+        <tr><td colspan="4" class="muted">아직 등록된 대기자가 없습니다. 위 줄에 성함을 적고 추가를 눌러 주세요.</td></tr>
         {% endfor %}
         </tbody>
     </table>

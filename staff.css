@@ -481,3 +481,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hp-mobile .hp-eyebrow { font-size: 18px; }
 .hp-mobile .hp-title { font-size: 28.5px; }
 .hp-mobile .hp-lead { font-size: 18px; }
+
+/* 대기자 명단 표 */
+.staff-wait-table td { vertical-align: middle; white-space: nowrap; }
+.staff-wait-table input[name="name"] { width: 160px; }
+.staff-wait-table select { min-width: 190px; }
+.staff-wait-table input[name="queue_no"] { width: 84px; }
+.staff-wait-table td:last-child button + button { margin-left: 8px; }
+.staff-wait-table tr.is-new td { background: #fbf6ec; }
+.staff-wait-table form { display: contents; }
+.staff-file-row { display: grid; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid #efe6d6; }
+.staff-file-row:last-of-type { border-bottom: 0; }
+.staff-file-row .staff-help { margin: 0; }

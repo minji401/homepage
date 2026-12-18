@@ -7,6 +7,8 @@ BLOCKED_UPLOAD_EXTS = {
 }
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 FILE_EXTS = IMAGE_EXTS | {".pdf"}
+# 이용신청서 같은 내려받는 서식
+FORM_EXTS = {".pdf", ".hwp", ".hwpx", ".doc", ".docx"}
 STAFF_SHEET_EXTS = {".xlsx", ".csv"}
 
 SAFE_MIME_BY_EXT = {
@@ -15,6 +17,10 @@ SAFE_MIME_BY_EXT = {
     ".png": "image/png",
     ".webp": "image/webp",
     ".pdf": "application/pdf",
+    ".hwp": "application/x-hwp",
+    ".hwpx": "application/haansofthwpx",
+    ".doc": "application/msword",
+    ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 }
 
 
@@ -54,8 +60,10 @@ def _magic_matches(suffix, head):
         return len(head) >= 12 and head[:4] == b"RIFF" and head[8:12] == b"WEBP"
     if suffix == ".pdf":
         return head.startswith(b"%PDF-")
-    if suffix == ".xlsx":
+    if suffix in (".xlsx", ".docx", ".hwpx"):
         return head.startswith(b"PK\x03\x04")
+    if suffix in (".hwp", ".doc"):
+        return head.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1")
     if suffix == ".csv":
         return bool(head) and b"\x00" not in head
     return True
