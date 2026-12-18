@@ -24,24 +24,38 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (phoneInput && data.phone) phoneInput.value = data.phone;
             })
             .catch(function () {});
-        if (patientSelect) {
+        if (patientSelect && seniorInput) {
+            // 마이페이지에 등록한 어르신이 있으면 고르게 하고, '직접 입력'일 때만 이름 칸을 보여 준다.
+            const seniorLabel = document.getElementById("inq-senior-label");
+            const directOption = patientSelect.querySelector("[data-direct]");
+            function syncSenior() {
+                const selected = patientSelect.options[patientSelect.selectedIndex];
+                const picked = !patientSelect.hidden && selected && selected.getAttribute("data-name");
+                seniorInput.hidden = !!picked;
+                seniorInput.required = !picked;
+                seniorInput.value = picked ? selected.getAttribute("data-name") : "";
+            }
             fetch("/accounts/seniors/", { credentials: "same-origin" })
                 .then(function (res) { return res.json(); })
                 .then(function (data) {
-                    (data.items || []).forEach(function (item) {
+                    const items = (data && data.items) || [];
+                    if (!items.length) return;
+                    items.forEach(function (item) {
                         const option = document.createElement("option");
                         option.value = item.id;
-                        option.textContent = item.name + " (" + (item.relationship || "") + ")";
+                        option.textContent = item.relationship ? item.name + " (" + item.relationship + ")" : item.name;
                         option.setAttribute("data-name", item.name);
-                        patientSelect.appendChild(option);
+                        patientSelect.insertBefore(option, directOption);
                     });
+                    patientSelect.hidden = false;
+                    patientSelect.selectedIndex = 0;
+                    if (seniorLabel) seniorLabel.htmlFor = "inq-patient";
+                    syncSenior();
                 })
                 .catch(function () {});
             patientSelect.addEventListener("change", function () {
-                const selected = patientSelect.options[patientSelect.selectedIndex];
-                if (seniorInput && selected && selected.getAttribute("data-name")) {
-                    seniorInput.value = selected.getAttribute("data-name");
-                }
+                syncSenior();
+                if (!seniorInput.hidden) seniorInput.focus();
             });
         }
         function consultDoneModal(data, payload) {

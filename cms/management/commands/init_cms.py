@@ -90,7 +90,10 @@ class Command(BaseCommand):
             board, _ = Board.objects.get_or_create(slug=slug, defaults={"name": name, "description": desc})
             board_map[slug] = board
 
-        if not Post.objects.exists():
+        # 예시 글·신청·식단·방문 기록은 로컬 개발용이다. 실제 서버(RENDER)에는 넣지 않는다.
+        seed_samples = not os.environ.get("RENDER")
+
+        if seed_samples and not Post.objects.exists():
             notice = board_map["notice"]
             posts = [
                 ("2026년 9월 프로그램 안내", "원예치료, 음악치료, 인지프로그램 등 9월 월간 일정을 운영합니다.", True),
@@ -113,7 +116,7 @@ class Command(BaseCommand):
                 Comment.objects.create(post=sample, author_name="홍길동", body="프로그램 일정 잘 보았습니다.")
 
         menu_board = board_map["menu"]
-        if not Post.objects.filter(board=menu_board).exists():
+        if seed_samples and not Post.objects.filter(board=menu_board).exists():
             Post.objects.create(board=menu_board, title="9월 14일 ~ 9월 20일 주간 식단표", body="잡곡밥, 미역국, 고등어구이", author_name="영양팀")
             Post.objects.create(board=menu_board, title="9월 7일 ~ 9월 13일 주간 식단표", body="현미밥, 된장찌개, 제육볶음", author_name="영양팀")
 
@@ -147,7 +150,7 @@ class Command(BaseCommand):
                 defaults={"search_count": 20 - i, "is_recommended": True, "recommend_order": i},
             )
 
-        if not Application.objects.exists():
+        if seed_samples and not Application.objects.exists():
             Application.objects.create(
                 kind=Application.KIND_CONSULT, name="김순자", phone="010-1111-2222",
                 title="입소 상담 요청", body="어머니 입소 상담을 희망합니다.", extra={"type": "입소 상담"},
@@ -164,7 +167,7 @@ class Command(BaseCommand):
         ensure_usage_stats()
         ensure_site_info()
 
-        if not DailyMenu.objects.exists():
+        if seed_samples and not DailyMenu.objects.exists():
             today = timezone.localdate()
             samples = [
                 ("흰죽", "잡곡밥, 쇠고기 미역국, 고등어 구이, 애호박 나물, 포기김치", "쌀밥, 된장찌개, 제육볶음", "과일"),
@@ -180,7 +183,7 @@ class Command(BaseCommand):
                     snack=snack,
                 )
 
-        if VisitLog.objects.count() < 10:
+        if seed_samples and VisitLog.objects.count() < 10:
             now = timezone.now()
             for i in range(14):
                 log = VisitLog.objects.create(

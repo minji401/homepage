@@ -35,14 +35,11 @@
                     </select>
                 </div>
                 <div>
-                    <label for="inq-patient">등록된 어르신</label>
-                    <select id="inq-patient" name="patient_id">
-                        <option value="">직접 입력</option>
+                    <label for="inq-senior" id="inq-senior-label">상담받으실 어르신 성함</label>
+                    <select id="inq-patient" class="senior-pick" name="patient_id" hidden>
+                        <option value="" data-direct="1">직접 입력</option>
                     </select>
-                </div>
-                <div>
-                    <label for="inq-senior">입소 대상 어르신 성명</label>
-                    <input id="inq-senior" name="senior_name" type="text" required placeholder="상담·입소 대상 어르신">
+                    <input id="inq-senior" name="senior_name" type="text" required placeholder="어르신 성함을 적어 주세요">
                 </div>
                 <div>
                     <label for="inq-name">보호자(신청인) 성명</label>

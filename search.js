@@ -60,13 +60,7 @@
         { type: "menu", tab: "community", title: "자주 묻는 질문", body: "입소, 면회, 이용요금 등 자주 묻는 질문과 답변입니다.", path: "기관 소식 > 자주 묻는 질문", url: "community/faq.html", date: "2026-06-12" },
         { type: "menu", tab: "community", title: "1:1 상담 및 문의", body: "입소 상담과 서비스 이용 문의를 받습니다.", path: "기관 소식 > 1:1 상담 및 문의", url: "community/inquiry.html", date: "2026-06-12" },
         { type: "menu", tab: "community", title: "전체 메뉴", body: "헤리움 케어센터 홈페이지의 전체 메뉴와 페이지를 한눈에 볼 수 있습니다.", path: "전체 메뉴", url: "sitemap.html", date: "2026-09-22" },
-        { type: "board", tab: "community", title: "2026년 9월 프로그램 안내", body: "원예치료, 음악치료, 인지프로그램 등 9월 월간 프로그램 일정입니다.", path: "기관 소식 > 공지사항", url: "community/notice.html", date: "2026-09-01" },
-        { type: "board", tab: "community", title: "시설 점검 안내", body: "소방설비 및 시설 안전 점검으로 일부 프로그램이 조정됩니다.", path: "기관 소식 > 공지사항", url: "community/notice.html", date: "2026-09-10" },
-        { type: "board", tab: "volunteer", title: "자원봉사자 모집 공고", body: "말벗 봉사와 프로그램 보조 자원봉사자를 모집합니다.", path: "사랑나눔 > 자원봉사", url: "volunteer/intro.html", date: "2026-09-05" },
-        { type: "board", tab: "admission", title: "입소 절차 변경 안내", body: "입소 상담 예약 후 견학, 계약 순으로 절차가 안내됩니다.", path: "이용 방법 > 서비스 이용 절차", url: "admission/procedure.html", date: "2026-08-20" },
-        { type: "board", tab: "admission", title: "신규 면회 수칙 안내", body: "면회 시간, 예약 방법, 감염 예방 수칙을 안내합니다.", path: "이용 방법 > 입소 준비물 및 유의사항", url: "admission/requirements.html", date: "2026-09-07" },
         { type: "board", tab: "service", title: "주야간보호 이용 안내", body: "주야간보호 대상, 이용 시간, 차량 운행 노선을 안내합니다.", path: "서비스 안내 > 주야간보호", url: "service/nighttime.html", date: "2026-08-28" },
-        { type: "board", tab: "community", title: "이번 주 식단 안내", body: "잡곡밥, 쇠고기 미역국, 고등어 구이 등 이번 주 식단입니다.", path: "기관 소식 > 주간 식단표", url: "community/menu.html", date: "2026-09-14" }
     ];
 
     const TAB_LABELS = [
