@@ -30,5 +30,8 @@ def robots_txt(_request):
         "Disallow: /search.html?\n"
         "\n"
         f"Sitemap: {site_url()}/sitemap.xml\n"
+        "\n"
+        # Daum 웹마스터도구 사이트 소유 확인 (지우면 Daum 등록이 풀릴 수 있음)
+        "#DaumWebMasterTool:172e9686624fc856a9c470f20dd80c28b97b2fbd57ae1c957296843d685bb4d1:51hRLgTJBLVdxbR1mhmmuw==\n"
     )
     return HttpResponse(body, content_type="text/plain; charset=utf-8")

@@ -104,6 +104,9 @@ class SeoTests(TestCase):
         self.assertIn("Disallow: /staff/", body)
         self.assertNotIn("herium_control", body)
         self.assertNotIn("Disallow: /img", body)
+        self.assertTrue(body.rstrip("\n").endswith(
+            "#DaumWebMasterTool:172e9686624fc856a9c470f20dd80c28b97b2fbd57ae1c957296843d685bb4d1:51hRLgTJBLVdxbR1mhmmuw=="
+        ))
 
     def test_no_empty_alt_on_main(self):
         html = self.get("/main.html").content.decode()
