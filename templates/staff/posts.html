@@ -40,7 +40,7 @@
         <thead>
             <tr>
                 <th><input type="checkbox" id="checkAll" aria-label="전체 선택"></th>
-                <th class="th-title">{% if slug == "faq" %}질문{% else %}제목{% endif %}</th>
+                <th class="th-title"><span class="post-title"><span class="pin-slot"></span><span class="th-title-text">{% if slug == "faq" %}질문{% else %}제목{% endif %}</span></span></th>
                 {% if meta.has_category %}<th>분류</th>{% endif %}
                 {% if meta.has_image %}<th>이미지</th>{% endif %}
                 <th>상태</th>
@@ -55,7 +55,7 @@
             <td>
                 <div class="post-title">
                     <span class="pin-slot">{% if post.is_pinned and not post.is_hidden %}<span class="tag">고정</span>{% endif %}</span>
-                    <a href="/staff/posts/{{ post.id }}/edit/" title="{{ post.title }}">{{ post.title }}</a>
+                    <a href="/staff/posts/{{ post.id }}/edit/" title="{{ post.title }}">{{ post.title|truncatechars:6 }}</a>
                 </div>
             </td>
             {% if meta.has_category %}<td>{% if post.category == "night" %}주야간보호{% elif post.category == "home" %}가정방문급여{% elif post.category == "nursing" %}요양원{% else %}-{% endif %}</td>{% endif %}

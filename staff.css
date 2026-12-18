@@ -515,21 +515,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .bulk-bar.is-active .bulk-count { color: #3d342b; font-weight: 700; }
 
 /* 게시글 목록: 칸 너비 고정, 긴 제목은 … 로 줄임, 고정 표시는 제목 앞 정해진 자리에 */
-.staff-table.post-list { table-layout: fixed; min-width: 1300px; }
-.post-list col.c-check { width: 64px; }
-.post-list col.c-title { width: auto; }
-.post-list col.c-cat { width: 130px; }
-.post-list col.c-img { width: 112px; }
-.post-list col.c-state { width: 290px; }
-.post-list col.c-date { width: 180px; }
-.post-list col.c-actions { width: 200px; }
-.post-list td, .post-list th { vertical-align: middle; }
-.post-list .th-title { padding-left: calc(16px + 72px); }
-.post-title { display: flex; align-items: center; min-width: 0; }
-.post-title .pin-slot { flex: 0 0 72px; }
+/* 칸 너비 합이 관리자 화면 폭 안에 들어오게 해서 가로 스크롤이 생기지 않게 한다.
+   남는 폭은 칸마다 나눠지고, 모든 칸은 가운데 정렬 */
+.staff-table.post-list { table-layout: fixed; min-width: 0; }
+.post-list col.c-check { width: 40px; }
+.post-list col.c-title { width: 160px; }
+.post-list col.c-cat { width: 100px; }
+.post-list col.c-img { width: 88px; }
+.post-list col.c-state { width: 205px; }
+.post-list col.c-date { width: 132px; }
+.post-list col.c-actions { width: 150px; }
+.staff-table.post-list td, .staff-table.post-list th { vertical-align: middle; text-align: center; padding-left: 6px; padding-right: 6px; }
+/* 제목 묶음(고정 표시 자리 + 제목)은 폭이 늘 같아서 '제목' 글자가 그 가운데에 온다 */
+.post-title { display: inline-flex; align-items: center; min-width: 0; width: calc(48px + 6em); max-width: 100%; text-align: left; }
+.post-title .pin-slot { flex: 0 0 48px; }
 .post-title .pin-slot .tag { margin: 0; }
 .post-title a { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.post-list .thumb { width: 72px; height: 72px; object-fit: cover; display: block; }
+.post-list .thumb { width: 72px; height: 72px; object-fit: cover; display: block; margin: 0 auto; }
 .post-list td.post-empty { text-align: center; color: #7a6d5f; padding: 36px 16px; }
 .staff-shell button.btn-line.is-danger { background: #9b3d2c; color: #fff; border-color: #9b3d2c; }
 .staff-shell button.btn-line.is-danger:hover { background: #7f2f21; border-color: #7f2f21; color: #fff; }
+.post-title .th-title-text { flex: 1 1 auto; text-align: center; }
