@@ -504,8 +504,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .staff-shell .state-pick button.is-on { background: #e3efdc; color: #2f5a1f; font-weight: 700; }
 .staff-shell .state-pick button.is-on.is-hidden { background: #ece8e2; color: #5e5347; }
 .staff-shell .state-pick button.is-on.is-pinned { background: #f7e6c4; color: #7a4f0b; }
-.staff-shell .btn-line.is-danger { color: #a33a2a; border-color: #e2b6ad; }
-.staff-shell .btn-line.is-danger:hover { background: #fbeeeb; }
+.staff-shell .btn-line.is-danger { background: #9b3d2c; color: #fff; border-color: #9b3d2c; }
+.staff-shell .btn-line.is-danger:hover { background: #7f2f21; border-color: #7f2f21; color: #fff; }
 .staff-table td.actions { white-space: nowrap; }
 .staff-table td.actions .btn-line + .btn-line { margin-left: 6px; }
 .bulk-bar { padding: 8px 12px; border-radius: 12px; background: #f4ede2; min-height: 46px; }
