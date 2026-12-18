@@ -513,3 +513,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .bulk-bar .bulk-actions { display: none; gap: 6px; flex-wrap: wrap; }
 .bulk-bar.is-active .bulk-actions { display: inline-flex; }
 .bulk-bar.is-active .bulk-count { color: #3d342b; font-weight: 700; }
+
+/* 게시글 목록: 칸 너비 고정, 긴 제목은 … 로 줄임, 고정 표시는 제목 앞 정해진 자리에 */
+.staff-table.post-list { table-layout: fixed; min-width: 1300px; }
+.post-list col.c-check { width: 64px; }
+.post-list col.c-title { width: auto; }
+.post-list col.c-cat { width: 130px; }
+.post-list col.c-img { width: 112px; }
+.post-list col.c-state { width: 290px; }
+.post-list col.c-date { width: 180px; }
+.post-list col.c-actions { width: 200px; }
+.post-list td, .post-list th { vertical-align: middle; }
+.post-list .th-title { padding-left: calc(16px + 72px); }
+.post-title { display: flex; align-items: center; min-width: 0; }
+.post-title .pin-slot { flex: 0 0 72px; }
+.post-title .pin-slot .tag { margin: 0; }
+.post-title a { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.post-list .thumb { width: 72px; height: 72px; object-fit: cover; display: block; }
+.post-list td.post-empty { text-align: center; color: #7a6d5f; padding: 36px 16px; }
+.staff-shell button.btn-line.is-danger { background: #9b3d2c; color: #fff; border-color: #9b3d2c; }
+.staff-shell button.btn-line.is-danger:hover { background: #7f2f21; border-color: #7f2f21; color: #fff; }

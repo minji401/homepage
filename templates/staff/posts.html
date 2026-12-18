@@ -26,11 +26,21 @@
         </span>
     </div>
     <div class="table-wrap">
-    <table class="staff-table">
+    <table class="staff-table post-list">
+        {# 칸 너비를 고정해 글이 있든 없든, 제목이 길든 짧든 제목줄 위치가 그대로 있게 한다 #}
+        <colgroup>
+            <col class="c-check">
+            <col class="c-title">
+            {% if meta.has_category %}<col class="c-cat">{% endif %}
+            {% if meta.has_image %}<col class="c-img">{% endif %}
+            <col class="c-state">
+            <col class="c-date">
+            <col class="c-actions">
+        </colgroup>
         <thead>
             <tr>
-                <th style="width:36px"><input type="checkbox" id="checkAll" aria-label="전체 선택"></th>
-                <th>{% if slug == "faq" %}질문{% else %}제목{% endif %}</th>
+                <th><input type="checkbox" id="checkAll" aria-label="전체 선택"></th>
+                <th class="th-title">{% if slug == "faq" %}질문{% else %}제목{% endif %}</th>
                 {% if meta.has_category %}<th>분류</th>{% endif %}
                 {% if meta.has_image %}<th>이미지</th>{% endif %}
                 <th>상태</th>
@@ -43,8 +53,10 @@
         <tr>
             <td><input type="checkbox" name="ids" value="{{ post.id }}"></td>
             <td>
-                {% if post.is_pinned and not post.is_hidden %}<span class="tag">고정</span>{% endif %}
-                <a href="/staff/posts/{{ post.id }}/edit/">{{ post.title }}</a>
+                <div class="post-title">
+                    <span class="pin-slot">{% if post.is_pinned and not post.is_hidden %}<span class="tag">고정</span>{% endif %}</span>
+                    <a href="/staff/posts/{{ post.id }}/edit/" title="{{ post.title }}">{{ post.title }}</a>
+                </div>
             </td>
             {% if meta.has_category %}<td>{% if post.category == "night" %}주야간보호{% elif post.category == "home" %}가정방문급여{% elif post.category == "nursing" %}요양원{% else %}-{% endif %}</td>{% endif %}
             {% if meta.has_image %}<td>{% if post.image %}<img class="thumb" src="{{ post.image }}" alt="">{% else %}-{% endif %}</td>{% endif %}
@@ -62,7 +74,7 @@
             </td>
         </tr>
         {% empty %}
-        <tr><td colspan="7">등록된 콘텐츠가 없습니다.</td></tr>
+        <tr><td colspan="7" class="post-empty">등록된 콘텐츠가 없습니다.</td></tr>
         {% endfor %}
         </tbody>
     </table>
