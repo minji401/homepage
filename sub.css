@@ -1289,6 +1289,8 @@
 .page-form input, .page-form select, .page-form textarea { min-height: 54px; padding: 13px 18px; border-color: var(--line-strong); border-radius: 14px; background: #fff; font-size: 17px; color: var(--ink); }
 .page-form input:focus, .page-form select:focus, .page-form textarea:focus, .wait-box input:focus, .board-search input:focus, .board-search select:focus { outline: 3px solid var(--gold-ink); outline-offset: 1px; }
 .page-form .check { font-size: 17px; font-weight: 400; color: #4a4037; gap: 12px; }
+.page-form .other-input { margin-top: 10px; }
+.page-form .other-input[hidden] { display: none; }
 .page-form input[type="checkbox"], .page-form input[type="radio"] { width: 22px; min-height: 22px; height: 22px; padding: 0; margin-top: 4px; flex-shrink: 0; accent-color: var(--brown); }
 .wait-box { border: 0; border-radius: 24px; background: var(--cream); }
 .wait-box input { height: 54px; border-color: var(--line-strong); border-radius: 14px; background: #fff; font-size: 18px; }

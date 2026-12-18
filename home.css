@@ -80,10 +80,11 @@
 .hm-strong li { padding: 6px 0; color: #4a4037; }
 .hm-strong .hm-btn { min-height: 52px; margin-top: auto; }
 .hm-meal { flex: 1.5 1 0; }
-.hm-meal-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 10px; }
+.hm-meal-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px 14px; margin-bottom: 10px; }
+.hm-meal-nav { display: flex; align-items: center; gap: 14px; }
 .hm-meal h2 { font-size: 22px; }
 .hm-meal #current-date { min-width: 118px; text-align: center; font-size: 17px; font-weight: 500; color: var(--brown); }
-.hm-meal .hm-more { margin-left: auto; font-size: 16px; }
+.hm-meal .hm-more { justify-self: end; font-size: 16px; white-space: nowrap; }
 .hm-meal .meal-row { display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 7px 0; margin: 0; border: 0; font-size: 16px; }
 .hm-meal .meal-badge { min-width: 0; width: auto; height: auto; padding: 0; border: 0; border-radius: 0; background: none; color: var(--gold-ink); font-size: 16px; font-weight: 500; text-align: left; line-height: inherit; }
 .hm-meal .meal-items { margin: 0; padding: 0; font-size: 16px; line-height: inherit; color: #4a4037; }
@@ -149,8 +150,8 @@
     .hm-info { gap: 16px; }
     .hm-strong, .hm-meal { padding: 28px 24px; border-radius: 20px; }
     .hm-strong .hm-btn { margin-top: 6px; }
-    .hm-meal h2 { flex: 1 0 calc(100% - 130px); }
-    .hm-meal .hm-round, .hm-meal #current-date { order: 1; }
+    .hm-meal-head { grid-template-columns: 1fr auto; }
+    .hm-meal-nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; }
     .hm-gallery { padding: 56px 0 64px; }
     .hm-slider-track { column-gap: 12px; }
     .hm-slider-track a { flex-basis: 100%; }

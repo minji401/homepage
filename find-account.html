@@ -58,7 +58,7 @@
                 </div>
                 <button type="submit" class="auth-submit">확인</button>
             </form>
-            <p class="auth-help js-password-help" hidden>가입 시 이메일을 등록하지 않은 회원은 고객센터(054-334-9986)로 문의해 주세요. 아래에 이름과 연락처를 남겨 주셔도 됩니다. 확인 후 전화로 안내하며, 이 화면에서 비밀번호가 바로 바뀌지는 않습니다.</p>
+            <p class="auth-help js-password-help" hidden>가입 시 이메일을 등록하지 않은 회원은 고객센터({{ info.phone|default:"054-334-9986" }})로 문의해 주세요. 아래에 이름과 연락처를 남겨 주셔도 됩니다. 확인 후 전화로 안내하며, 이 화면에서 비밀번호가 바로 바뀌지는 않습니다.</p>
             <form id="passwordHelpForm" class="js-password-help" hidden>
                 <div class="auth-field">
                     <label for="helpName">이름</label>

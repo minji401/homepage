@@ -23,7 +23,7 @@
     <main class="sub-content">
 
         <div class="page-body">
-            <p class="page-lead">물품과 지정기탁으로 어르신의 일상을 함께해 주세요. 후원 계좌 및 물품 전달 방법은 아래 문의를 남겨주시거나 대표전화(054-334-9986)로 연락해 주시면 정확히 안내해 드립니다.</p>
+            <p class="page-lead">물품과 지정기탁으로 어르신의 일상을 함께해 주세요. 후원 계좌 및 물품 전달 방법은 아래 문의를 남겨주시거나 대표전화({{ info.phone|default:"054-334-9986" }})로 연락해 주시면 정확히 안내해 드립니다.</p>
             <div class="info-cards">
                 <div class="info-card">
                     <i class="fa-solid fa-box-open"></i>
@@ -42,7 +42,7 @@
                 </div>
             </div>
             <h3 class="page-h3">후원 안내</h3>
-            <p class="page-note">지정기탁 계좌번호 및 기부금 영수증 발급 절차는 오입금 방지를 위해 센터 담당자 상담 후 직접 안내해 드립니다. (대표전화: 054-334-9986)</p>
+            <p class="page-note">지정기탁 계좌번호 및 기부금 영수증 발급 절차는 오입금 방지를 위해 센터 담당자 상담 후 직접 안내해 드립니다. (대표전화: {{ info.phone|default:"054-334-9986" }})</p>
             <h3 class="page-h3">후원 문의</h3>
             <form class="page-form js-demo-form" data-apply="donate" data-success="후원 문의가 접수되었습니다. 담당자가 연락드리겠습니다.">
                 <div>

@@ -151,6 +151,26 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (phoneInput && data.phone) phoneInput.value = data.phone;
             })
             .catch(function () {});
+        // '기타'를 고르면 직접 적는 칸을 보여 준다.
+        const otherInputs = form.querySelectorAll("[data-other-for]");
+        function syncOther() {
+            otherInputs.forEach(function (input) {
+                const select = form.querySelector("#" + input.getAttribute("data-other-for"));
+                const on = !!select && select.value === "기타";
+                input.hidden = !on;
+                input.required = on;
+                if (!on) input.value = "";
+            });
+        }
+        otherInputs.forEach(function (input) {
+            const select = form.querySelector("#" + input.getAttribute("data-other-for"));
+            if (select) select.addEventListener("change", function () {
+                syncOther();
+                if (!input.hidden) input.focus();
+            });
+        });
+        form.addEventListener("reset", function () { setTimeout(syncOther, 0); });
+        syncOther();
         form.addEventListener("submit", function (e) {
             e.preventDefault();
             const kind = form.getAttribute("data-apply");
@@ -165,6 +185,11 @@ document.addEventListener("DOMContentLoaded", function () {
             form.querySelectorAll("input, select, textarea").forEach(function (el) {
                 if (!el.name) return;
                 payload[el.name] = el.type === "checkbox" ? el.checked : el.value;
+            });
+            otherInputs.forEach(function (input) {
+                const select = form.querySelector("#" + input.getAttribute("data-other-for"));
+                const text = input.value.trim();
+                if (select && select.name && !input.hidden && text) payload[select.name] = "기타: " + text;
             });
             const csrf = (document.cookie.match(/(?:^|; )csrftoken=([^;]+)/) || [])[1] || "";
             if (btn) btn.disabled = true;

@@ -31,6 +31,7 @@ from .models import (
     CARE_PHOTOS,
     SITE_FIELD_GROUPS,
     SITE_FIELD_KEYS,
+    site_phone,
     USAGE_AS_OF_KEY,
     WAITLIST_TYPES,
     Application,
@@ -902,7 +903,7 @@ def application_action(request, app_id):
     return redirect(_safe_next_url(request, "/staff/applications/"))
 
 
-CANCEL_LOCKED_MESSAGE = "이미 확정된 일정은 온라인 취소가 불가합니다. 센터(054-334-9986)로 문의해 주세요."
+CANCEL_LOCKED_MESSAGE = "이미 확정된 일정은 온라인 취소가 불가합니다. 센터({phone})로 문의해 주세요."
 
 
 def _owns_application(request, item):
@@ -931,7 +932,7 @@ def application_cancel_api(request, pk):
     if item.kind not in (Application.KIND_CONSULT, Application.KIND_TOUR):
         return JsonResponse({"ok": False, "message": "이 신청은 온라인 취소 대상이 아닙니다."}, status=400)
     if item.is_cancelled or not item.is_cancellable:
-        return JsonResponse({"ok": False, "message": CANCEL_LOCKED_MESSAGE}, status=400)
+        return JsonResponse({"ok": False, "message": CANCEL_LOCKED_MESSAGE.format(phone=site_phone())}, status=400)
     data = _json_body(request)
     try:
         reason = clean_text(data.get("cancel_reason") or "", 200)

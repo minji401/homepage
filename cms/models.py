@@ -457,6 +457,15 @@ SITE_FIELD_KEYS = [key for _, fields in SITE_FIELD_GROUPS for key, _, _ in field
 SITE_DEFAULTS = {key: default for _, fields in SITE_FIELD_GROUPS for key, _, default in fields}
 
 
+def site_phone():
+    """관리자 화면 '대표전화' 값. 비어 있거나 읽을 수 없으면 기본 번호."""
+    try:
+        value = SiteContent.objects.filter(key="phone").values_list("body", flat=True).first()
+    except Exception:
+        value = None
+    return (value or "").strip() or SITE_DEFAULTS["phone"]
+
+
 def ensure_site_info():
     info = {}
     for group_name, fields in SITE_FIELD_GROUPS:

@@ -467,7 +467,7 @@ def find_api(request):
         return JsonResponse(
             {
                 "ok": False,
-                "message": "비밀번호는 이 화면에서 바꾸지 않습니다. 헤리움 케어센터 054-334-9986으로 전화해 주세요.",
+                "message": "비밀번호는 이 화면에서 바꾸지 않습니다. 헤리움 케어센터 " + _center_phone() + "으로 전화해 주세요.",
             },
             status=403,
         )
@@ -641,7 +641,13 @@ def format_phone_or_digits(digits):
 
 
 RESET_SENT = "가입된 이메일이라면 재설정 링크를 보냈습니다. 1시간 안에 메일을 확인해 주세요."
-HELP_SENT = "요청을 접수했습니다. 고객센터(054-334-9986)에서 본인 확인 후 연락드립니다."
+HELP_SENT = "요청을 접수했습니다. 고객센터({phone})에서 본인 확인 후 연락드립니다."
+
+
+def _center_phone():
+    from cms.models import site_phone
+
+    return site_phone()
 
 
 def _valid_email(value):
@@ -685,7 +691,7 @@ def password_reset_request(request):
                 "아래 주소에서 새 비밀번호를 설정해 주세요. 이 링크는 1시간 뒤에 만료됩니다.\n\n"
                 + link
                 + "\n\n본인이 요청하지 않았다면 이 메일을 무시하세요.\n"
-                "발신: 헤리움 케어센터 (고객센터: 054-334-9986, 경북 영천시 역전로 16)\n"
+                "발신: 헤리움 케어센터 (고객센터: " + _center_phone() + ", 경북 영천시 역전로 16)\n"
                 "※ 본 메일은 비밀번호 재설정 요청에 따른 발신전용 안내 메일입니다.",
                 settings.DEFAULT_FROM_EMAIL,
                 [email],
@@ -715,16 +721,16 @@ def password_help_request(request):
         except SharedAuthError:
             logger.exception("password help lookup failed")
             return JsonResponse(
-                {"ok": False, "message": "지금은 요청을 저장할 수 없습니다. 054-334-9986으로 전화해 주세요."},
+                {"ok": False, "message": "지금은 요청을 저장할 수 없습니다. " + _center_phone() + "으로 전화해 주세요."},
                 status=503,
             )
         except Exception:
             logger.exception("password help request failed")
             return JsonResponse(
-                {"ok": False, "message": "지금은 요청을 저장할 수 없습니다. 054-334-9986으로 전화해 주세요."},
+                {"ok": False, "message": "지금은 요청을 저장할 수 없습니다. " + _center_phone() + "으로 전화해 주세요."},
                 status=503,
             )
-    return JsonResponse({"ok": True, "message": HELP_SENT})
+    return JsonResponse({"ok": True, "message": HELP_SENT.format(phone=_center_phone())})
 
 
 @require_POST

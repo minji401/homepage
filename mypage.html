@@ -125,7 +125,7 @@
                             {% if row.can_cancel %}
                             <button type="button" class="ghost-btn js-cancel-app js-consult-cancel" data-id="{{ row.application_id }}">신청 취소</button>
                             {% elif row.show_center_hint %}
-                            <p class="cancel-hint">일정 변경·취소는 센터(054-334-9986)로 연락해 주세요</p>
+                            <p class="cancel-hint">일정 변경·취소는 센터({{ info.phone|default:"054-334-9986" }})로 연락해 주세요</p>
                             {% else %}
                             -
                             {% endif %}
