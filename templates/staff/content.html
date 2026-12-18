@@ -99,26 +99,32 @@
         <h2>{{ group.title }}</h2>
         <div class="staff-info-grid">
             {% for field in group.fields %}
-            {% if field.editor == "headline" %}
-            <div class="staff-field">
-                <label for="field-{{ field.key }}">{{ field.label }}</label>
-                <p class="staff-help">엔터로 줄을 바꾸면 메인 화면에서도 그 자리에서 줄이 바뀝니다. 아래 미리보기에서 실제 모양을 확인한 뒤 저장해 주세요.</p>
+            {% if field.editor == "hero_part" %}
+            {% elif field.editor == "headline" %}
+            <div class="staff-field staff-hero-fields">
+                <span class="staff-field-label">메인 첫 화면 문구</span>
+                <p class="staff-help">메인 화면 맨 위에 보이는 세 줄입니다. 고치는 대로 아래 미리보기가 바뀌니 모양을 확인한 뒤 저장해 주세요.</p>
+                <label for="field-main_eyebrow">① 윗줄 문구</label>
+                <input id="field-main_eyebrow" name="main_eyebrow" value="{{ field.eyebrow }}" class="js-hero-part" data-preview=".js-eyebrow-preview" data-fallback="어르신의 오늘이 더 편안하도록">
+                <label for="field-{{ field.key }}">② 큰 제목 <small>엔터로 줄을 바꾸면 메인 화면에서도 그 자리에서 줄이 바뀝니다.</small></label>
                 <textarea id="field-{{ field.key }}" name="{{ field.key }}" rows="3" class="js-headline" data-preview=".js-headline-preview" data-fallback="따스한 손길로 전하는 사랑,&#10;헤리움이 함께합니다.">{{ field.body }}</textarea>
+                <label for="field-main_lead">③ 소개 문장</label>
+                <textarea id="field-main_lead" name="main_lead" rows="2" class="js-hero-part" data-preview=".js-lead-preview" data-fallback="평가 A 장기요양기관 헤리움 케어센터가 가족의 마음으로 언제나 곁에 있겠습니다.">{{ field.lead }}</textarea>
                 <div class="headline-preview" aria-label="메인 환영 문구 미리보기">
                     <figure>
                         <figcaption>컴퓨터 화면</figcaption>
                         <div class="hp-frame hp-pc">
-                            <p class="hp-eyebrow">어르신의 오늘이 더 편안하도록</p>
+                            <p class="hp-eyebrow js-eyebrow-preview"></p>
                             <p class="hp-title js-headline-preview"></p>
-                            <p class="hp-lead">평가 A 장기요양기관 헤리움 케어센터가 가족의 마음으로 언제나 곁에 있겠습니다.</p>
+                            <p class="hp-lead js-lead-preview"></p>
                         </div>
                     </figure>
                     <figure>
                         <figcaption>휴대폰 화면</figcaption>
                         <div class="hp-frame hp-mobile">
-                            <p class="hp-eyebrow">어르신의 오늘이 더 편안하도록</p>
+                            <p class="hp-eyebrow js-eyebrow-preview"></p>
                             <p class="hp-title js-headline-preview"></p>
-                            <p class="hp-lead">평가 A 장기요양기관 헤리움 케어센터가 가족의 마음으로 언제나 곁에 있겠습니다.</p>
+                            <p class="hp-lead js-lead-preview"></p>
                         </div>
                     </figure>
                 </div>

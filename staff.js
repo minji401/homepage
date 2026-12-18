@@ -400,6 +400,18 @@
         }
     });
 
+    // ---------- 메인 첫 화면 윗줄·소개 문장 미리보기 ----------
+    document.querySelectorAll(".js-hero-part").forEach(function (input) {
+        const previews = document.querySelectorAll(input.getAttribute("data-preview"));
+        const fallback = input.getAttribute("data-fallback") || "";
+        function draw() {
+            const text = input.value.replace(/\s+/g, " ").trim() || fallback;
+            previews.forEach(function (el) { el.textContent = text; });
+        }
+        input.addEventListener("input", draw);
+        draw();
+    });
+
     // ---------- 메인 환영 문구 미리보기 ----------
     document.querySelectorAll("textarea.js-headline").forEach(function (textarea) {
         const previews = document.querySelectorAll(textarea.getAttribute("data-preview"));

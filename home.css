@@ -24,6 +24,8 @@
 .hm-hero-eyebrow { font-family: var(--serif); font-size: 21px; color: #6e5a40; }
 .hm-hero h1 { font-size: 40px; line-height: 1.4; color: #6b4f2a; }
 .hm-hero-lead { font-size: 19px; line-height: 1.75; color: #4a4037; }
+/* 윗줄·제목·소개 문장 사이는 12px (관리자 미리보기와 같게). 버튼 쪽은 20px 그대로 */
+.hm-hero-eyebrow + h1, h1 + .hm-hero-lead { margin-top: -8px; }
 .hm-hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
 .hm-hero-tel { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin-top: 6px; padding-top: 22px; border-top: 1px solid var(--line-strong); }
 .hm-hero-tel strong { font-family: var(--serif); font-size: 42px; line-height: 1.2; color: var(--brown); white-space: nowrap; }
@@ -129,6 +131,7 @@
     .hm-hero-eyebrow { font-size: 18px; }
     .hm-hero h1 { font-size: clamp(27px, 7.6vw, 36px); }
     .hm-hero-lead { font-size: 18px; }
+    .hm-hero-eyebrow + h1, h1 + .hm-hero-lead { margin-top: -4px; }
     .hm-hero-tel strong { font-size: 36px; }
 
     .hm-quick-in { padding: 0; }

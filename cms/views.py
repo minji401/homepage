@@ -763,6 +763,8 @@ def content(request):
                     raw_val = request.POST.get(key, item.body)
                     if key == "main_headline":
                         item.body = headline_from_text(raw_val)
+                    elif key in ("main_eyebrow", "main_lead"):
+                        item.body = " ".join(str(raw_val or "").split())
                     elif key in RICH_SITE_FIELDS:
                         item.body = sanitize_rich(raw_val)
                     else:
@@ -782,9 +784,14 @@ def content(request):
                 "key": key,
                 "label": label,
                 "body": headline_to_text(item.body if item else default) if key == "main_headline" else (item.body if item else default),
-                "editor": "headline" if key == "main_headline" else ("rich" if key in RICH_SITE_FIELDS else ""),
+                "editor": "headline" if key == "main_headline" else ("hero_part" if key in ("main_eyebrow", "main_lead") else ("rich" if key in RICH_SITE_FIELDS else "")),
                 "multiline": key in ("about_greeting", "facility_intro", "main_headline", "org_lead", "fees_note", "location_lead"),
             })
+        hero = {row["key"]: row["body"] for row in rows if row["key"] in ("main_eyebrow", "main_lead")}
+        for row in rows:
+            if row["key"] == "main_headline":
+                row["eyebrow"] = hero.get("main_eyebrow", "")
+                row["lead"] = hero.get("main_lead", "")
         site_groups.append({"title": title, "fields": rows})
     return render(request, "staff/content.html", {
         "site_groups": site_groups,

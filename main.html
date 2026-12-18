@@ -56,9 +56,9 @@
     {% if hero_photo %}<img class="hm-hero-photo" src="{{ hero_photo|sized:1800 }}" alt="" fetchpriority="high" decoding="async">{% endif %}
     <div class="hm-wrap">
         <div class="hm-hero-text">
-            <p class="hm-hero-eyebrow">어르신의 오늘이 더 편안하도록</p>
+            <p class="hm-hero-eyebrow">{{ info.main_eyebrow|default:"어르신의 오늘이 더 편안하도록" }}</p>
             <h1>{% if cms.main_headline %}{{ cms.main_headline|safe }}{% else %}따스한 손길로 전하는 사랑,<br>헤리움이 함께합니다.{% endif %}</h1>
-            <p class="hm-hero-lead">평가 A 장기요양기관 헤리움 케어센터가 가족의 마음으로 언제나 곁에 있겠습니다.</p>
+            <p class="hm-hero-lead">{{ info.main_lead|default:"평가 A 장기요양기관 헤리움 케어센터가 가족의 마음으로 언제나 곁에 있겠습니다." }}</p>
             <div class="hm-hero-btns">
                 <a class="hm-btn hm-btn-fill" href="about/facility.html">시설 둘러보기</a>
                 <a class="hm-btn" href="community/inquiry.html">입소 상담 신청</a>
