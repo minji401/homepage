@@ -457,7 +457,7 @@
     line-height: 24px;
     text-align: center;
 }
-.faq-list details p {
+.faq-list details p, .faq-list .faq-answer {
     margin: 0;
     padding: 0 18px 18px 52px;
     color: #5e5347;
@@ -1305,7 +1305,8 @@
 .faq-list summary { padding: 24px 8px; font-size: 19px; font-weight: 500; }
 .faq-list details[open] summary { font-weight: 700; color: var(--brown); }
 .faq-list summary::before { width: 32px; height: 32px; margin-right: 14px; background: #f3eadb; color: #6b4f2a; font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 32px; }
-.faq-list details p { padding: 0 8px 26px 54px; font-size: 18px; }
+.faq-list details p, .faq-list .faq-answer { padding: 0 8px 26px 54px; font-size: 18px; }
+.faq-list .faq-answer p { padding: 0; margin: 0 0 .6em; }
 
 /* 약관 */
 .policy-page { background: none; }
@@ -1352,7 +1353,8 @@
     .page-table { word-break: keep-all; }
     .notice-table th:first-child, .notice-table td:first-child { display: none; }
     .post-title { font-size: 25px; }
-    .faq-list details p { padding-left: 8px; }
+    .faq-list details p, .faq-list .faq-answer { padding-left: 8px; }
+    .faq-list .faq-answer p { padding-left: 0; }
     .policy-wrap { padding: 36px 20px 60px; }
     .policy-card { padding: 24px 22px; }
     .board-search { justify-content: flex-start; }
@@ -1360,3 +1362,20 @@
     .board-search select { order: 2; flex: 1; width: auto; }
     .board-search button { order: 3; }
 }
+
+/* 관리자 편집기 서식 (공지·게시글·인사말) */
+.rt-size-s { font-size: .875em; }
+.rt-size-l { font-size: 1.25em; }
+.rt-size-xl { font-size: 1.5em; line-height: 1.5; }
+.rt-color-brown { color: var(--brown); }
+.rt-color-gold { color: var(--gold-ink); }
+.rt-color-red { color: #b3261e; }
+.rt-color-blue { color: #1f5fa8; }
+.rt-color-gray { color: #6b6259; }
+.rt-align-center { text-align: center; }
+.rt-align-right { text-align: right; }
+.post-body p, .post-body div { margin: 0 0 .2em; }
+.post-body ul, .post-body ol, .faq-answer ul, .faq-answer ol, .greeting ul, .greeting ol { margin: .4em 0 .8em; padding-left: 1.6em; }
+.post-body ul, .faq-answer ul, .greeting ul { list-style: disc; }
+.post-body ol, .faq-answer ol, .greeting ol { list-style: decimal; }
+.post-body blockquote, .faq-answer blockquote, .greeting blockquote { margin: .6em 0; padding: 4px 0 4px 18px; border-left: 4px solid var(--line-strong); color: #6b6259; }

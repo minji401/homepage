@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% load cms_text %}<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -28,7 +28,7 @@
                 {% for post in cms_faq_posts %}
                 <details {% if forloop.first %}open{% endif %}>
                     <summary>{{ post.title }}</summary>
-                    <p>{{ post.body }}</p>
+                    <div class="faq-answer">{{ post.body|rich }}</div>
                 </details>
                 {% empty %}
                 <details open>

@@ -42,9 +42,15 @@
         <label class="write-field"><span class="write-label">제목을 적어 주세요</span>
             <input type="text" name="title" value="{{ post.title|default:'' }}" required {% if slug == 'gallery' %}placeholder="예) 가을 원예 활동"{% endif %}>
         </label>
-        <label class="write-field"><span class="write-label">{% if meta.has_image %}설명 <small>안 적어도 돼요</small>{% else %}내용{% endif %}</span>
-            <textarea name="body" rows="{% if meta.has_image %}4{% else %}12{% endif %}" {% if slug == 'notice' %}required{% endif %}>{{ post.body|default:'' }}</textarea>
+        {% if meta.has_image %}
+        <label class="write-field"><span class="write-label">설명 <small>안 적어도 돼요</small></span>
+            <textarea name="body" rows="4">{{ post.body|default:'' }}</textarea>
         </label>
+        {% else %}
+        <div class="write-field"><span class="write-label">내용</span>
+            <textarea name="body" rows="12" class="js-rich" aria-label="내용" {% if slug == 'notice' %}required{% endif %}>{{ post.body|default:'' }}</textarea>
+        </div>
+        {% endif %}
         {% if meta.has_attachment %}
         <label class="write-field"><span class="write-label">첨부파일 <small>안 올려도 돼요</small></span>
             <input type="file" name="attachment">

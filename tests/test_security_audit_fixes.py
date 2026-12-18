@@ -7,7 +7,8 @@ from cms.context_processors import clear_public_cms_cache, public_cms
 from cms.models import SiteContent, StoredUpload
 from cms.pii import clean_text
 from cms.uploads import safe_mime_for_name, upload_error
-from cms.views import _sanitize_headline, serve_stored_upload
+from cms.richtext import headline_from_text
+from cms.views import serve_stored_upload
 
 
 class SecurityAuditFixesTest(TestCase):
@@ -56,8 +57,8 @@ class SecurityAuditFixesTest(TestCase):
             clean_text("javascript:alert(1)", 200)
         self.assertEqual(clean_text("정상 안내 문구입니다.", 200), "정상 안내 문구입니다.")
 
-        cleaned = _sanitize_headline('<span>따스한 손길</span><br><img src=x onerror=alert(1)>')
-        self.assertIn("<span>따스한 손길</span><br>", cleaned)
+        cleaned = headline_from_text('따스한 손길\n<img src=x onerror=alert(1)>')
+        self.assertTrue(cleaned.startswith("따스한 손길<br>"))
         self.assertNotIn("<img", cleaned)
 
     def test_jwt_read_token_handles_malformed_base64(self):

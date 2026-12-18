@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% load cms_text %}<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -45,7 +45,7 @@
                 </thead>
                 <tbody>
                     {% for post in cms_menu_posts %}
-                    <tr data-title="{{ post.title }}" data-body="{{ post.body }}">
+                    <tr data-title="{{ post.title }}" data-body="{{ post.body|plain }}">
                         <td>{{ forloop.revcounter }}</td>
                         <td class="left">{% if post.is_pinned %}<span class="badge">공지</span> {% endif %}<a href="/community/post/{{ post.id }}/">{{ post.title }}</a></td>
                         <td>{{ post.author_name|default:"영양팀" }}</td>

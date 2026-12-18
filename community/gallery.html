@@ -1,4 +1,4 @@
-{% load cms_images %}<!DOCTYPE html>
+{% load cms_images cms_text %}<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -40,9 +40,9 @@
             <div class="tab-panel is-active" id="tab-night">
                 <div class="gallery-grid">
                     {% for post in cms_gallery.night %}
-                    <a class="gallery-card" href="/community/post/{{ post.id }}/" data-title="{{ post.title }}" data-body="{{ post.body }}">
+                    <a class="gallery-card" href="/community/post/{{ post.id }}/" data-title="{{ post.title }}" data-body="{{ post.body|plain }}">
                         <img src="{{ post.image|sized:700 }}" alt="{{ post.title }}" loading="lazy" decoding="async">
-                        <figcaption><strong>{{ post.title }}</strong><span>{{ post.body }}</span></figcaption>
+                        <figcaption><strong>{{ post.title }}</strong><span>{{ post.body|plain }}</span></figcaption>
                     </a>
                     {% empty %}
                     <p class="empty-hint">등록된 주야간보호 사진이 없습니다.</p>
@@ -52,9 +52,9 @@
             <div class="tab-panel" id="tab-nursing">
                 <div class="gallery-grid">
                     {% for post in cms_gallery.nursing %}
-                    <a class="gallery-card" href="/community/post/{{ post.id }}/" data-title="{{ post.title }}" data-body="{{ post.body }}">
+                    <a class="gallery-card" href="/community/post/{{ post.id }}/" data-title="{{ post.title }}" data-body="{{ post.body|plain }}">
                         <img src="{{ post.image|sized:700 }}" alt="{{ post.title }}" loading="lazy" decoding="async">
-                        <figcaption><strong>{{ post.title }}</strong><span>{{ post.body }}</span></figcaption>
+                        <figcaption><strong>{{ post.title }}</strong><span>{{ post.body|plain }}</span></figcaption>
                     </a>
                     {% empty %}
                     <p class="empty-hint">등록된 요양원 사진이 없습니다.</p>
@@ -64,9 +64,9 @@
             <div class="tab-panel" id="tab-home">
                 <div class="gallery-grid">
                     {% for post in cms_gallery.home %}
-                    <a class="gallery-card" href="/community/post/{{ post.id }}/" data-title="{{ post.title }}" data-body="{{ post.body }}">
+                    <a class="gallery-card" href="/community/post/{{ post.id }}/" data-title="{{ post.title }}" data-body="{{ post.body|plain }}">
                         <img src="{{ post.image|sized:700 }}" alt="{{ post.title }}" loading="lazy" decoding="async">
-                        <figcaption><strong>{{ post.title }}</strong><span>{{ post.body }}</span></figcaption>
+                        <figcaption><strong>{{ post.title }}</strong><span>{{ post.body|plain }}</span></figcaption>
                     </a>
                     {% empty %}
                     <p class="empty-hint">등록된 가정방문급여 사진이 없습니다.</p>

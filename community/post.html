@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% load cms_text %}<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
@@ -34,7 +34,7 @@
                     {% endfor %}
                 </div>
                 {% endif %}
-                <div class="post-body">{{ post.body|linebreaksbr }}</div>
+                <div class="post-body">{{ post.body|rich }}</div>
                 {% if post.attachment %}
                 <p class="post-file"><a href="{{ post.attachment }}" download><i class="fa-solid fa-paperclip"></i> {{ post.attachment_name|default:"첨부파일 다운로드" }}</a></p>
                 {% endif %}

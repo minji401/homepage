@@ -27,6 +27,7 @@ from .menu_import import parse_menu_table, rows_from_csv, rows_from_xlsx
 from .forms import ApplicationApiForm, SearchLogForm, first_form_error
 from .pii import clean_phone, clean_text, encrypt_text
 from .uploads import FILE_EXTS, IMAGE_EXTS, MAX_UPLOAD_BYTES, STAFF_SHEET_EXTS, safe_mime_for_name, upload_error
+from .richtext import headline_from_text, headline_to_text, rich_plain, sanitize_rich
 from .models import (
     CARE_PHOTOS,
     SITE_FIELD_GROUPS,
@@ -176,12 +177,7 @@ def _safe_next_url(request, fallback):
     return fallback
 
 
-def _sanitize_headline(value):
-    escaped = escape(str(value or "").strip())
-    escaped = re.sub(r"&lt;br\s*/?&gt;", "<br>", escaped, flags=re.I)
-    escaped = re.sub(r"&lt;span&gt;", "<span>", escaped, flags=re.I)
-    escaped = re.sub(r"&lt;/span&gt;", "</span>", escaped, flags=re.I)
-    return escaped
+RICH_SITE_FIELDS = ("about_greeting",)
 
 
 def _save_upload(upload, folder="posts", allowed=None):
@@ -477,7 +473,9 @@ def post_edit(request, post_id=None, slug=None):
     meta = CONTENT_BOARDS[slug]
     if request.method == "POST":
         title = (request.POST.get("title") or "").strip()
-        body = (request.POST.get("body") or "").strip()
+        body = sanitize_rich(request.POST.get("body") or "")
+        if not rich_plain(body):
+            body = ""
         if not title:
             messages.error(request, "제목을 입력해 주세요.")
         elif slug == "notice" and not body:
@@ -744,7 +742,12 @@ def content(request):
                 item = SiteContent.objects.filter(key=key).first()
                 if item:
                     raw_val = request.POST.get(key, item.body)
-                    item.body = _sanitize_headline(raw_val) if key == "main_headline" else raw_val
+                    if key == "main_headline":
+                        item.body = headline_from_text(raw_val)
+                    elif key in RICH_SITE_FIELDS:
+                        item.body = sanitize_rich(raw_val)
+                    else:
+                        item.body = raw_val
                     item.save(update_fields=["body"])
             messages.success(request, "사이트 정보를 저장했습니다.")
         clear_public_cms_cache()
@@ -759,7 +762,8 @@ def content(request):
             rows.append({
                 "key": key,
                 "label": label,
-                "body": item.body if item else default,
+                "body": headline_to_text(item.body if item else default) if key == "main_headline" else (item.body if item else default),
+                "editor": "headline" if key == "main_headline" else ("rich" if key in RICH_SITE_FIELDS else ""),
                 "multiline": key in ("about_greeting", "facility_intro", "main_headline", "org_lead", "fees_note", "location_lead"),
             })
         site_groups.append({"title": title, "fields": rows})
