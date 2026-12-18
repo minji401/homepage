@@ -555,7 +555,24 @@ def public_post(request, post_id):
     post = get_object_or_404(Post.objects.select_related("board"), pk=post_id)
     if post.is_hidden and not (request.user.is_authenticated and request.user.is_staff):
         return redirect(post.list_url())
+    from pages.seo import breadcrumb, site_url
+
+    board_name = post.board.name if post.board_id else "소식"
+    summary = " ".join(rich_plain(post.body or "").split())
+    if len(summary) > 140:
+        summary = summary[:140].rstrip() + "…"
+    path = f"/community/post/{post.id}/"
+    seo = {
+        "path": path,
+        "title": f"{post.title} | {board_name} | 헤리움 케어센터",
+        "description": summary or f"헤리움 케어센터 {board_name}: {post.title}",
+        "robots": "noindex, follow" if post.is_hidden else "index, follow",
+        "canonical": site_url() + path,
+        "type": "article",
+        "breadcrumb": breadcrumb(post.list_url())[:-1] + [(board_name, post.list_url()), (post.title, path)],
+    }
     return render(request, "community/post.html", {
+        "seo": seo,
         "post": post,
         "photos": post.image_list(),
         "board_name": post.board.name if post.board_id else "소식",

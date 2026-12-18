@@ -42,7 +42,7 @@ PAGE_TEMPLATES = [
 ]
 
 urlpatterns = [
-    path("", RedirectView.as_view(url="/main.html", permanent=False)),
+    path("", RedirectView.as_view(url="/main.html", permanent=True)),
     path("login.html", login_page, name="login_page"),
     path("signup.html", signup_page, name="signup_page"),
     path("find-account.html", find_page, name="find_page"),

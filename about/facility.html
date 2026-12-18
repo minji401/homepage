@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>시설 둘러보기 | 헤리움 케어센터</title>
+    <title>{{ seo.title|default:"헤리움 케어센터" }}</title>
     <!-- 공통 영역(탑바, 헤더, 푸터)을 적용하기 위해 불러옴 -->
     <link rel="stylesheet" href="../main.css" type="text/css">
     <!-- 서브 영역(서브배너, 사이드바, 본문정렬)을 적용하기 위해 불러옴 -->
@@ -33,7 +33,7 @@
             <div class="tab-panel is-active" id="tab-overview">
                 {% if hero_photo %}
                 <div class="facility-hero">
-                    <img src="{{ hero_photo }}?v={{ img_v }}" alt="헤리움 케어센터 전경" decoding="async">
+                    <img src="{{ hero_photo }}?v={{ img_v }}" alt="{{ info.hero_photo_alt|default:"햇살 드는 창가에 앉아 미소 짓는 어르신" }}" decoding="async">
                 </div>
                 {% endif %}
                 <dl class="spec-list">

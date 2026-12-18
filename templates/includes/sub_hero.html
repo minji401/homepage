@@ -1,5 +1,5 @@
 {% load cms_images %}<section class="sub-hero{% if not hero_photo %} is-plain{% endif %}">
-    {% if hero_photo %}<img class="sub-hero-photo" src="{{ hero_photo|sized:1400 }}" alt="" decoding="async">{% endif %}
+    {% if hero_photo %}<img class="sub-hero-photo" src="{{ hero_photo|sized:1400 }}" alt="{{ info.hero_photo_alt|default:"햇살 드는 창가에 앉아 미소 짓는 어르신" }}" decoding="async">{% endif %}
     <div class="hm-wrap">
         {% for section in site_menu %}{% if section.slug == current_section %}<p class="sub-hero-section">{{ section.name }}</p>{% endif %}{% endfor %}
         <h1>{{ title }}</h1>

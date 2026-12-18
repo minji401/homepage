@@ -146,6 +146,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "cms.context_processors.public_cms",
                 "cms.site_menu.site_menu",
+                "pages.seo.seo",
             ],
         },
     },

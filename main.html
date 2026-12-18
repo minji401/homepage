@@ -3,32 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>헤리움 케어센터 | 영천 요양원·주야간보호</title>
-    <meta name="description" content="영천 요양원과 주야간보호, 치매전담 주야간보호, 치매특화 프로그램을 운영하는 평가 A 장기요양기관 헤리움 케어센터입니다. 영천시 역전로 16.">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="헤리움 케어센터">
-    <meta property="og:title" content="헤리움 케어센터 | 영천 요양원·주야간보호">
-    <meta property="og:description" content="영천 요양원과 주야간보호, 치매전담 주야간보호, 치매특화 프로그램을 운영하는 평가 A 장기요양기관 헤리움 케어센터입니다. 영천시 역전로 16.">
-    <meta property="og:url" content="https://heriumcare.com/main.html">
-    <meta property="og:image" content="https://heriumcare.com{{ site_logo }}">
+    <title>{{ seo.title|default:"헤리움 케어센터" }}</title>
     <meta name="naver-site-verification" content="635af78fc618944050fdd7b896fbdb6177cfbd4e">
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "NursingHome",
-        "name": "헤리움 케어센터",
-        "description": "영천 요양원, 영천 주야간보호, 영천 치매전담 주야간보호와 치매특화 프로그램을 운영하는 평가 A 장기요양기관입니다.",
-        "url": "https://heriumcare.com/main.html",
-        "telephone": "054-332-9988",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "역전로 16 (완산동 1081-5)",
-            "addressLocality": "영천시",
-            "addressRegion": "경상북도",
-            "addressCountry": "KR"
-        }
-    }
-    </script>
     <link rel="stylesheet" href="main.css" type="text/css">
     {% include "includes/site_head.html" %}
     <link rel="stylesheet" href="home.css" type="text/css">
@@ -53,7 +29,7 @@
 
 <main>
 <section class="hm-hero{% if not hero_photo %} is-plain{% endif %}">
-    {% if hero_photo %}<img class="hm-hero-photo" src="{{ hero_photo|sized:1800 }}" alt="" fetchpriority="high" decoding="async">{% endif %}
+    {% if hero_photo %}<img class="hm-hero-photo" src="{{ hero_photo|sized:1800 }}" alt="{{ info.hero_photo_alt|default:"햇살 드는 창가에 앉아 미소 짓는 어르신" }}" fetchpriority="high" decoding="async">{% endif %}
     <div class="hm-wrap">
         <div class="hm-hero-text">
             <p class="hm-hero-eyebrow">{{ info.main_eyebrow|default:"어르신의 오늘이 더 편안하도록" }}</p>
@@ -121,22 +97,22 @@
     </div>
     <div class="hm-care-grid">
         <a href="service/nursing.html">
-            <span class="hm-care-photo">{% if care_photos.nursing %}<img src="{{ care_photos.nursing|sized:700 }}" alt="" loading="lazy" decoding="async">{% else %}<svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M12 17.2s-3-1.8-3-3.7a1.5 1.5 0 0 1 3-.6 1.5 1.5 0 0 1 3 .6c0 1.9-3 3.7-3 3.7z"/></svg>{% endif %}</span>
+            <span class="hm-care-photo">{% if care_photos.nursing %}<img src="{{ care_photos.nursing|sized:700 }}" alt="헤리움 케어센터 요양원 사진" loading="lazy" decoding="async">{% else %}<svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M12 17.2s-3-1.8-3-3.7a1.5 1.5 0 0 1 3-.6 1.5 1.5 0 0 1 3 .6c0 1.9-3 3.7-3 3.7z"/></svg>{% endif %}</span>
             <strong>요양원</strong>
             <small>24시간 편안한 생활 공간</small>
         </a>
         <a href="service/nighttime.html">
-            <span class="hm-care-photo">{% if care_photos.day %}<img src="{{ care_photos.day|sized:700 }}" alt="" loading="lazy" decoding="async">{% else %}<svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M13.2 14.4c.9-.3 1.8-.4 2.8-.4 2.7 0 4.9 2 5.5 5"/></svg>{% endif %}</span>
+            <span class="hm-care-photo">{% if care_photos.day %}<img src="{{ care_photos.day|sized:700 }}" alt="헤리움 케어센터 주야간보호 사진" loading="lazy" decoding="async">{% else %}<svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M13.2 14.4c.9-.3 1.8-.4 2.8-.4 2.7 0 4.9 2 5.5 5"/></svg>{% endif %}</span>
             <strong>주야간보호</strong>
             <small>함께하는 즐거운 하루</small>
         </a>
         <a href="service/home_visit.html">
-            <span class="hm-care-photo">{% if care_photos.home %}<img src="{{ care_photos.home|sized:700 }}" alt="" loading="lazy" decoding="async">{% else %}<svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>{% endif %}</span>
+            <span class="hm-care-photo">{% if care_photos.home %}<img src="{{ care_photos.home|sized:700 }}" alt="헤리움 케어센터 방문요양·방문목욕 사진" loading="lazy" decoding="async">{% else %}<svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>{% endif %}</span>
             <strong>방문요양·목욕</strong>
             <small>댁에서 받는 든든한 돌봄</small>
         </a>
         <a href="service/dementia.html">
-            <span class="hm-care-photo">{% if care_photos.dementia %}<img src="{{ care_photos.dementia|sized:700 }}" alt="" loading="lazy" decoding="async">{% else %}<svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9 11.5h6M12 8.5v6"/></svg>{% endif %}</span>
+            <span class="hm-care-photo">{% if care_photos.dementia %}<img src="{{ care_photos.dementia|sized:700 }}" alt="헤리움 케어센터 치매특화 프로그램 사진" loading="lazy" decoding="async">{% else %}<svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9 11.5h6M12 8.5v6"/></svg>{% endif %}</span>
             <strong>치매특화 프로그램</strong>
             <small>인지 활동과 재활을 함께</small>
         </a>
