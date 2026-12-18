@@ -16,23 +16,20 @@
 </div>
 
 <form method="post" action="/staff/posts/{{ slug }}/bulk/" id="bulkForm">{% csrf_token %}
-    <div class="bulk-bar">
-        <label><input type="checkbox" id="checkAll"> 전체 선택</label>
-        <select name="bulk" required>
-            <option value="">일괄 처리</option>
-            <option value="show">공개</option>
-            <option value="hide">숨김</option>
-            <option value="pin">상단 고정</option>
-            <option value="unpin">고정 해제</option>
-            <option value="delete">삭제</option>
-        </select>
-        <button type="submit" class="danger">적용</button>
+    <div class="bulk-bar" id="bulkBar">
+        <span class="bulk-count" id="bulkCount">글을 체크하면 여러 개를 한 번에 바꿀 수 있습니다.</span>
+        <span class="bulk-actions">
+            <button type="submit" name="bulk" value="hidden" class="btn-line">숨김</button>
+            <button type="submit" name="bulk" value="public" class="btn-line">공개</button>
+            <button type="submit" name="bulk" value="pinned" class="btn-line">상단 고정</button>
+            <button type="submit" name="bulk" value="delete" class="btn-line is-danger">삭제</button>
+        </span>
     </div>
     <div class="table-wrap">
     <table class="staff-table">
         <thead>
             <tr>
-                <th style="width:36px"></th>
+                <th style="width:36px"><input type="checkbox" id="checkAll" aria-label="전체 선택"></th>
                 <th>{% if slug == "faq" %}질문{% else %}제목{% endif %}</th>
                 {% if meta.has_category %}<th>분류</th>{% endif %}
                 {% if meta.has_image %}<th>이미지</th>{% endif %}
@@ -46,15 +43,22 @@
         <tr>
             <td><input type="checkbox" name="ids" value="{{ post.id }}"></td>
             <td>
-                {% if post.is_pinned %}<span class="tag">공지</span>{% endif %}
+                {% if post.is_pinned and not post.is_hidden %}<span class="tag">고정</span>{% endif %}
                 <a href="/staff/posts/{{ post.id }}/edit/">{{ post.title }}</a>
             </td>
             {% if meta.has_category %}<td>{% if post.category == "night" %}주야간보호{% elif post.category == "home" %}가정방문급여{% elif post.category == "nursing" %}요양원{% else %}-{% endif %}</td>{% endif %}
             {% if meta.has_image %}<td>{% if post.image %}<img class="thumb" src="{{ post.image }}" alt="">{% else %}-{% endif %}</td>{% endif %}
-            <td>{% if post.is_hidden %}숨김{% else %}공개{% endif %}</td>
+            <td>
+                <span class="state-pick" role="group" aria-label="{{ post.title }} 상태">
+                    <button type="submit" form="post-{{ post.id }}" name="state" value="hidden" class="{% if post.is_hidden %}is-on is-hidden{% endif %}"{% if post.is_hidden %} aria-pressed="true"{% endif %}>숨김</button>
+                    <button type="submit" form="post-{{ post.id }}" name="state" value="public" class="{% if not post.is_hidden and not post.is_pinned %}is-on{% endif %}"{% if not post.is_hidden and not post.is_pinned %} aria-pressed="true"{% endif %}>공개</button>
+                    <button type="submit" form="post-{{ post.id }}" name="state" value="pinned" class="{% if not post.is_hidden and post.is_pinned %}is-on is-pinned{% endif %}"{% if not post.is_hidden and post.is_pinned %} aria-pressed="true"{% endif %}>상단 고정</button>
+                </span>
+            </td>
             <td>{{ post.created_at|date:"Y-m-d H:i" }}</td>
             <td class="actions">
                 <a class="btn-line" href="/staff/posts/{{ post.id }}/edit/">수정</a>
+                <button type="submit" form="post-del-{{ post.id }}" class="btn-line is-danger" data-confirm="‘{{ post.title }}’ 글을 삭제할까요? 되돌릴 수 없습니다.">삭제</button>
             </td>
         </tr>
         {% empty %}
@@ -64,4 +68,9 @@
     </table>
     </div>
 </form>
+{# 줄마다 바로 바꾸는 버튼이 쓰는 폼 (표 안의 버튼이 form 속성으로 연결) #}
+{% for post in posts %}
+<form id="post-{{ post.id }}" method="post" action="/staff/posts/{{ post.id }}/" hidden>{% csrf_token %}<input type="hidden" name="action" value="state"></form>
+<form id="post-del-{{ post.id }}" method="post" action="/staff/posts/{{ post.id }}/" hidden>{% csrf_token %}<input type="hidden" name="action" value="delete"></form>
+{% endfor %}
 {% endblock %}

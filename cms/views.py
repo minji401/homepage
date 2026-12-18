@@ -427,6 +427,15 @@ def posts_list(request, slug):
     })
 
 
+# 글 상태는 셋 중 하나: 숨긴 글은 고정해도 보이지 않으므로 고정은 공개 글에만 둔다.
+POST_STATES = {
+    "hidden": (True, False),
+    "public": (False, False),
+    "pinned": (False, True),
+}
+POST_STATE_LABELS = {"hidden": "숨김", "public": "공개", "pinned": "상단 고정"}
+
+
 @staff_required
 @require_POST
 def posts_bulk(request, slug):
@@ -439,6 +448,10 @@ def posts_bulk(request, slug):
     count = qs.count()
     if not count:
         messages.error(request, "선택된 항목이 없습니다.")
+    elif action in POST_STATES:
+        hidden, pinned = POST_STATES[action]
+        qs.update(is_hidden=hidden, is_pinned=pinned)
+        messages.success(request, f"{count}건을 {POST_STATE_LABELS[action]}(으)로 바꿨습니다.")
     elif action == "delete":
         qs.delete()
         messages.success(request, f"{count}건을 삭제했습니다.")
@@ -586,7 +599,13 @@ def post_action(request, post_id):
     post = get_object_or_404(Post, pk=post_id)
     slug = post.board.slug
     action = request.POST.get("action")
-    if action == "delete":
+    if action == "state":
+        state = request.POST.get("state")
+        if state in POST_STATES:
+            post.is_hidden, post.is_pinned = POST_STATES[state]
+            post.save(update_fields=["is_hidden", "is_pinned"])
+            messages.success(request, f"‘{post.title}’ 글을 {POST_STATE_LABELS[state]}(으)로 바꿨습니다.")
+    elif action == "delete":
         post.delete()
         messages.success(request, "삭제되었습니다.")
     elif action == "pin":

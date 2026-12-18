@@ -495,3 +495,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .staff-file-row .staff-help { margin: 0; }
 .staff-hero-fields > label { margin-top: 6px; font-weight: 500; }
 .staff-hero-fields > label small { display: block; font-weight: 400; color: #6b6259; }
+
+/* 게시글 목록: 상태 셋 중 하나(숨김·공개·상단 고정), 일괄 처리 버튼 줄 */
+.state-pick { display: inline-flex; border: 1px solid #d9cdb8; border-radius: 999px; overflow: hidden; background: #fffdf9; }
+.staff-shell .state-pick button { border: 0; border-radius: 0; background: transparent; color: #7a6d5f; padding: 6px 12px; font-size: 0.88rem; min-height: 0; box-shadow: none; white-space: nowrap; cursor: pointer; }
+.staff-shell .state-pick button + button { border-left: 1px solid #e6dccb; }
+.staff-shell .state-pick button:hover { background: #f4ede2; color: #4a4037; }
+.staff-shell .state-pick button.is-on { background: #e3efdc; color: #2f5a1f; font-weight: 700; }
+.staff-shell .state-pick button.is-on.is-hidden { background: #ece8e2; color: #5e5347; }
+.staff-shell .state-pick button.is-on.is-pinned { background: #f7e6c4; color: #7a4f0b; }
+.staff-shell .btn-line.is-danger { color: #a33a2a; border-color: #e2b6ad; }
+.staff-shell .btn-line.is-danger:hover { background: #fbeeeb; }
+.staff-table td.actions { white-space: nowrap; }
+.staff-table td.actions .btn-line + .btn-line { margin-left: 6px; }
+.bulk-bar { padding: 8px 12px; border-radius: 12px; background: #f4ede2; min-height: 46px; }
+.bulk-count { color: #6b5f52; font-size: 0.9rem; }
+.bulk-bar .bulk-actions { display: none; gap: 6px; flex-wrap: wrap; }
+.bulk-bar.is-active .bulk-actions { display: inline-flex; }
+.bulk-bar.is-active .bulk-count { color: #3d342b; font-weight: 700; }

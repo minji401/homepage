@@ -17,18 +17,32 @@
     });
 
     const checkAll = document.getElementById("checkAll");
+    const bulkBar = document.getElementById("bulkBar");
+    function syncBulk() {
+        if (!bulkBar) return;
+        const n = document.querySelectorAll('input[name="ids"]:checked').length;
+        bulkBar.classList.toggle("is-active", n > 0);
+        const label = document.getElementById("bulkCount");
+        if (label) label.textContent = n ? n + "개 선택됨" : "글을 체크하면 여러 개를 한 번에 바꿀 수 있습니다.";
+    }
     if (checkAll) {
         checkAll.addEventListener("change", function () {
             document.querySelectorAll('input[name="ids"]').forEach(function (box) {
                 box.checked = checkAll.checked;
             });
+            syncBulk();
         });
     }
+    document.querySelectorAll('input[name="ids"]').forEach(function (box) {
+        box.addEventListener("change", syncBulk);
+    });
+    syncBulk();
 
     const bulkForm = document.getElementById("bulkForm");
     if (bulkForm) {
         bulkForm.addEventListener("submit", function (e) {
-            const action = (bulkForm.querySelector('[name="bulk"]') || {}).value;
+            const action = (e.submitter && e.submitter.name === "bulk") ? e.submitter.value
+                : (bulkForm.querySelector('select[name="bulk"]') || {}).value;
             const checked = bulkForm.querySelectorAll('input[name="ids"]:checked').length;
             if (!checked) {
                 e.preventDefault();
