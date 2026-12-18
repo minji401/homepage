@@ -109,6 +109,7 @@ def seo_meta(context):
     if image:
         lines.append(f'<meta property="og:image" content="{escape(image)}">')
     lines.append('<meta name="twitter:card" content="summary_large_image">')
+    lines.append(f'<link rel="alternate" type="application/rss+xml" title="{BRAND} 소식" href="{site_url()}/rss.xml">')
     if seo.get("path") == "/main.html":
         lines.append(_jsonld(_organization(context)))
     crumbs = seo.get("breadcrumb") or []

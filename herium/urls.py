@@ -7,6 +7,7 @@ from django.utils.cache import patch_cache_control
 from django.views.static import serve as static_serve
 
 from herium.axes_lockout import lockout_response
+from pages.feeds import LatestPostsFeed
 from pages.sitemaps import SITEMAPS
 from pages.views import robots_txt
 
@@ -22,6 +23,7 @@ urlpatterns = [
     path("healthz", lambda request: HttpResponse("ok", content_type="text/plain")),
     path("robots.txt", robots_txt, name="robots_txt"),
     path("sitemap.xml", sitemap, {"sitemaps": SITEMAPS}, name="sitemap_xml"),
+    path("rss.xml", LatestPostsFeed(), name="rss_xml"),
     path(f"{_admin_path}/", admin.site.urls),
     path("locked/", lambda request: lockout_response(request, {}), name="axes_locked"),
     path("accounts/", include("accounts.urls")),
